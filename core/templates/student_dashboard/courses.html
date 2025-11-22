@@ -1,0 +1,106 @@
+{% extends "../student_dash_sections/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block contents %}
+
+     
+
+        
+        <div class="dashboard-body">
+            <!-- Breadcrumb Start -->
+                <div class="breadcrumb mb-24">
+                    <ul class="flex-align gap-4">
+                        <li><a href="index.html" class="text-gray-200 fw-normal text-15 hover-text-main-600">Home</a></li>
+                        <li> <span class="text-gray-500 fw-normal d-flex"><i class="ph ph-caret-right"></i></span> </li>
+                        <li><span class="text-main-600 fw-normal text-15">Online Courses</span></li>
+                    </ul>
+                </div>
+                <!-- Breadcrumb End -->
+
+
+
+
+                   <div class="row g-20">
+    {% for course in courses %}
+    <div class="col-xxl-3 col-lg-4 col-sm-6">
+        <div class="card border border-gray-100">
+            <div class="card-body p-8">
+              
+                <a href="{% url 'course_details' course.id %}" 
+                   class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8">
+                    {% if course.promotion_image %}
+                        <img src="{{ course.promotion_image.url }}" alt="{{ course.name_of_course }}">
+                    {% else %}
+                        <img src="{% static 'dash_assets/images/thumbs/default-course.png' %}" alt="Default Course Image">
+                    {% endif %}
+                </a>
+                <div class="p-8">
+                    <span class="text-13 py-2 px-10 rounded-pill bg-success-50 text-success-600 mb-16">
+                        {{ course.get_course_type_display }}
+                    </span>
+                    <h5 class="mb-0">
+    
+                        <a href="{% url 'course_details' course.id %}" class="hover-text-main-600">
+                            {{ course.name_of_course }}
+                        </a>
+                    </h5>
+
+                    <div class="flex-align gap-8 flex-wrap mt-16">
+    {% if course.created_by.profile_pic %}
+        <img src="{{ course.created_by.profile_pic.url }}" 
+             class="w-28 h-28 rounded-circle object-fit-cover" alt="{{ course.created_by.get_full_name }}">
+    {% else %}
+        <img src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" 
+             class="w-28 h-28 rounded-circle object-fit-cover" alt="Default User">
+    {% endif %}
+    <div>
+        <span class="text-gray-600 text-13">
+            Created by 
+            <a href="{% url 'mentor_courses' course.created_by.id %}" 
+               class="fw-semibold text-gray-700 hover-text-main-600 hover-text-decoration-underline">
+                {{ course.created_by.get_full_name|default:course.created_by.username }}
+            </a>
+        </span>
+    </div>
+</div>
+
+
+                    <div class="flex-align gap-8 mt-12 pt-12 border-top border-gray-100">
+                        <div class="flex-align gap-4">
+                            <span class="text-sm text-main-600 d-flex"><i class="ph ph-video-camera"></i></span>
+                            <span class="text-13 text-gray-600">{{ course.number_of_lessons }} Lessons</span>
+                        </div>
+                        <div class="flex-align gap-4">
+                            <span class="text-sm text-main-600 d-flex"><i class="ph ph-clock"></i></span>
+                            <span class="text-13 text-gray-600">{{ course.hours_of_lessons }} Hours</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-between gap-4 flex-wrap mt-24">
+                        {% comment %} <div class="flex-align gap-4">
+                            <span class="text-15 fw-bold text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-13 fw-bold text-gray-600">{{ course.average_rating }}</span>
+                            <span class="text-13 fw-bold text-gray-600">(12k)</span>
+                        </div> {% endcomment %}
+                       
+                        <a href="{% url 'course_details' course.id %}" 
+                           class="btn btn-outline-main rounded-pill py-9">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-center text-gray-600">No courses available yet.</p>
+    {% endfor %}
+</div>
+
+
+
+
+
+        </div>
+
+        {% endblock contents %}

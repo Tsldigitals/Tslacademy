@@ -1,0 +1,919 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Essential Meta Tags -->
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO Title -->
+  <title>TSL Academy | Digital Skills Training in Branding, Storytelling, and Marketing</title>
+
+  <!-- SEO Description -->
+  <meta name="description" content="TSL Academy empowers individuals with practical digital skills in storytelling, branding, content strategy, content marketing, web development, and digital marketing fundamentals.">
+
+  <!-- Keywords -->
+  <meta name="keywords" content="TSL Academy, digital marketing training, branding courses, storytelling, content strategy, web development, content marketing, UI/UX design, learn digital skills, marketing academy">
+
+  <!-- Author -->
+  <meta name="author" content="TSL Academy">
+
+  <!-- Open Graph for Social Sharing -->
+  <meta property="og:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
+  <meta property="og:description" content="Master storytelling, branding, and digital marketing at TSL Academy. Join our hands-on training to build your creative and professional skills.">
+  <meta property="og:image" content="https://yourdomain.com/assets/images/tsl-preview.jpg">
+  <meta property="og:url" content="https://yourdomain.com">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
+  <meta name="twitter:description" content="Join TSL Academy for expert-led courses in storytelling, branding, content strategy, and marketing.">
+  <meta name="twitter:image" content="https://yourdomain.com/assets/images/tsl-preview.jpg">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://yourdomain.com/">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/animate.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/swiper.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/fontawesome-pro.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/nouislider.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/icomoon.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/spacing.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/apexcharts.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+
+  <!-- Structured Data (Schema Markup) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "TSL Academy",
+    "url": "https://yourdomain.com",
+    "logo": "https://yourdomain.com/assets/images/favicon.png",
+    "description": "TSL Academy provides expert-led digital training in storytelling, branding, content marketing, and digital marketing fundamentals.",
+    "sameAs": [
+      "https://facebook.com/tslacademy",
+      "https://instagram.com/tslacademy",
+      "https://twitter.com/tslacademy"
+    ]
+  }
+  </script>
+<style>
+    /* Base styles for all screen sizes */
+.themes-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(assets/images/tsl_academic_pics/about_us.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 450px;
+    width: 100%; /* Changed from 900px to be responsive */
+    max-width: 900px; /* Maintains max width for larger screens */
+    margin: 0 auto; /* Centers the element */
+    padding: 20px;
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.bd-about-wrapper.style-one {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-menu ul li a {
+    color: black; /* Default color */
+}
+
+.check_list .row ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #000;
+}
+
+.check_list .row ul li {
+    list-style: none;
+    font-size: medium;
+    color: black;
+}
+
+.check_list .check-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.list-unstyled li {
+    margin-top: 15px;
+}
+
+.get-started-btn,
+.explore-btn {
+    background-color: #13A670;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 30px;
+    font-size: 19px;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+    width: 17%;
+    margin-top: 30px;
+}
+
+.explore-btn {
+    padding: 20px 40px;
+}
+
+.explore-btn:hover {
+    background-color: #0f8c5a;
+    transform: translateY(-2px);
+}
+
+.explore-btn img,
+.get-started-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Media Queries */
+
+/* Large screens (min-width: 768px) */
+@media (min-width: 768px) {
+    .main-menu ul li a {
+        color: rgb(0, 0, 0);
+    }
+
+  
+    .text_bggg {
+        font-size: 10rem; /* Reduced from 19rem for better responsiveness */
+    }
+}
+
+/* Medium screens (tablets, max-width: 992px) */
+@media (max-width: 992px) {
+    .get-started-btn,
+    .explore-btn {
+        width: 35%;
+        font-size: 18px;
+        padding: 15px 25px;
+    }
+    .explore-btn img,
+    .get-started-btn img {
+        width: 18px;
+        height: 18px;
+    }
+    .check_list ul {
+        font-size: 16px;
+        gap: 12px;
+    }
+    .check_list .check-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Small screens (phones, max-width: 768px) */
+@media (max-width: 768px) {
+    .excellence {
+        font-size: 60px;
+        margin-top: 0;
+    }
+    .category_text {
+        font-size: 10px;
+    }
+    .text_bggg {
+        font-size: 5rem; /* Reduced from 7rem for smaller screens */
+    }
+    .check_list .row ul {
+        display: block;
+        margin-top: 10px;
+    }
+    .check_list ul {
+        font-size: 15px;
+        gap: 8px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .check_list li {
+        justify-content: center;
+    }
+    .check_list .check-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Extra small screens (tiny phones, max-width: 576px) */
+@media (max-width: 576px) {
+    .get-started-btn,
+    .explore-btn {
+        width: 60%;
+        font-size: 16px;
+        padding: 12px 25px;
+        border-radius: 25px;
+    }
+    .explore-btn img,
+    .get-started-btn img {
+        width: 16px;
+        height: 16px;
+    }
+    .check_list ul {
+        font-size: 15px;
+        gap: 8px;
+    }
+    .check_list .check-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Tiny screens (max-width: 400px) */
+@media (max-width: 400px) {
+    .get-started-btn,
+    .explore-btn {
+        width: 75%;
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+    .explore-btn img,
+    .get-started-btn img {
+        width: 14px;
+        height: 14px;
+    }
+    .check_list ul {
+        font-size: 14px;
+        gap: 5px;
+    }
+    .check_list .check-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.bd-instructor-wrapper.style-two .bd-instructor-thumb-wrap {
+  margin-bottom: 15px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.Theme-bg {
+  background-image: linear-gradient(to left, rgba(0, 0, 0, 0), rgba(0, 0, 0, 3)), url(assets/images/tsl_academic_pics/image-14.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;}
+
+
+/* Custom CSS for the unique look */
+
+/* 1. Style for the main card (the black box) */
+.custom-card-style {
+  background-color: #000000; /* Black background */
+  /* Replicating the shadow from the original image (Bootstrap's shadow-lg is good, but this is darker) */
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.7) !important; 
+  max-width: 800px; /* Control the maximum width of the card */
+  width: 100%;
+  color: white; /* Ensure responsiveness */
+}
+
+/* 2. Style for the green button */
+.custom-btn-green {
+  background-color: #28a745; /* Specific green color */
+  border-color: #28a745; 
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 8px; /* Slightly more rounded button than default btn */
+  font-weight: bold;
+}
+
+.custom-btn-green:hover {
+  background-color: #218838; /* Slightly darker green on hover */
+  border-color: #218838;
+}
+
+/* Optional: If you want a specific background for the entire section (like the white border) */
+.custom-section-bg {
+    /* If you want the container around the black box to be white */
+    background-color: #ffffff !important; 
+}
+</style>
+</head>
+
+<body>
+
+    <!-- preloader start -->
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <div class="bd-preloader-content">
+                    <div class="bd-preloader-logo">
+                        <div class="bd-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="{% static 'assets/images/logo/preloader-icon.png' %}" alt="">
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- preloader end -->
+
+    <!-- Header area start -->
+<header>
+    <div class="bd-header-transparent-two">
+        
+
+        <div class="bd-header-area " id="header-sticky">
+            <div class="bd-header-inner">
+                <div class="bd-header-left">
+                    <div class="bd-header-logo">
+                        <a href="index.html"><img src="{% static 'assets/images/tsl_academy_white_logo.png' %}" id="site-logo" alt="logo"></a>
+                    </div>
+                </div>
+
+                
+
+                <div class="bd-header-right">
+                    <div class="bd-header-menu">
+                    <nav class="main-menu bd-mobile-menu-active d-none d-xl-block">
+                        <ul>
+                            <li><a href="{% url 'home' %}">Home</a>
+                            <li><a href="{% url 'about_us' %}">About Us</a></li>
+                            <li><a href="{% url 'courses' %}">Courses</a></li>
+                            <li><a class="{% if request.resolver_match.url_name == 'blog' %}active{% endif %}"  href="{% url 'blog' %}">Blog</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                    <div class="bd-header-sign-btn">
+                   {% if request.user.is_authenticated %}
+                          <!-- Show only dashboard button if logged in -->
+                          <a style="border-radius: 20px;" class="bd-btn btn-outline-primary h-40px" href="{% url 'dashboard' %}">
+                              Go to Dashboard
+                          </a>
+                      {% else %}
+                          <!-- Show login & register buttons if not logged in -->
+                          <a style="border-radius: 20px;" class="bd-btn btn-outline-primary h-40px" href="{% url 'login' %}">
+                              Login
+                          </a>
+                          <a style="border-radius: 20px;" class="bd-btn btn-outline-border-primary h-40px" href="{% url 'register' %}">
+                              Register
+                          </a>
+                      {% endif %}
+                    </div>
+
+                    <div class="bd-header-hamburger">
+                        <div class="sidebar-toggle">
+                            <a class="bar-icon" href="javascript:void(0)">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Header area end -->
+
+
+ <!-- Offcanvas area start -->
+  <div class="fix">
+    <div class="bd-offcanvas-area">
+      <div class="bd-offcanvas-wrapper">
+        <div class="bd-offcanvas-content">
+
+          <div class="bd-offcanvas-top d-flex justify-content-between align-items-center mb-30">
+            <div class="bd-offcanvas-logo">
+              <a href="{% url 'home' %}">
+                <img src="{% static 'assets/images/tsl_academy_white_logo.png' %}" alt="TSL Academy Logo">
+              </a>
+            </div>
+            <div class="bd-offcanvas-close">
+              <button class="bd-offcanvas-close-icon animation--flip">
+                <span class="bd-offcanvas-m-lines">
+                  <span class="bd-offcanvas-m-line line--1"></span>
+                  <span class="bd-offcanvas-m-line line--2"></span>
+                  <span class="bd-offcanvas-m-line line--3"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bd-mobile-menu-smaller">
+            <div class="bd-offcanvas-menu mb-30">
+              <nav></nav>
+            </div>
+          </div>
+
+          <!-- Updated About Section -->
+          <div class="bd-offcanvas-about d-none d-lg-block mb-30">
+            <h4 class="bd-offcanvas-title-meta">About TSL Academy</h4>
+            <p>
+              TSL Academy is dedicated to equipping learners with digital skills in storytelling, branding, design, and marketing. 
+              We provide practical, hands-on training that helps individuals and businesses build strong brands and impactful online presence.
+            </p>
+          </div>
+
+          <!-- Updated Contact Section -->
+          <div class="bd-offcanvas-contact mb-30">
+            <h4 class="bd-offcanvas-title-meta">Contact Info</h4>
+            <ul>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a target="_blank" href="#"><i class="fal fa-map-marker-alt"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a target="_blank" href="#">12 Creative Hub Avenue, Lagos, Nigeria</a>
+                </div>
+              </li>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a href="tel:+2348100000000"><i class="far fa-phone"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a href="tel:+2348100000000">+234 810 000 0000</a>
+                </div>
+              </li>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a href="mailto:info@tslacademy.com"><i class="fal fa-envelope"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a href="mailto:info@tslacademy.com">info@tslacademy.com</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Account Buttons -->
+          <div class="bd-offcanvas-btn-wrap mb-30">
+            <h4 class="bd-offcanvas-title-meta">Account</h4>
+            <div class="bd-offcanvas-btn d-flex align-items-center gap-30">
+             {% if request.user.is_authenticated %}
+                  <!-- Show only dashboard button if logged in -->
+                  <a class="bd-btn btn-outline-success" style="border-radius: 20px;" href="{% url 'dashboard' %}">
+                      Go to Dashboard
+                  </a>
+              {% else %}
+                  <!-- Show login & register buttons if not logged in -->
+                  <a class="bd-btn btn-outline-success" style="border-radius: 20px;" href="{% url 'login' %}">
+                      Log In
+                  </a>
+                  <a class="bd-btn btn-success" style="border-radius: 20px;" href="{% url 'register' %}">
+                      Register
+                  </a>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bd-offcanvas-overlay"></div>
+  <div class="bd-offcanvas-overlay-white"></div>
+  <!-- Offcanvas area end -->
+
+    <!-- search popup area start here  -->
+    <div class="bd-search-popup-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="bd-search-popup">
+                        <div class="bd-search-form">
+                            <form action="#">
+                                <div class="bd-search-input">
+                                    <input type="search" name="search" placeholder="Type here to search ...">
+                                    <div class="bd-search-submit">
+                                        <button type="submit"><i class="fa-regular fa-magnifying-glass"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="bd-search-close">
+                                <div class="bd-search-close-btn">
+                                    <button><i class="fa-thin fa-close"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Body main wrapper start -->
+    <main>
+
+        <!-- breadcrumb area start -->
+        <section style="margin-top: 100px;" class="bd-breadcrumb-area p-relative fix z-index-11">
+            <div class="bd-breadcrumb-bg-two" data-background="assets/images/breadcrumb/breadcrumb-bg-2.webp"></div>
+            <div class="bd-breadcrumb-wrapper p-relative">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="bd-breadcrumb style-two d-flex-center">
+                                <div class="bd-breadcrumb-content">
+                                    <h1 class="bd-breadcrumb-title text-center">Blog</h1>
+                                    <div class="bd-breadcrumb-list">
+                                        <span><a href="index.html">Home</a></span>
+                                        <span class="divider"><i class="fa-regular fa-angle-right"></i></span>
+                                        <span class="active">Blog</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </section>
+        <!-- breadcrumb area end -->
+
+        <!-- blog area start -->
+<section class="bd-blog-area section-space py-5">
+  <div class="container">
+    <div class="row">
+      <!-- Blog Posts -->
+      <div class="col-xxl-8 col-xl-8 col-lg-8" id="blog-container">
+        <!-- Dynamic blog posts appear here -->
+        <p>Loading latest articles...</p>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-xxl-4 col-xl-4 col-lg-4">
+        <div class="bd-blog-sidebar sidebar-right sidebar-sticky">
+          <div class="bd-blog-widget widget-search mb-4">
+            <h5 class="bd-widget-title mb-20">Search</h5>
+            <div class="bd-sidebar-search">
+              <form id="search-form" class="d-flex">
+                <input type="text" id="search-input" class="form-control me-2" placeholder="Search">
+                <button type="submit" class="btn btn-primary"><i class="far fa-search"></i></button>
+              </form>
+            </div>
+          </div>
+
+          <div class="bd-blog-widget widget-latest-posts">
+            <h5 class="bd-widget-title mb-20">Latest Posts</h5>
+            <div id="latest-posts" class="bd-widget-posts">
+              <!-- Dynamic latest posts appear here -->
+              <p>Loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- blog area end -->
+
+    </main>
+    <!-- Body main wrapper end -->
+
+<!-- Newsletter Section -->
+<div style="margin-bottom: 20px; margin-top: 100px;" class="bd-newsletter-area section-space py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6 text-center text-lg-start">
+        <h4 class="fw-bold mb-2">Stay connected</h4>
+        <p class="text-muted mb-0">Get the latest updates on courses and opportunities.</p>
+      </div>
+
+      <div class="col-lg-6">
+        <form class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-lg-end gap-2">
+          <input type="email" class="form-control" placeholder="Enter your email" required
+            style="height: 50px; min-width: 250px; border: 1px solid #ccc;">
+          <button type="submit" class="btn btn-outline-dark" style="height: 50px; padding: 0 20px; border: 1px solid #ccc;">
+            Subscribe
+          </button>
+        </form>
+        <p class="text-center text-lg-end mt-2 text-muted" style="font-size: 0.8rem;">
+          By subscribing, you agree to our privacy policy.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer Section -->
+<footer class="bd-footer-area bg-white text-dark pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4 text-center text-md-start">
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Courses</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">UI/UX</a></li>
+          <li><a href="#">Programming</a></li>
+          <li><a href="#">Design</a></li>
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Photography</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">About</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Mission</a></li>
+          <li><a href="#">Vision</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Support</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Legal</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Terms</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Follow Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div style="margin-top: 30px;" class="row align-items-center text-center text-md-start">
+      <div class="col-md-6 mb-3 mb-md-0">
+        <img width="150px" src="assets/images/tsl_academy_white_logo.png" alt="TSL Academy Logo">
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="m-0 text-muted">© 2025 TslAcademy Nigeria. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <!-- back to top -->
+    <div class="backtotop-wrap cursor-pointer">
+        <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Backtotop end -->
+
+    <!-- JS here -->
+   <script src="{% static 'assets/js/vendor/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/swiper.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/wow.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nice-select.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/ajax-form.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/easypie.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/purecounter.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nouislider.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/apexcharts.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/typed.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+<!-- Fetch Blog News Script (Improved & Conditional Images) -->
+<script>
+  const blogContainer = document.getElementById("blog-container");
+  const latestPosts = document.getElementById("latest-posts");
+  const searchForm = document.getElementById("search-form");
+  const searchInput = document.getElementById("search-input");
+
+  // ✅ RSS Feeds to display (replace with your sources)
+  const feedURLs = [
+    "https://medium.com/feed/tag/digital-marketing",
+    "https://medium.com/feed/tag/web-development",
+    "https://medium.com/feed/tag/ui-ux-design",
+    "https://medium.com/feed/tag/photography",
+    "https://medium.com/feed/tag/graphic-design"
+  ];
+
+  const rss2json = "https://api.rss2json.com/v1/api.json?rss_url=";
+  const placeholder = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+  async function fetchBlogs() {
+    blogContainer.innerHTML = "<p>Loading latest blog posts...</p>";
+    latestPosts.innerHTML = "";
+
+    try {
+      const requests = feedURLs.map(url => fetch(rss2json + encodeURIComponent(url)));
+      const responses = await Promise.all(requests);
+      const jsonData = await Promise.all(responses.map(res => res.json()));
+
+      const allItems = jsonData.flatMap(feed => feed.items || []);
+      if (!allItems.length) {
+        blogContainer.innerHTML = "<p>No blog posts found.</p>";
+        return;
+      }
+
+      allItems.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+
+      displayBlogs(allItems);
+      displayLatest(allItems.slice(0, 3));
+      setupLazyLoading();
+
+    } catch (error) {
+      console.error("Error loading blogs:", error);
+      blogContainer.innerHTML = "<p>Unable to load blog posts at the moment.</p>";
+    }
+  }
+
+  function displayBlogs(articles) {
+    blogContainer.innerHTML = "";
+    articles.forEach(article => {
+      const hasImage = article.thumbnail && article.thumbnail.trim() !== "";
+      const title = article.title || "Untitled Article";
+      const desc = article.description?.replace(/<[^>]*>/g, "").slice(0, 150) + "..." || "No description available.";
+      const date = new Date(article.pubDate).toDateString();
+      const author = article.author || "Admin";
+      const link = article.link || "#";
+
+      const imageHTML = hasImage
+        ? `
+          <div class="bd-blog-thumb mb-3">
+            <a href="${link}" target="_blank">
+              <img 
+                src="${placeholder}" 
+                data-src="${article.thumbnail}" 
+                alt="${title}" 
+                class="img-fluid rounded lazy-image" 
+                loading="lazy"
+              >
+            </a>
+          </div>
+        `
+        : "";
+
+      const blogHTML = `
+        <article class="bd-blog bd-blog-wrapper blog-standard mb-5">
+          ${imageHTML}
+          <div class="bd-blog-meta-item mb-2 text-muted small">
+            <span><i class="fas fa-user"></i> by <a href="#" class="text-decoration-none">${author}</a></span> |
+            <span><i class="fas fa-calendar-days"></i> ${date}</span>
+          </div>
+          <div class="bd-blog-content">
+            <h3 class="bd-blog-title mb-3 underline">
+              <a href="${link}" target="_blank" class="text-decoration-none">${title}</a>
+            </h3>
+            <p>${desc}</p>
+            <div class="bd-blog-btn mt-3">
+              <a href="${link}" class="btn btn-outline-primary" target="_blank">Read More</a>
+            </div>
+          </div>
+        </article>
+      `;
+
+      blogContainer.insertAdjacentHTML("beforeend", blogHTML);
+    });
+  }
+
+  function displayLatest(articles) {
+    latestPosts.innerHTML = "";
+    articles.forEach(article => {
+      const hasImage = article.thumbnail && article.thumbnail.trim() !== "";
+      const title = article.title || "Untitled";
+      const date = new Date(article.pubDate).toDateString();
+      const link = article.link || "#";
+
+      const imageHTML = hasImage
+        ? `
+          <div class="bd-recent-post-thumb me-3">
+            <a href="${link}" target="_blank">
+              <img 
+                src="${placeholder}" 
+                data-src="${article.thumbnail}" 
+                alt="${title}" 
+                class="img-fluid rounded lazy-image" 
+                style="width:80px;height:60px;object-fit:cover;" 
+                loading="lazy"
+              >
+            </a>
+          </div>
+        `
+        : "";
+
+      const latestHTML = `
+        <div class="bd-recent-post-item d-flex mb-3">
+          ${imageHTML}
+          <div class="bd-recent-post-content">
+            <div class="bd-recent-post-meta small text-muted">
+              <i class="fa-light fa-calendar-days"></i> ${date}
+            </div>
+            <h6 class="bd-recent-post-title underline mb-0">
+              <a href="${link}" target="_blank" class="text-decoration-none">${title}</a>
+            </h6>
+          </div>
+        </div>
+      `;
+      latestPosts.insertAdjacentHTML("beforeend", latestHTML);
+    });
+  }
+
+  function setupLazyLoading() {
+    const lazyImages = document.querySelectorAll("img.lazy-image");
+
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
+          img.classList.remove("lazy-image");
+          observer.unobserve(img);
+        }
+      });
+    });
+
+    lazyImages.forEach(img => imageObserver.observe(img));
+  }
+
+  // ✅ Handle Search (basic keyword filter)
+  searchForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) return fetchBlogs();
+
+    const allArticles = document.querySelectorAll(".bd-blog");
+    allArticles.forEach(article => {
+      const title = article.querySelector("h3").innerText.toLowerCase();
+      article.style.display = title.includes(query) ? "" : "none";
+    });
+  });
+
+  // ✅ Load blogs on page load
+  fetchBlogs();
+</script>
+
+
+
+<!-- Replace the JavaScript with this -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const header = document.getElementById('header-sticky');
+        const logo = document.getElementById('site-logo');
+
+        if (!header || !logo) {
+            console.error('Header or logo element not found!');
+            return;
+        }
+
+        window.addEventListener('scroll', function () {
+            console.log('Header classes:', header.className);
+            if (header.classList.contains('bd-sticky')) {
+                logo.src = '{% static 'assets/images/tsl_academy_white_logo.png' %}'; // Fixed path
+                console.log('Switched to alternate logo');
+            } else {
+                logo.src = '{% static 'assets/images/tsl_academy_white_logo.png' %}'; // Original logo
+                console.log('Switched to original logo');
+            }
+        });
+    });
+</script>
+
+</body>
+
+</html>

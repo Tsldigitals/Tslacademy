@@ -1,0 +1,470 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title -->
+    <title>TSL Academy | Dashboard</title>
+     <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/bootstrap.min.css' %}">
+    <!-- file upload -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/file-upload.css' %}">
+    <!-- file upload -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/plyr.css' %}">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+    <!-- full calendar -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/full-calendar.css' %}">
+    <!-- jquery Ui -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/jquery-ui.css' %}">
+    <!-- editor quill Ui -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/editor-quill.css' %}">
+    <!-- apex charts Css -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/apexcharts.css' %}">
+    <!-- calendar Css -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/calendar.css' %}">
+    <!-- jvector map Css -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/jquery-jvectormap-2.0.5.css' %}">
+    <!-- Main css -->
+    <link rel="stylesheet" href="{% static 'dash_assets/css/main.css' %}">
+<!-- Font Awesome CDN -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+</head> 
+<body>
+    
+<!--==================== Preloader Start ====================-->
+  <div class="preloader">
+    <div class="loader"></div>
+  </div>
+<!--==================== Preloader End ====================-->
+
+<!--==================== Sidebar Overlay End ====================-->
+<div class="side-overlay"></div>
+<!--==================== Sidebar Overlay End ====================-->
+
+
+{% include "student_dash_sections/sections/navbar.html" %}
+<div class="dashboard-main-wrapper">
+<!-- Top Navbar -->
+<div class="top-navbar flex-between gap-16">
+    <div class="flex-align gap-16">
+        <!-- Toggle Button Start -->
+        <button type="button" class="toggle-btn d-xl-none d-flex text-26 text-gray-500"><i class="ph ph-list"></i></button>
+        <!-- Toggle Button End -->
+
+        <!-- Search Form -->
+        <form action="#" class="w-350 d-sm-block d-none">
+            <div class="position-relative">
+                <button type="submit" class="input-icon text-xl d-flex text-gray-100 pointer-event-none"><i class="ph ph-magnifying-glass"></i></button>
+                <input type="text" class="form-control ps-40 h-40 border-transparent focus-border-main-600 bg-main-50 rounded-pill placeholder-15" placeholder="Search...">
+            </div>
+        </form>
+    </div>
+
+    <div class="flex-align gap-16">
+
+        <!-- Notifications Dropdown -->
+        <div class="dropdown">
+            <button class="dropdown-btn shaking-animation text-gray-500 w-40 h-40 bg-main-50 hover-bg-main-100 transition-2 rounded-circle text-xl flex-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="position-relative">
+                    <i class="ph ph-bell"></i>
+                    {% if notifications|length > 0 %}
+                    <span class="alarm-notify position-absolute end-0 top-0 translate-middle badge rounded-pill bg-danger">
+                        {{ notifications|length }}
+                    </span>
+                    {% endif %}
+                </span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu--lg border-0 bg-transparent p-0">
+                <div class="card border border-gray-100 rounded-12 box-shadow-custom p-0 overflow-hidden">
+                    <!-- Header -->
+                    <div class="py-8 px-24 bg-main-600">
+                        <div class="flex-between">
+                            <h5 class="text-xl fw-semibold text-white mb-0">Notifications</h5>
+                            <div class="flex-align gap-12">
+                                <button type="button" class="close-dropdown hover-scale-1 text-xl text-white"><i class="ph ph-x"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications List -->
+                    <div class="p-24 max-h-270 overflow-y-auto scroll-sm">
+                        {% if notifications %}
+                        <ul class="list-unstyled m-0">
+                            {% for item in notifications|slice:":5" %}
+                            <li class="border-bottom px-3 py-2 d-flex align-items-start gap-2">
+                                <!-- Icon -->
+                                <div class="notif-icon rounded-circle flex-center me-2">
+                                    {% if item.type == "answer" %}
+                                    <i class="ph ph-chat-circle-dots"></i>
+                                    {% else %}
+                                    <i class="ph ph-bell"></i>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Text -->
+                                <div class="flex-grow-1">
+                                    <p class="mb-1 text-truncate" style="max-width: 220px;">
+                                        <strong>Q:</strong> {{ item.question|truncatechars:30 }}<br>
+                                        <strong>A:</strong> {{ item.message|truncatechars:50 }}
+                                    </p>
+                                    <span class="text-muted text-xs">{{ item.created_at|date:"M d, Y H:i" }}</span>
+                                </div>
+                            </li>
+                            {% endfor %}
+
+                            <!-- View All Notifications Link -->
+                            {% if notifications|length > 1 %}
+                            <li class="text-center py-2">
+                                <a href="{% url 'notifications' %}" class="text-primary text-decoration-none fw-semibold">
+                                    View All Notifications
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                        {% else %}
+                        <p class="text-center text-muted py-4">No notifications</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Notifications Dropdown End -->
+
+        <!-- User Profile Dropdown -->
+        <div class="dropdown">
+            <button class="users arrow-down-icon border border-gray-200 rounded-pill p-4 d-inline-block pe-40 position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="position-relative">
+                    {% if request.user.profile_pic and request.user.profile_pic.name %}
+                    <img src="{{ request.user.profile_pic.url }}" alt="Profile" class="h-32 w-32 rounded-circle">
+                    {% else %}
+                    <img src="{% static 'assets/images/course-placeholder.png' %}" alt="Placeholder" class="h-32 w-32 rounded-circle">
+                    {% endif %}
+                    <span class="activation-badge w-8 h-8 position-absolute inset-block-end-0 inset-inline-end-0"></span>
+                </span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu--lg border-0 bg-transparent p-0">
+                <div class="card border border-gray-100 rounded-12 box-shadow-custom">
+                    <div class="card-body">
+                        <div class="flex-align gap-8 mb-20 pb-20 border-bottom border-gray-100">
+                            {% if request.user.profile_pic and request.user.profile_pic.name %}
+                            <img src="{{ request.user.profile_pic.url }}" alt="Profile" class="w-54 h-54 rounded-circle">
+                            {% else %}
+                            <img src="{% static 'assets/images/course-placeholder.png' %}" alt="Placeholder" class="w-54 h-54 rounded-circle">
+                            {% endif %}
+                            <div>
+                                <h4 class="mb-0">{{ request.user.username }}</h4>
+                                <p class="fw-medium text-13 text-gray-200">{{ request.user.email }}</p>
+                            </div>
+                        </div>
+                        <ul class="max-h-270 overflow-y-auto scroll-sm pe-4">
+                            <li class="mb-4">
+                                <a href="{% url 'profile' %}" class="py-12 text-15 px-20 hover-bg-gray-50 text-gray-300 rounded-8 flex-align gap-8 fw-medium">
+                                    <span class="text-2xl text-primary-600 d-flex"><i class="ph ph-gear"></i></span>
+                                    <span class="text">Account Settings</span>
+                                </a>
+                            </li>
+                            <li class="pt-8 border-top border-gray-100">
+                                <a href="{% url 'logout' %}" class="py-12 text-15 px-20 hover-bg-danger-50 text-gray-300 hover-text-danger-600 rounded-8 flex-align gap-8 fw-medium">
+                                    <span class="text-2xl text-danger-600 d-flex"><i class="ph ph-sign-out"></i></span>
+                                    <span class="text">Log Out</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- User Profile Dropdown End -->
+
+    </div>
+</div>
+
+
+{% block contents %} {% endblock contents %}
+{% include "student_dash_sections/sections/footer.html" %} 
+</div>
+
+
+
+
+
+
+
+  <!-- Jquery js -->
+    <script src="{% static 'dash_assets/js/jquery-3.7.1.min.js' %}"></script>
+    <!-- Bootstrap Bundle Js -->
+    <script src="{% static 'dash_assets/js/boostrap.bundle.min.js' %}"></script>
+    <!-- Phosphor Js -->
+    <script src="{% static 'dash_assets/js/phosphor-icon.js' %}"></script>
+    <!-- file upload -->
+    <script src="{% static 'dash_assets/js/file-upload.js' %}"></script>
+    <!-- file upload -->
+    <script src="{% static 'dash_assets/js/plyr.js' %}"></script>
+    <!-- dataTables -->
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+    <!-- full calendar -->
+    <script src="{% static 'dash_assets/js/full-calendar.js' %}"></script>
+    <!-- jQuery UI -->
+    <script src="{% static 'dash_assets/js/jquery-ui.js' %}"></script>
+    <!-- jQuery UI -->
+    <script src="{% static 'dash_assets/js/editor-quill.js' %}"></script>
+    <!-- apex charts -->
+    <script src="{% static 'dash_assets/js/apexcharts.min.js' %}"></script>
+    <!-- jvectormap Js -->
+    <script src="{% static 'dash_assets/js/jquery-jvectormap-2.0.5.min.js' %}"></script>
+    <!-- jvectormap world Js -->
+    <script src="{% static 'dash_assets/js/jquery-jvectormap-world-mill-en.js' %}"></script>
+    
+    <!-- main js -->
+    <script src="{% static 'dash_assets/js/main.js' %}"></script>
+
+
+    
+      <script src="{% static 'dash_assets/js/apexcharts.min.js' %}"></script>
+
+    <script>
+        
+
+// ============================ Donut Chart Start ==========================
+var seriesData = [
+    {{ activities.completed|default:0 }},
+    {{ activities.ongoing|default:0 }},
+    {{ activities.pending|default:0 }}
+];
+
+// Ensure at least one small value so chart always renders
+if (seriesData.every(v => v === 0)) {
+    seriesData = [0.1, 0.1, 0.1];
+}
+
+var options = {
+    series: seriesData,
+    chart: {
+        height: 200,
+        type: 'donut',
+    },
+    colors: ['#3D7FF9', '#27CFA7', '#FA902F'],
+    dataLabels: {
+        enabled: true,
+        formatter: function (val, opts) {
+            const value = opts.w.config.series[opts.seriesIndex];
+            return value > 0.1 ? value + '%' : '0%';
+        }
+    },
+    dropShadow: { enabled: false },
+    plotOptions: {
+        pie: {
+            donut: {
+                size: '55%' // same donut look
+            }
+        }
+    },
+    responsive: [{
+        breakpoint: 480,
+        options: {
+            chart: { width: 200 },
+            legend: { show: false }
+        }
+    }],
+    legend: {
+        position: 'right',
+        offsetY: 0,
+        height: 230,
+        show: false
+    }
+};
+
+var chart = new ApexCharts(document.querySelector("#activityDonutChart"), options);
+chart.render(); 
+// ============================ Donut Chart End ==========================
+
+
+
+
+// ============================ Hour Spent Chart Start ==========================
+ var practiceData = {{ learning_hours.practice_hours|safe }};
+var courseData = {{ learning_hours.course_hours|safe }};
+
+// ✅ Ensure data arrays are valid and not empty
+if (!Array.isArray(practiceData) || practiceData.length === 0) {
+    practiceData = Array(12).fill(0);
+}
+if (!Array.isArray(courseData) || courseData.length === 0) {
+    courseData = Array(12).fill(0);
+}
+
+// ✅ Ensure chart displays even when all values are 0
+if (practiceData.every(v => v === 0) && courseData.every(v => v === 0)) {
+    practiceData = Array(12).fill(0.1);
+    courseData = Array(12).fill(0.1);
+}
+
+var options = {
+    series: [{
+        name: 'TSL Academy',
+        data: practiceData
+    }, {
+        name: 'Exam',
+        data: courseData
+    }],
+    colors: ['#27CFA7', '#A9ECDC'],
+    chart: {
+        type: 'bar',
+        height: 400,
+        stacked: true,
+        toolbar: { show: false },
+        zoom: { enabled: true }
+    },
+    plotOptions: {
+        bar: {
+            columnWidth: "35%",
+            horizontal: false,
+            borderRadius: 10,
+            borderRadiusApplication: 'end',
+            borderRadiusWhenStacked: 'last',
+        },
+    },
+    dataLabels: { enabled: false },
+    grid: {
+        show: true,
+        borderColor: '#d5dbe7',
+        strokeDashArray: 3,
+        position: 'back',
+    },
+    xaxis: {
+        categories: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    },
+    yaxis: {
+        labels: {
+            formatter: function (value) {
+                if (Math.abs(value) < 0.05) value = 0; // Prevent tiny float values like 0.002
+                return parseFloat(value.toFixed(1)) + " Hr";
+            },
+            style: { fontSize: "14px" }
+        },
+        min: 0,
+        forceNiceScale: true,
+        decimalsInFloat: 1
+    },
+    legend: {
+        show: false,
+        position: 'top',
+        offsetY: 0,
+        horizontalAlign: 'start',
+        markers: { radius: 50 }
+    },
+    fill: { opacity: 1 }
+};
+
+var chart = new ApexCharts(document.querySelector("#stackedColumnChart"), options);
+chart.render(); 
+// ============================ Hour Spent Chart End ==========================
+
+
+        // Delete Event Item Start
+        $('.delete-btn').on('click', function () {
+            $(this).closest('.event-item').addClass('d-none')
+        }); 
+        // Delete Event Item End
+
+        
+        // ============================= Calendar Js Start =================================
+        let display = document.querySelector(".display");
+        let days = document.querySelector(".days");
+        let previous = document.querySelector(".left");
+        let next = document.querySelector(".right");
+
+        let date = new Date();
+
+        let year = date.getFullYear();
+        let month = date.getMonth();
+
+        function displayCalendar() {
+        const firstDay = new Date(year, month, 1);
+
+        const lastDay = new Date(year, month + 1, 0);
+
+        const firstDayIndex = firstDay.getDay(); //4
+
+        const numberOfDays = lastDay.getDate(); //31
+
+        let formattedDate = date.toLocaleString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+        display.innerHTML = `${formattedDate}`;
+
+        for (let x = 1; x <= firstDayIndex; x++) {
+            const div = document.createElement("div");
+            div.innerHTML += "";
+
+            days.appendChild(div);
+        }
+
+        for (let i = 1; i <= numberOfDays; i++) {
+            let div = document.createElement("div");
+            let currentDate = new Date(year, month, i);
+
+            div.dataset.date = currentDate.toDateString();
+
+            div.innerHTML += i;
+            days.appendChild(div);
+            if (
+                currentDate.getFullYear() === new Date().getFullYear() &&
+                currentDate.getMonth() === new Date().getMonth() &&
+                currentDate.getDate() === new Date().getDate()
+            ) {
+                div.classList.add("current-date");
+            }
+        }
+        }
+
+        // Call the function to display the calendar
+        displayCalendar();
+
+        previous.addEventListener("click", () => {
+            days.innerHTML = "";
+
+            if (month < 0) {
+                month = 11;
+                year = year - 1;
+            }
+            month = month - 1;
+            date.setMonth(month);
+            displayCalendar();
+        });
+
+        next.addEventListener("click", () => {
+            days.innerHTML = "";
+
+            if (month > 11) {
+                month = 0;
+                year = year + 1;
+            }
+
+            month = month + 1;
+            date.setMonth(month);
+
+            displayCalendar();
+        });
+        // ============================= Calendar Js End =================================
+    </script>
+    
+
+
+   </body>
+</html>

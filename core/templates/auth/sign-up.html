@@ -1,0 +1,823 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TSL Academy | Digital Skills Training in Branding, Storytelling, and Marketing</title>
+
+    <meta name="description" content="TSL Academy empowers individuals with practical digital skills in storytelling, branding, content strategy, content marketing, web development, and digital marketing fundamentals.">
+
+    <meta name="keywords" content="TSL Academy, digital marketing training, branding courses, storytelling, content strategy, web development, content marketing, UI/UX design, learn digital skills, marketing academy">
+
+    <meta name="author" content="TSL Academy">
+
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
+
+    
+
+
+    <meta property="og:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
+    <meta property="og:description" content="Master storytelling, branding, and digital marketing at TSL Academy. Join our hands-on training to build your creative and professional skills.">
+    <meta property="og:image" content="https://yourdomain.com/assets/images/tsl-preview.jpg">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
+    <meta name="twitter:description" content="Join TSL Academy for expert-led courses in storytelling, branding, content strategy, and marketing.">
+    <meta name="twitter:image" content="https://yourdomain.com/assets/images/tsl-preview.jpg">
+
+    <link rel="canonical" href="https://yourdomain.com/">
+
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/fontawesome-pro.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/spacing.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "TSL Academy",
+            "url": "https://yourdomain.com",
+            "logo": "https://yourdomain.com/assets/images/favicon.png",
+            "description": "TSL Academy provides expert-led digital training in storytelling, branding, content marketing, and digital marketing fundamentals.",
+            "sameAs": [
+                "https://facebook.com/tslacademy",
+                "https://instagram.com/tslacademy",
+                "https://twitter.com/tslacademy"
+            ]
+        }
+    </script>
+
+    <style>
+        /* Base Layout & Reset */
+  
+    
+        .g-0 {
+            /* Remove gutters/spacing from the row */
+            --bs-gutter-x: 0;
+        }
+
+        /* Left Sidebar Styling */
+        .register-sidebar-left {
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem; /* Increased padding for space */
+            height: 100%;
+        }
+        .back-to-site {
+            color: #138d38;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .sidebar-graphic {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            
+        }
+        .sidebar-image {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            /* Adjust the size if the graphic is too large */
+        }
+        .sidebar-socials {
+            padding-top: 20px;
+            border-top: 1px solid #eee; /* Separator line */
+        }
+        .sidebar-socials ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-socials ul li {
+            margin-bottom: 5px;
+        }
+        .sidebar-socials a {
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Right Form Styling */
+        .register-form-right {
+            padding: 40px; /* Padding for the column */
+        }
+        .form-container {
+            max-width: 700px; /* Constraint width to center and match image feel */
+            width: 100%;
+        }
+
+        .form-container .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #222;
+        }
+        .form-container .subtitle {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px !important;
+        }
+
+        /* Form Input Sizing Fix (makes forms smaller) */
+        .register-form .form-label {
+            font-weight: 500;
+            color: #222;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+        .register-form .form-control,
+        .register-form .form-select {
+            border-radius: 6px; /* Slightly smaller radius */
+            border: 1px solid #d8d8d8;
+            padding: 8px 12px; /* Reduced padding for smaller height */
+            height: 44px; /* Fixed height for consistency */
+            font-size: 15px;
+            color: #333;
+        }
+        .register-form .form-control:focus,
+        .register-form .form-select:focus {
+            border-color: #138d38;
+            box-shadow: 0 0 0 0.15rem rgba(19, 141, 56, 0.25);
+        }
+
+        /* Checkbox and Link Styling */
+        .form-check-input:checked {
+            background-color: #138d38;
+            border-color: #138d38;
+        }
+        .rules-link {
+            color: #138d38 !important;
+            font-weight: 600;
+        }
+
+        /* Register Button Styling */
+        .register-btn {
+            background-color: #138d38;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .register-btn:hover {
+            background-color: #0f7830 !important;
+        }
+        
+        /* Partner Logos */
+        .partner-logos-section {
+            padding-top: 30px;
+            margin-top: 30px !important;
+            border-top: 1px solid #eee; /* Separator line above partners */
+        }
+        .partner-logos-section img {
+            height: 30px; /* Reduced size to match the image */
+            opacity: 0.8;
+        }
+
+    
+        /* Responsive Adjustments */
+        @media(max-width:1200px){
+                  .form-container{
+                margin-top:200px;
+            }
+        }
+        @media(min-width:1200px){
+                .form-container{
+                margin-top: -170px;
+            }
+        }
+        @media (max-width: 1200px) {
+            .register-sidebar-left {
+                display: none !important; /* Hide sidebar on smaller screens */
+            }
+            .register-form-right {
+                width: 100% !important; 
+            }
+          
+        }
+
+        @media(width:768px){
+                     .form-container{
+                margin-top:200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .register-form-right {
+                padding: 20px;
+            }
+                    .form-container{
+                margin-top:0;
+            }
+        }
+        /* --- FIX: Checkbox not clickable --- */
+.form-check {
+    position: relative;
+    z-index: 10;
+}
+
+.form-check-input {
+    position: relative;
+    z-index: 11;
+    cursor: pointer;
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+/* Prevent any element overlaying the checkbox */
+.register-form-right,
+.form-container {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+    </style>
+
+
+
+
+    <!-- ✅ Add this CSS for the spinner -->
+<style>
+  /* Preloader Overlay */
+  #preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  /* Spinner Circle */
+  .spinner {
+    border: 6px solid #e5e7eb;
+    border-top: 6px solid #059669;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Show preloader */
+  #preloader.active {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #777;
+  transition: color 0.3s ease, transform 0.2s ease;
+  font-size: 1.2rem;
+}
+
+.toggle-password:hover {
+  color: #064e3b; /* matches your green theme */
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Ensure good tap area on mobile */
+@media (max-width: 576px) {
+  .toggle-password {
+    right: 12px;
+    font-size: 1.3rem;
+  }
+}
+
+</style>
+
+
+</head>
+
+<body style="background-color:#F7F7F7;">
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <div class="bd-preloader-content">
+                    <div class="bd-preloader-logo">
+                        <div class="bd-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round"></circle>
+                            </svg>
+                        </div>
+                        <img src="{% static 'assets/images/logo/preloader-icon.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main>
+
+        <section  class="register-page-main">
+            <div style="background-color:#F7F7F7;" class="container-fluid  p-0">
+                <div class="row  g-0">
+
+                    <div class="col-xl-3 d-xl-block d-none register-sidebar-left">
+                        <div class="sidebar-content">
+                            <a href="{%  url 'home' %}" class="back-to-site">
+                                <i class="fas fa-arrow-left me-2"></i>Back to site
+                            </a>
+                            
+                            <div class="sidebar-graphic">
+                                <img src="{% static 'assets/images/tsl_academic_pics/Frame_30.png' %}" alt="Networking Graphic" class="img-fluid sidebar-image">
+                            </div>
+                            
+                           
+                        </div>
+                    </div>
+
+                    <div class="col-xl-9 col-12 d-flex justify-content-center align-items-center register-form-right">
+                        <div  class="form-container">
+                            <h1 class="title mb-1">Welcome</h1>
+                            <p class="subtitle mb-4">Start your journey to a tech career today</p>
+
+                            <form action="#" class="register-form">
+                                 {% csrf_token %}
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First name <span>*</span></label>
+                                        <input type="text" class="form-control" placeholder="First name" name="first_name" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last name <span>*</span></label>
+                                        <input type="text" class="form-control" placeholder="Last name" name="last_name" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email<span>*</span></label>
+                                        <input type="email" class="form-control" placeholder="Email" name="email" required />
+                                    </div>
+                                  
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Country <span>*</span></label>
+                                    <select class="form-select" name="country" required>
+                                        <option value="">Select your country</option>
+                                        <option value="Afghanistan">Afghanistan</option>
+                                        <option value="Albania">Albania</option>
+                                        <option value="Algeria">Algeria</option>
+                                        <option value="Andorra">Andorra</option>
+                                        <option value="Angola">Angola</option>
+                                        <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+                                        <option value="Argentina">Argentina</option>
+                                        <option value="Armenia">Armenia</option>
+                                        <option value="Australia">Australia</option>
+                                        <option value="Austria">Austria</option>
+                                        <option value="Azerbaijan">Azerbaijan</option>
+                                        <option value="Bahamas">Bahamas</option>
+                                        <option value="Bahrain">Bahrain</option>
+                                        <option value="Bangladesh">Bangladesh</option>
+                                        <option value="Barbados">Barbados</option>
+                                        <option value="Belarus">Belarus</option>
+                                        <option value="Belgium">Belgium</option>
+                                        <option value="Belize">Belize</option>
+                                        <option value="Benin">Benin</option>
+                                        <option value="Bhutan">Bhutan</option>
+                                        <option value="Bolivia">Bolivia</option>
+                                        <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+                                        <option value="Botswana">Botswana</option>
+                                        <option value="Brazil">Brazil</option>
+                                        <option value="Brunei">Brunei</option>
+                                        <option value="Bulgaria">Bulgaria</option>
+                                        <option value="Burkina Faso">Burkina Faso</option>
+                                        <option value="Burundi">Burundi</option>
+                                        <option value="Cabo Verde">Cabo Verde</option>
+                                        <option value="Cambodia">Cambodia</option>
+                                        <option value="Cameroon">Cameroon</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Central African Republic">Central African Republic</option>
+                                        <option value="Chad">Chad</option>
+                                        <option value="Chile">Chile</option>
+                                        <option value="China">China</option>
+                                        <option value="Colombia">Colombia</option>
+                                        <option value="Comoros">Comoros</option>
+                                        <option value="Congo (Congo-Brazzaville)">Congo (Congo-Brazzaville)</option>
+                                        <option value="Costa Rica">Costa Rica</option>
+                                        <option value="Croatia">Croatia</option>
+                                        <option value="Cuba">Cuba</option>
+                                        <option value="Cyprus">Cyprus</option>
+                                        <option value="Czech Republic">Czech Republic</option>
+                                        <option value="Denmark">Denmark</option>
+                                        <option value="Djibouti">Djibouti</option>
+                                        <option value="Dominica">Dominica</option>
+                                        <option value="Dominican Republic">Dominican Republic</option>
+                                        <option value="Ecuador">Ecuador</option>
+                                        <option value="Egypt">Egypt</option>
+                                        <option value="El Salvador">El Salvador</option>
+                                        <option value="Equatorial Guinea">Equatorial Guinea</option>
+                                        <option value="Eritrea">Eritrea</option>
+                                        <option value="Estonia">Estonia</option>
+                                        <option value="Eswatini">Eswatini</option>
+                                        <option value="Ethiopia">Ethiopia</option>
+                                        <option value="Fiji">Fiji</option>
+                                        <option value="Finland">Finland</option>
+                                        <option value="France">France</option>
+                                        <option value="Gabon">Gabon</option>
+                                        <option value="Gambia">Gambia</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="Ghana">Ghana</option>
+                                        <option value="Greece">Greece</option>
+                                        <option value="Grenada">Grenada</option>
+                                        <option value="Guatemala">Guatemala</option>
+                                        <option value="Guinea">Guinea</option>
+                                        <option value="Guinea-Bissau">Guinea-Bissau</option>
+                                        <option value="Guyana">Guyana</option>
+                                        <option value="Haiti">Haiti</option>
+                                        <option value="Honduras">Honduras</option>
+                                        <option value="Hungary">Hungary</option>
+                                        <option value="Iceland">Iceland</option>
+                                        <option value="India">India</option>
+                                        <option value="Indonesia">Indonesia</option>
+                                        <option value="Iran">Iran</option>
+                                        <option value="Iraq">Iraq</option>
+                                        <option value="Ireland">Ireland</option>
+                                        <option value="Israel">Israel</option>
+                                        <option value="Italy">Italy</option>
+                                        <option value="Jamaica">Jamaica</option>
+                                        <option value="Japan">Japan</option>
+                                        <option value="Jordan">Jordan</option>
+                                        <option value="Kazakhstan">Kazakhstan</option>
+                                        <option value="Kenya">Kenya</option>
+                                        <option value="Kiribati">Kiribati</option>
+                                        <option value="Kuwait">Kuwait</option>
+                                        <option value="Kyrgyzstan">Kyrgyzstan</option>
+                                        <option value="Laos">Laos</option>
+                                        <option value="Latvia">Latvia</option>
+                                        <option value="Lebanon">Lebanon</option>
+                                        <option value="Lesotho">Lesotho</option>
+                                        <option value="Liberia">Liberia</option>
+                                        <option value="Libya">Libya</option>
+                                        <option value="Liechtenstein">Liechtenstein</option>
+                                        <option value="Lithuania">Lithuania</option>
+                                        <option value="Luxembourg">Luxembourg</option>
+                                        <option value="Madagascar">Madagascar</option>
+                                        <option value="Malawi">Malawi</option>
+                                        <option value="Malaysia">Malaysia</option>
+                                        <option value="Maldives">Maldives</option>
+                                        <option value="Mali">Mali</option>
+                                        <option value="Malta">Malta</option>
+                                        <option value="Marshall Islands">Marshall Islands</option>
+                                        <option value="Mauritania">Mauritania</option>
+                                        <option value="Mauritius">Mauritius</option>
+                                        <option value="Mexico">Mexico</option>
+                                        <option value="Micronesia">Micronesia</option>
+                                        <option value="Moldova">Moldova</option>
+                                        <option value="Monaco">Monaco</option>
+                                        <option value="Mongolia">Mongolia</option>
+                                        <option value="Montenegro">Montenegro</option>
+                                        <option value="Morocco">Morocco</option>
+                                        <option value="Mozambique">Mozambique</option>
+                                        <option value="Myanmar (Burma)">Myanmar (Burma)</option>
+                                        <option value="Namibia">Namibia</option>
+                                        <option value="Nauru">Nauru</option>
+                                        <option value="Nepal">Nepal</option>
+                                        <option value="Netherlands">Netherlands</option>
+                                        <option value="New Zealand">New Zealand</option>
+                                        <option value="Nicaragua">Nicaragua</option>
+                                        <option value="Niger">Niger</option>
+                                        <option value="Nigeria">Nigeria</option>
+                                        <option value="North Korea">North Korea</option>
+                                        <option value="North Macedonia">North Macedonia</option>
+                                        <option value="Norway">Norway</option>
+                                        <option value="Oman">Oman</option>
+                                        <option value="Pakistan">Pakistan</option>
+                                        <option value="Palau">Palau</option>
+                                        <option value="Palestine State">Palestine State</option>
+                                        <option value="Panama">Panama</option>
+                                        <option value="Papua New Guinea">Papua New Guinea</option>
+                                        <option value="Paraguay">Paraguay</option>
+                                        <option value="Peru">Peru</option>
+                                        <option value="Philippines">Philippines</option>
+                                        <option value="Poland">Poland</option>
+                                        <option value="Portugal">Portugal</option>
+                                        <option value="Qatar">Qatar</option>
+                                        <option value="Romania">Romania</option>
+                                        <option value="Russia">Russia</option>
+                                        <option value="Rwanda">Rwanda</option>
+                                        <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+                                        <option value="Saint Lucia">Saint Lucia</option>
+                                        <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+                                        <option value="Samoa">Samoa</option>
+                                        <option value="San Marino">San Marino</option>
+                                        <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+                                        <option value="Saudi Arabia">Saudi Arabia</option>
+                                        <option value="Senegal">Senegal</option>
+                                        <option value="Serbia">Serbia</option>
+                                        <option value="Seychelles">Seychelles</option>
+                                        <option value="Sierra Leone">Sierra Leone</option>
+                                        <option value="Singapore">Singapore</option>
+                                        <option value="Slovakia">Slovakia</option>
+                                        <option value="Slovenia">Slovenia</option>
+                                        <option value="Solomon Islands">Solomon Islands</option>
+                                        <option value="Somalia">Somalia</option>
+                                        <option value="South Africa">South Africa</option>
+                                        <option value="South Korea">South Korea</option>
+                                        <option value="South Sudan">South Sudan</option>
+                                        <option value="Spain">Spain</option>
+                                        <option value="Sri Lanka">Sri Lanka</option>
+                                        <option value="Sudan">Sudan</option>
+                                        <option value="Suriname">Suriname</option>
+                                        <option value="Sweden">Sweden</option>
+                                        <option value="Switzerland">Switzerland</option>
+                                        <option value="Syria">Syria</option>
+                                        <option value="Taiwan">Taiwan</option>
+                                        <option value="Tajikistan">Tajikistan</option>
+                                        <option value="Tanzania">Tanzania</option>
+                                        <option value="Thailand">Thailand</option>
+                                        <option value="Togo">Togo</option>
+                                        <option value="Tonga">Tonga</option>
+                                        <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                                        <option value="Tunisia">Tunisia</option>
+                                        <option value="Turkey">Turkey</option>
+                                        <option value="Turkmenistan">Turkmenistan</option>
+                                        <option value="Tuvalu">Tuvalu</option>
+                                        <option value="Uganda">Uganda</option>
+                                        <option value="Ukraine">Ukraine</option>
+                                        <option value="United Arab Emirates">United Arab Emirates</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="United States">United States</option>
+                                        <option value="Uruguay">Uruguay</option>
+                                        <option value="Uzbekistan">Uzbekistan</option>
+                                        <option value="Vanuatu">Vanuatu</option>
+                                        <option value="Vatican City">Vatican City</option>
+                                        <option value="Venezuela">Venezuela</option>
+                                        <option value="Vietnam">Vietnam</option>
+                                        <option value="Yemen">Yemen</option>
+                                        <option value="Zambia">Zambia</option>
+                                        <option value="Zimbabwe">Zimbabwe</option>
+                                    </select>
+                                     </div>
+
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Gender <span>*</span></label>
+                                        <select class="form-select" name="gender" required>
+                                            <option>Male</option>
+                                            <option>Female</option>
+                                        </select>
+                                    </div>
+
+                                    
+                                      <div class="col-md-6">
+                                        <label class="form-label">City<span>*</span></label>
+                                        <input type="text" name="city" class="form-control" placeholder="City"  required />
+                                    </div>
+
+                                    <div class="col-md-6 position-relative">
+                                            <label class="form-label">Password <span>*</span></label>
+                                            <div class="password-wrapper">
+                                                <input 
+                                                type="password" 
+                                                name="password" 
+                                                id="password" 
+                                                class="form-control pe-5" 
+                                                placeholder="Password" 
+                                                required 
+                                                />
+                                                <i class="toggle-password bi bi-eye-slash" id="togglePassword"></i>
+                                            </div>
+                                            </div>
+
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Date of Birth <span>*</span></label>
+                                        <input type="date" class="form-control" name="date_of_birth" value="1997-01-01" required />
+                                    </div>
+
+                                
+
+                                    
+                                    <div class="col-12 mt-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="agree" id="agree" required />
+                                            <label class="form-check-label" for="agree">
+                                                You agree to our
+                                                <a href="#" class="rules-link">rules & regulations</a>
+                                            </label>
+                                        </div>
+                                    </div>
+                                <div class="text-center mt-4">
+                                <p>Already have an account? <a href="{% url 'login' %}" class="rules-link">Login here</a></p>
+                            </div>
+
+                                    <div class="col-12 mt-4">
+                                        <button class="register-btn w-100 text-white fw-semibold" type="submit">
+                                            Register
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <div class="partner-logos-section d-flex flex-wrap justify-content-center gap-3">
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner1.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner2.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner3.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner4.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner5.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner6.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner7.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner8.png' %}" alt="logo" />
+
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner9.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner10.png' %}" alt="logo" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </main>
+    <div class="backtotop-wrap cursor-pointer">
+        <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <script src="{% static 'assets/js/vendor/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/swiper.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/wow.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nice-select.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/ajax-form.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/easypie.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/purecounter.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nouislider.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/apexcharts.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/typed.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+
+    {% comment %} toatify links {% endcomment %}
+     <!-- Toastify CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <!-- Toastify JS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+    {% comment %} registeration script {% endcomment %}
+<!-- ✅ Add this HTML (at the bottom of your body) -->
+<div id="preloader">
+  <div class="spinner"></div>
+</div>
+
+<!-- ✅ Updated Script -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector(".register-form");
+  const preloader = document.getElementById("preloader");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Show preloader
+    preloader.classList.add("active");
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("{% url 'register_user' %}", {
+        method: "POST",
+        headers: { "X-CSRFToken": getCookie("csrftoken") },
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      // Hide preloader
+      preloader.classList.remove("active");
+
+      if (response.ok) {
+        showToast(data.message || "Registration successful!", "success");
+        setTimeout(() => {
+          window.location.href = data.redirect_url || "{% url 'login' %}";
+        }, 1500);
+      } else {
+        showToast(data.error || "Something went wrong!", "error");
+      }
+    } catch (error) {
+      preloader.classList.remove("active");
+      showToast("Network error. Please try again.", "error");
+    }
+  });
+
+  // 🔹 Helper: Show toast
+  function showToast(message, type = "success") {
+    const isMobile = window.innerWidth < 768;
+
+    Toastify({
+      text: message,
+      duration: 4000,
+      close: true,
+      gravity: isMobile ? "center" : "top",
+      position: isMobile ? "center" : "right",
+      stopOnFocus: true,
+      style: {
+        background: type === "success" ? "#064e3b" : "#ffffff",
+        color: type === "success" ? "#ffffff" : "#b91c1c",
+        borderBottom: type === "error" ? "3px solid #b91c1c" : "none",
+        borderRadius: "10px",
+        fontWeight: "600",
+        boxShadow: "0 2px 10px rgba(0,0,0,0.15)",
+        padding: "14px 18px",
+        width: isMobile ? "80%" : "auto",
+        textAlign: "center",
+      },
+    }).showToast();
+  }
+
+  // 🔹 Helper: Get CSRF token
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let cookie of cookies) {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+});
+</script>
+
+
+{% comment %} toggle password {% endcomment %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const passwordInput = document.getElementById("password");
+  const togglePassword = document.getElementById("togglePassword");
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.getAttribute("type") === "password";
+    passwordInput.setAttribute("type", isPassword ? "text" : "password");
+    togglePassword.classList.toggle("bi-eye");
+    togglePassword.classList.toggle("bi-eye-slash");
+  });
+});
+</script>
+
+
+
+
+</body>
+
+</html>

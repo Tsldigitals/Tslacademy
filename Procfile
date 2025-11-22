@@ -1,0 +1,1 @@
+web: gunicorn tsl_academy.wsgi --log-file -

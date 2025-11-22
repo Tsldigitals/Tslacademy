@@ -1,0 +1,504 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TSL Academy | Login</title>
+
+    <meta name="description" content="Login to TSL Academy to access your digital training dashboard.">
+    <meta name="keywords" content="TSL Academy login, student portal, digital skills training, branding, storytelling, marketing">
+    <meta name="author" content="TSL Academy">
+     <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
+
+    
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/fontawesome-pro.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/spacing.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+     <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+    />
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "TSL Academy",
+            "url": "https://yourdomain.com",
+            "logo": "https://yourdomain.com/assets/images/favicon.png",
+            "description": "TSL Academy provides expert-led digital training in storytelling, branding, content marketing, and digital marketing fundamentals.",
+            "sameAs": [
+                "https://facebook.com/tslacademy",
+                "https://instagram.com/tslacademy",
+                "https://twitter.com/tslacademy"
+            ]
+        }
+    </script>
+
+    <style>
+        /* Base Layout & Reset */
+        .g-0 {
+            --bs-gutter-x: 0;
+        }
+
+        /* Left Sidebar Styling */
+        .register-sidebar-left {
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+            height: 100%;
+        }
+        .back-to-site {
+            color: #138d38;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .sidebar-graphic {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .sidebar-image {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* Right Form Styling */
+        .register-form-right {
+            padding: 40px;
+        }
+        .form-container {
+            max-width: 450px;
+            width: 100%;
+        }
+        .form-container .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #222;
+        }
+        .form-container .subtitle {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px !important;
+        }
+
+        /* Form Styling */
+        .register-form .form-label {
+            font-weight: 500;
+            color: #222;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+        .register-form .form-control {
+            border-radius: 6px;
+            border: 1px solid #d8d8d8;
+            padding: 10px 12px;
+            height: 46px;
+            font-size: 15px;
+            color: #333;
+        }
+        .register-form .form-control:focus {
+            border-color: #138d38;
+            box-shadow: 0 0 0 0.15rem rgba(19, 141, 56, 0.25);
+        }
+
+        /* Checkbox & Link */
+        .form-check-input:checked {
+            background-color: #138d38;
+            border-color: #138d38;
+        }
+        .form-check-label, .rules-link {
+            color: #555;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .forgot-password {
+            color: #138d38;
+            text-decoration: none;
+            font-weight: 500;
+            float: right;
+        }
+
+        /* Button Styling */
+        .register-btn {
+            background-color: #138d38;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .register-btn:hover {
+            background-color: #0f7830 !important;
+        }
+
+        /* Partner Logos */
+        .partner-logos-section {
+            padding-top: 30px;
+            margin-top: 30px !important;
+            border-top: 1px solid #eee;
+        }
+        .partner-logos-section img {
+            height: 30px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media(max-width:1200px){
+            .form-container{
+                margin-top:100px;
+            }
+        }
+        @media(min-width:1200px){
+            .form-container{
+                margin-top: -100px;
+            }
+        }
+        @media (max-width: 1200px) {
+            .register-sidebar-left {
+                display: none !important;
+            }
+            .register-form-right {
+                width: 100% !important; 
+            }
+        }
+        @media (max-width: 768px) {
+            .register-form-right {
+                padding: 20px;
+            }
+            .form-container{
+                margin-top:0;
+            }
+        }
+
+        /* Checkbox click fix */
+        .form-check {
+            position: relative;
+            z-index: 10;
+        }
+        .form-check-input {
+            position: relative;
+            z-index: 11;
+            cursor: pointer;
+        }
+        .register-form-right,
+        .form-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #777;
+  transition: color 0.3s ease, transform 0.2s ease;
+  font-size: 1.2rem;
+}
+
+.toggle-password:hover {
+  color: #064e3b; /* matches your green theme */
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Ensure good tap area on mobile */
+@media (max-width: 576px) {
+  .toggle-password {
+    right: 12px;
+    font-size: 1.3rem;
+  }
+}
+
+    </style>
+</head>
+
+<body style="background-color:#F7F7F7;">
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <div class="bd-preloader-content">
+                    <div class="bd-preloader-logo">
+                        <div class="bd-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round"></circle>
+                            </svg>
+                        </div>
+                        <img src="{% static 'assets/images/logo/preloader-icon.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="register-page-main">
+            <div style="background-color:#F7F7F7;" class="container-fluid p-0">
+                <div class="row g-0">
+
+                    <!-- Left Sidebar -->
+                    <div class="col-xl-3 d-xl-block d-none register-sidebar-left">
+                        <div class="sidebar-content">
+                            <a href="{%  url 'home' %}" class="back-to-site">
+                                <i class="fas fa-arrow-left me-2"></i>Back to site
+                            </a>
+                            <div class="sidebar-graphic">
+                                <img src="{% static 'assets/images/tsl_academic_pics/Frame_30.png' %}" alt="TSL Graphic" class="img-fluid sidebar-image">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="col-xl-9 col-12 d-flex justify-content-center align-items-center register-form-right">
+                        <div class="form-container">
+                            <h1 class="title mb-1">Welcome Back</h1>
+                            <p class="subtitle mb-4">Login to continue your learning journey</p>
+
+                            <form action="#" class="register-form">
+                              {% csrf_token %}
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">Email address <span>*</span></label>
+                                        <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+                                    </div>
+
+                                  
+
+                                     <div class="col-12 position-relative">
+                                            <label class="form-label">Password <span>*</span></label>
+                                            <div class="password-wrapper">
+                                                <input 
+                                                type="password" 
+                                                name="password" 
+                                                id="password" 
+                                                class="form-control pe-5" 
+                                                placeholder="Password" 
+                                                required 
+                                                />
+                                                <i class="toggle-password bi bi-eye-slash" id="togglePassword"></i>
+                                            </div>
+                                             <a href="{% url 'password_recovery' %}" class="forgot-password mt-1 d-block">Forgot password?</a>
+                                            </div>
+
+                                    <div class="col-12 mt-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="remember" />
+                                            <label class="form-check-label" for="remember">Remember me</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+                                        <button class="register-btn w-100 text-white fw-semibold" type="submit">
+                                            Login
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="text-center mt-4">
+                                <p>Don’t have an account? <a href="{% url 'register' %}" class="rules-link">Register here</a></p>
+                            </div>
+
+                            <div class="partner-logos-section d-flex flex-wrap justify-content-center gap-3">
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner1.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner2.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner3.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner4.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner5.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner6.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner7.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner8.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner9.png' %}" alt="logo" />
+                                <img src="{% static 'assets/images/tsl_academic_pics/partner10.png' %}" alt="logo" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'assets/js/vendor/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/swiper.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/wow.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nice-select.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/ajax-form.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/easypie.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/purecounter.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nouislider.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/apexcharts.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/typed.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+
+    {% comment %} login scripts and toatify scripts {% endcomment %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector(".register-form");
+
+    // 🔹 Create and append spinner (hidden by default)
+    const spinner = document.createElement("div");
+    spinner.innerHTML = `
+        <div id="spinner-overlay" style="
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background-color:rgba(255,255,255,0.8);
+            z-index:9999;
+            display:none; /* ✅ hidden initially */
+            align-items:center;
+            justify-content:center;
+            transition: opacity 0.3s ease;
+        ">
+            <div class="spinner" style="
+                border:5px solid #e0f2f1;
+                border-top:5px solid #064e3b;
+                border-radius:50%;
+                width:50px; height:50px;
+                animation: spin 1s linear infinite;
+            "></div>
+        </div>
+        <style>
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    `;
+    document.body.appendChild(spinner);
+
+    const spinnerOverlay = document.getElementById("spinner-overlay");
+
+    // 🔹 Form submission logic
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+
+        // Show spinner
+        spinnerOverlay.style.display = "flex";
+        spinnerOverlay.style.opacity = "1";
+
+        try {
+            const response = await fetch("{% url 'login_user' %}", {
+                method: "POST",
+                headers: { "X-CSRFToken": getCookie("csrftoken") },
+                body: formData,
+            });
+
+            const data = await response.json();
+
+            // Hide spinner after short delay
+            setTimeout(() => {
+                spinnerOverlay.style.opacity = "0";
+                setTimeout(() => spinnerOverlay.style.display = "none", 300);
+            }, 600);
+
+            if (response.ok) {
+                showToast(data.message || "Login successful!", "success");
+                setTimeout(() => {
+                    window.location.href = data.redirect_url || "/";
+                }, 1500);
+            } else {
+                showToast(data.error || "Invalid credentials.", "error");
+            }
+        } catch (error) {
+            spinnerOverlay.style.display = "none";
+            showToast("Network error. Please try again.", "error");
+        }
+    });
+
+    // 🔹 Toastify notification helper
+    function showToast(message, type = "success") {
+        const isMobile = window.innerWidth < 768;
+        Toastify({
+            text: message,
+            duration: 4000,
+            close: true,
+            gravity: isMobile ? "center" : "top",
+            position: isMobile ? "center" : "right",
+            stopOnFocus: true,
+            style: {
+                background: type === "success" ? "#064e3b" : "#ffffff",
+                color: type === "success" ? "#ffffff" : "#b91c1c",
+                borderBottom: type === "error" ? "3px solid #b91c1c" : "none",
+                borderRadius: "10px",
+                fontWeight: "600",
+                boxShadow: "0 2px 10px rgba(0,0,0,0.15)",
+                padding: "14px 18px",
+                width: isMobile ? "80%" : "auto",
+                textAlign: "center",
+            },
+        }).showToast();
+    }
+
+    // 🔹 Get CSRF token helper
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+});
+</script>
+
+{% comment %} toggle password  {% endcomment %}
+ 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const passwordInput = document.getElementById("password");
+  const togglePassword = document.getElementById("togglePassword");
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.getAttribute("type") === "password";
+    passwordInput.setAttribute("type", isPassword ? "text" : "password");
+    togglePassword.classList.toggle("bi-eye");
+    togglePassword.classList.toggle("bi-eye-slash");
+  });
+});
+</script>
+
+
+
+</body>
+</html>

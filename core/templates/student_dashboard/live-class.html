@@ -1,0 +1,456 @@
+{% extends "../student_dash_sections/base.html" %}
+{% load static %}
+{% load humanize %}
+{% load dict_extras %}
+{% block contents %}
+
+
+
+
+        
+        <div class="dashboard-body">
+
+    <!-- Breadcrumb Start -->
+<div class="breadcrumb mb-24">
+    <ul class="flex-align gap-4">
+        <li><a href="{% url 'home' %}" class="text-gray-200 fw-normal text-15 hover-text-main-600">Home</a></li>
+        <li> <span class="text-gray-500 fw-normal d-flex"><i class="ph ph-caret-right"></i></span> </li>
+        <li><span class="text-main-600 fw-normal text-15">{{ course.name_of_course }}</span></li>
+    </ul>
+</div>
+<!-- Breadcrumb End -->
+
+<div class="row gy-4">
+    <div class="col-md-8">
+       <div class="rounded-16 overflow-hidden position-relative">
+        {% if next_lesson.video %}
+            <video 
+                id="lesson-video" 
+                class="player" 
+                playsinline 
+                controls 
+                controlsList="nodownload" 
+                disablePictureInPicture
+                data-lesson-id="{{ next_lesson.id }}"
+                data-poster="{% if course.promotion_image %}{{ course.promotion_image.url }}{% else %}{% static 'dash_assets/images/thumbs/live-class.png' %}{% endif %}">
+                <source src="{{ next_lesson.video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        {% else %}
+            <div class="bg-gray-100 d-flex align-items-center justify-content-center rounded-16" style="height: 400px;">
+                <div class="text-center">
+                    <i class="ph ph-video-slash text-gray-400" style="font-size: 48px;"></i>
+                    <p class="text-gray-600 mt-8 mb-0">No video available for this lesson.</p>
+                </div>
+            </div>
+        {% endif %}
+</div>
+
+<!-- Course Card Start -->
+<div class="card mt-24" id="question-section">
+  <div class="card-body">
+    <div class="pb-24 flex-between gap-4 flex-wrap">
+      <h5 class="mb-12 fw-bold">
+        Ask a Question  (<span id="question-count">{{ course.questions.count }}</span>)
+      </h5>
+      <a href="#" id="see-all-btn" class="btn btn-outline-gray text-gray-500 text-13 py-8 px-8 rounded-4">
+        See All
+      </a>
+    </div>
+
+    <!-- ---------- Visible list (only 2 recent) ---------- -->
+    <ul class="comment-list" id="question-list"
+        data-last="{% if course.questions.exists %}{{ course.questions.last.created_at|date:'c' }}{% endif %}"
+        data-initial="{% for q in course_questions %}{{ q|serialize_question:user|safe }}{% if not forloop.last %},{% endif %}{% endfor %}">
+
+      {% for question in course_questions|slice:":2" %}
+      <li style="margin-bottom:30px;" class="question-item" data-qid="{{ question.id }}">
+        <div class="d-flex align-items-start gap-8 flex-xs-row flex-column">
+          <img src="{% if question.user.profile_pic %}{{ question.user.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}"
+               alt="Avatar"
+               class="w-30 h-30 rounded-circle object-fit-cover flex-shrink-0">
+          <div class="flex-grow-1">
+            <div class="flex-align flex-wrap gap-8">
+              <h6 class="text-15 fw-bold mb-0">{{ question.user.get_full_name|default:question.user.username }}</h6>
+              {% if question.user == request.user %}
+              <span class="py-0 px-8 bg-main-50 text-main-600 rounded-4 text-15 fw-medium">You</span>
+              {% endif %}
+              <span class="text-gray-300 text-13">{{ question.created_at|date:"g:iA, M d" }}</span>
+            </div>
+            <p class="text-12 text-gray-600 mt-8">{{ question.question_text }}</p>
+
+            <!-- ---------- Replies / Answers Section ---------- -->
+{% if question.answers.exists %}
+<ul class="reply-list mt-12 ps-4 border-start border-gray-200">
+  {% for reply in question.answers.all %}
+  <li class="mb-12">
+    <div class="d-flex align-items-start gap-6">
+      <img src="{% if reply.user.profile_pic %}{{ reply.user.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}" 
+           alt="Avatar" class="w-26 h-26 rounded-circle object-fit-cover flex-shrink-0">
+      <div class="flex-grow-1">
+        <div class="flex-align flex-wrap gap-6">
+          <h6 class="text-13 fw-bold mb-0">{{ reply.user.get_full_name|default:reply.user.username }}</h6>
+          {% if reply.user == request.user %}
+          <span class="py-0 px-6 bg-main-50 text-main-600 rounded-4 text-12 fw-medium">You</span>
+          {% endif %}
+          <span class="text-gray-300 text-12">{{ reply.created_at|date:"g:iA, M d" }}</span>
+        </div>
+        <p class="text-12 text-gray-600 mt-4">{{ reply.answer_text }}</p>
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+<!-- ---------- End Replies / Answers ---------- -->
+
+
+          </div>
+        </div>
+      </li>
+      {% empty %}
+      <li id="no-questions" class="text-gray-500 text-13">No questions yet.</li>
+      {% endfor %}
+    </ul>
+
+    <!-- ---------- Hidden full list (shown on “See All”) ---------- -->
+    <ul class="comment-list d-none" id="full-question-list"></ul>
+
+    <!-- Question Form -->
+    <form id="question-form" class="position-relative mt-44">
+      {% csrf_token %}
+      <input type="hidden" name="course_id" value="{{ course.id }}">
+      <input type="text" name="question_text" id="question-input"
+             class="form-control bg-main-50 border-0 py-18 pe-54"
+             placeholder="Drop your questions here..." required>
+      <button type="submit"
+              class="w-40 h-40 flex-center rounded-8 bg-white text-main-600 hover-bg-main-600 hover-text-white transition-1 position-absolute inset-inline-end-0 top-50 translate-middle-y me-8">
+        <i class="ph ph-paper-plane-tilt"></i>
+      </button>
+    </form>
+  </div>
+</div>
+<!-- Course Card End -->
+
+
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="flex-between flex-wrap mb-12">
+                    <h5 class="mb-0 fw-bold">Your Lesson</h5>
+                    <span class="text-13">
+                        {{ completed_lessons_count }}/{{ course.lessons.count }}
+                    </span>
+                </div>
+                <div class="flex-align gap-8 mb-12">
+                    <span class="text-main-600 flex-shrink-0 text-13 fw-medium">{{ course_progress.progress_percent|floatformat:0 }}%</span>
+                    <div class="progress w-100 bg-main-100 rounded-pill h-4" role="progressbar" 
+                         aria-label="Basic example" aria-valuenow="{{ course_progress.progress_percent }}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar bg-main-600 rounded-pill" style="width: {{ course_progress.progress_percent }}%"></div>
+                    </div>
+                </div>
+                <ul class="lesson-list">
+                {% for lesson in lessons %}
+                {% with lp=lesson_progress|get_item:lesson.id %}
+                <li class="lesson-list__item d-flex align-items-start gap-16 {% if lesson == next_lesson %}active{% endif %} 
+                    {% if lp and lp.status == 'completed' %}completed{% endif %}">
+                    <span class="circle w-16 h-16 flex-center rounded-circle text-main-100 text-13 flex-shrink-0">
+                        {% if lp and lp.status == 'completed' %}
+                            <i class="ph-fill ph-check-circle"></i>
+                        {% else %}
+                            <i class="ph ph-play-circle"></i>
+                        {% endif %}
+                    </span>
+                    <div class="flex-grow-1">
+                        <a href="?lesson={{ lesson.id }}#player" 
+                        class="text-13 text-heading d-block text-gray-600 fw-medium hover-text-main-600
+                                {% if lesson != next_lesson and not lp.status == 'completed' %}text-muted{% endif %}">
+                            {{ lesson.title }}
+                            <span class="text-13 text-heading d-block text-gray-600 fw-medium">
+                                {% if lp and lp.status == 'completed' %}
+                                    Completed: {{ lp.completed_at|date:"d M y. g:iA" }}
+                                {% elif lesson == next_lesson %}
+                                    Playing now
+                                {% else %}
+                                    {% if lp %}In progress{% else %}Not started{% endif %}
+                                {% endif %}
+                            </span>
+                        </a>
+                    </div>
+                </li>
+                {% endwith %}
+                {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('lesson-video');
+    if (!video) return;
+
+    const lessonId = video.dataset.lessonId;
+    const updateUrl = "{% url 'update_lesson_progress' %}";
+    const csrfToken = '{{ csrf_token }}';
+
+    let lastSentTime = 0;
+    let progressInterval = null;
+
+    function sendProgress(action, currentTime = 0, force = false) {
+        const now = Date.now();
+        if (!force && ['pause', 'seeked'].includes(action) && now - lastSentTime < 2000) return;
+        lastSentTime = now;
+
+        const formData = new FormData();
+        formData.append('lesson_id', lessonId);
+        formData.append('action', action);
+        if (currentTime) formData.append('watched_seconds', Math.floor(currentTime));
+
+        fetch(updateUrl, {
+            method: 'POST',
+            body: formData,
+            headers: { 'X-CSRFToken': csrfToken }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && action === 'ended') {
+                const nextId = data.next_lesson_id;
+                if (nextId) {
+                    setTimeout(() => {
+                        window.location.href = `?lesson=${nextId}#player`;
+                    }, 1000);
+                } else {
+                    console.log('🎉 Course fully completed!');
+                }
+            }
+        })
+        .catch(err => console.error('Progress update failed:', err));
+    }
+
+    // === EVENT HANDLERS ===
+    video.addEventListener('play', () => {
+        sendProgress('play', video.currentTime, true);
+        // heartbeat update every 15s while playing
+        if (!progressInterval) {
+            progressInterval = setInterval(() => {
+                if (!video.paused && !video.ended) {
+                    sendProgress('seeked', video.currentTime);
+                }
+            }, 15000);
+        }
+    });
+
+    video.addEventListener('pause', () => {
+        sendProgress('pause', video.currentTime, true);
+        clearInterval(progressInterval);
+        progressInterval = null;
+    });
+
+    video.addEventListener('seeked', () => {
+        sendProgress('seeked', video.currentTime, true);
+    });
+
+    video.addEventListener('ended', () => {
+        sendProgress('ended', video.duration, true);
+        clearInterval(progressInterval);
+        progressInterval = null;
+    });
+});
+</script>
+
+
+<script>
+(function () {
+  const pollInterval = 5000;
+  const list           = document.getElementById("question-list");          
+  const fullList       = document.getElementById("full-question-list");   
+  const countSpan      = document.getElementById("question-count");
+  const seeAllBtn      = document.getElementById("see-all-btn");
+  const form           = document.getElementById("question-form");
+  const input          = document.getElementById("question-input");
+  const noQuestionsLi  = document.getElementById("no-questions");
+
+  let allQuestions = [];          // full array (newest first)
+  let displayedCount = {{ course.questions.count }};
+  let isExpanded = false;
+
+  /* --------------------------------------------------------------- */
+  /* 1. CSRF + URLs */
+  /* --------------------------------------------------------------- */
+  function getCookie(name) {
+    const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return v ? v.pop() : '';
+  }
+  const csrftoken = getCookie('csrftoken');
+  const courseQuestionsUrl = "{% url 'course_questions' course.id %}";
+  const addQuestionUrl     = "{% url 'add_question' course.id %}";
+
+  /* --------------------------------------------------------------- */
+  /* 2. Render a single question (keeps your exact HTML) */
+  /* --------------------------------------------------------------- */
+  function renderQuestion(q, target) {
+    if (document.querySelector(`[data-qid="${q.id}"]`)) return;
+
+    const li = document.createElement("li");
+    li.style.marginBottom = "30px";
+    li.className = "question-item";
+    li.dataset.qid = q.id;
+    li.innerHTML = `
+      <div class="d-flex align-items-start gap-8 flex-xs-row flex-column">
+        <img src="${q.user_avatar}" alt="Avatar"
+             class="w-30 h-30 rounded-circle object-fit-cover flex-shrink-0">
+        <div>
+          <div class="flex-align flex-wrap gap-8">
+            <h6 class="text-15 fw-bold mb-0">${q.user_full_name}</h6>
+            ${q.is_me ? '<span class="py-0 px-8 bg-main-50 text-main-600 rounded-4 text-15 fw-medium">You</span>' : ''}
+            <span class="text-gray-300 text-13">${q.created_at_time}</span>
+          </div>
+          <p class="text-12 text-gray-600 mt-8">${q.question_text}</p>
+        </div>
+      </div>`;
+    target.prepend(li);
+  }
+
+  /* --------------------------------------------------------------- */
+  /* 3. Remove “No questions yet.” */
+  /* --------------------------------------------------------------- */
+  function removeEmptyState() {
+    if (noQuestionsLi && list.children.length > 0) {
+      noQuestionsLi.remove();
+    }
+  }
+
+  /* --------------------------------------------------------------- */
+  /* 4. Show only 2 recent */
+  /* --------------------------------------------------------------- */
+  function showRecent() {
+    list.innerHTML = "";
+    const recent = allQuestions.slice(0, 2);
+    recent.forEach(q => renderQuestion(q, list));
+    if (allQuestions.length === 0) {
+      list.innerHTML = '<li id="no-questions" class="text-gray-500 text-13">No questions yet.</li>';
+    }
+    removeEmptyState();
+  }
+
+  /* --------------------------------------------------------------- */
+  /* 5. Show ALL */
+  /* --------------------------------------------------------------- */
+  function showAll() {
+    fullList.innerHTML = "";
+    allQuestions.forEach(q => renderQuestion(q, fullList));
+    list.classList.add("d-none");
+    fullList.classList.remove("d-none");
+    seeAllBtn.textContent = "Show Less";
+    isExpanded = true;
+  }
+
+  /* --------------------------------------------------------------- */
+  /* 6. Collapse back */
+  /* --------------------------------------------------------------- */
+  function showLess() {
+    fullList.classList.add("d-none");
+    list.classList.remove("d-none");
+    seeAllBtn.textContent = "See All";
+    isExpanded = false;
+  }
+
+  /* --------------------------------------------------------------- */
+  /* 7. Toggle button */
+  /* --------------------------------------------------------------- */
+  seeAllBtn.addEventListener("click", e => {
+    e.preventDefault();
+    if (isExpanded) {
+      showLess();
+    } else if (allQuestions.length > 2) {
+      showAll();
+    }
+  });
+
+  /* --------------------------------------------------------------- */
+  /* 8. Load initial data (all questions) */
+  /* --------------------------------------------------------------- */
+  const initialJSON = list.dataset.initial ? JSON.parse('[' + list.dataset.initial + ']') : [];
+  allQuestions = initialJSON.sort((a, b) => new Date(b.created_at_iso) - new Date(a.created_at_iso));
+  displayedCount = allQuestions.length;
+  countSpan.textContent = displayedCount;
+
+  // Render only the 2 newest
+  showRecent();
+
+  /* --------------------------------------------------------------- */
+  /* 9. Add a new question (live) */
+  /* --------------------------------------------------------------- */
+  function addQuestion(q) {
+    if (allQuestions.some(x => x.id === q.id)) return;
+    allQuestions.unshift(q);               // newest first
+    displayedCount++;
+    countSpan.textContent = displayedCount;
+
+    if (!isExpanded) {
+      showRecent();                        // keep 2-recent view
+    } else {
+      renderQuestion(q, fullList);
+    }
+    removeEmptyState();
+  }
+
+  /* --------------------------------------------------------------- */
+  /* 10. Poll for new questions */
+  /* --------------------------------------------------------------- */
+  let last = list.dataset.last || "";
+  async function poll() {
+    if (!last) return;
+    try {
+      const res = await fetch(`${courseQuestionsUrl}?since=${encodeURIComponent(last)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      data.questions?.forEach(q => {
+        addQuestion(q);
+        last = q.created_at_iso;
+      });
+    } catch (e) { console.error(e); }
+  }
+  setTimeout(() => setInterval(poll, pollInterval), pollInterval);
+
+  /* --------------------------------------------------------------- */
+  /* 11. Submit new question */
+  /* --------------------------------------------------------------- */
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    const body = new URLSearchParams();
+    body.append("question_text", text);
+
+    try {
+      const res = await fetch(addQuestionUrl, {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrftoken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body
+      });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error || "Error"); return; }
+
+      addQuestion(data.question);
+      last = data.question.created_at_iso;
+      input.value = "";
+    } catch (err) { console.error(err); }
+  });
+
+})();
+</script>
+
+
+        {% endblock contents %}

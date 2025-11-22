@@ -1,0 +1,193 @@
+{% extends "../admin_sections/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block contents %}
+
+        
+        <div class="dashboard-body">
+            <!-- Breadcrumb Start -->
+<div class="breadcrumb mb-24">
+    <ul class="flex-align gap-4">
+        <li><a href="index.html" class="text-gray-200 fw-normal text-15 hover-text-main-600">Home</a></li>
+        <li> <span class="text-gray-500 fw-normal d-flex"><i class="ph ph-caret-right"></i></span> </li>
+        <li><span class="text-main-600 fw-normal text-15">Analytics</span></li>
+    </ul>
+</div>
+<!-- Breadcrumb End -->
+
+            <div class="row gy-4">
+                <div class="col-lg-9">
+                  <!-- Widgets Start -->
+<div class="row gy-4">
+    <!-- Total Students -->
+    <div class="col-xl-4 col-sm-6">
+        <div class="card h-100">
+            <div class="card-body pe-0">
+                <div class="flex-align gap-12">
+                    <span class="flex-shrink-0 w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-2xl">
+                        <i class="ph-fill ph-users-three"></i>
+                    </span>
+                    <span class="text-16 text-heading">Total Students</span>
+                </div>
+                <div class="flex-between align-items-end">
+                    <div class="">
+                        <h4 class="mb-4">{{ total_students|default:"0" }}</h4>
+                        <div class="flex-align gap-8">
+                            <span class="text-success-600 text-15"><i class="ph ph-arrow-up"></i></span>
+                            <span class="text-success-600 text-15">+12%</span>
+                        </div>
+                    </div>
+                    <div class="flex-between gap-8">
+                        <div id="complete-course1" class="remove-tooltip-title rounded-tooltip-value"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Sales -->
+    <div class="col-xl-4 col-sm-6">
+        <div class="card h-100">
+            <div class="card-body pe-0">
+                <div class="flex-align gap-12">
+                    <span class="flex-shrink-0 w-56 h-56 flex-center rounded-circle bg-success-600 text-white text-2xl">
+                        <i class="ph-fill ph-wallet"></i>
+                    </span>
+                    <span class="text-16 text-heading">Total Sales</span>
+                </div>
+                <div class="flex-between align-items-end">
+                    <div class="">
+                        <h4 class="mb-4">₦{{ total_sales|default:"0.00" }}</h4>
+                        <div class="flex-align gap-8">
+                            <span class="text-success-600 text-15"><i class="ph ph-arrow-up"></i></span>
+                            <span class="text-success-600 text-15">+8%</span>
+                        </div>
+                    </div>
+                    <div class="flex-between gap-8">
+                        <div id="complete-course2" class="remove-tooltip-title rounded-tooltip-value"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Courses -->
+    <div class="col-xl-4 col-sm-6">
+        <div class="card h-100">
+            <div class="card-body pe-0">
+                <div class="flex-align gap-12">
+                    <span class="flex-shrink-0 w-56 h-56 flex-center rounded-circle bg-purple-600 text-white text-2xl">
+                        <i class="ph-fill ph-books"></i>
+                    </span>
+                    <span class="text-16 text-heading">Total Courses</span>
+                </div>
+                <div class="flex-between align-items-end">
+                    <div class="">
+                        <h4 class="mb-4">{{ total_courses|default:"0" }}</h4>
+                        <div class="flex-align gap-8">
+                            <span class="text-danger-600 text-15"><i class="ph ph-arrow-down"></i></span>
+                            <span class="text-danger-600 text-15">-2%</span>
+                        </div>
+                    </div>
+                    <div class="flex-between gap-8">
+                        <div id="complete-course3" class="remove-tooltip-title rounded-tooltip-value"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Widgets End -->
+
+
+                   
+
+                  <!-- Revenue Generate Start --> 
+<div class="card mt-24">
+    <div class="card-body">
+        <div class="mb-0 flex-between flex-wrap gap-8">
+            <h4 class="mb-0">Revenue Generated</h4>
+            <div class="flex-align gap-16 flex-wrap">
+                <select id="revenuePeriod" class="form-select form-control text-13 px-8 pe-24 py-8 rounded-8 w-auto">
+                    <option value="year">Yearly</option>
+                    <option value="month">Monthly</option>
+                    <option value="week">Weekly</option>
+                </select>
+            </div>
+        </div>
+        <div id="revenueGenerateChart" class="tooltip-style y-value-left mt-4"></div>
+    </div>
+</div>
+<!-- Revenue Generate End --> 
+
+                    
+                </div>
+
+                <div class="col-lg-3">
+
+                    <!-- Donut Chart Start -->
+                    <div class="card">
+                         <!-- Calendar Start -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="calendar">
+                                <div class="calendar__header">
+                                    <button type="button" class="calendar__arrow left"><i class="ph ph-caret-left"></i></button>
+                                    <p class="display h6 mb-0">""</p>
+                                    <button type="button" class="calendar__arrow right"><i class="ph ph-caret-right"></i></button>
+                                </div>
+                            
+                                <div class="calendar__week week">
+                                    <div class="calendar__week-text">Su</div>
+                                    <div class="calendar__week-text">Mo</div>
+                                    <div class="calendar__week-text">Tu</div>
+                                    <div class="calendar__week-text">We</div>
+                                    <div class="calendar__week-text">Th</div>
+                                    <div class="calendar__week-text">Fr</div>
+                                    <div class="calendar__week-text">Sa</div>
+                                </div>
+                                <div class="days"></div>
+                            </div>
+
+                            
+
+
+                         
+                            
+                        </div>
+                    </div>
+                    <!-- Calendar End -->
+                     
+                    </div>
+                    <!-- Donut Chart End -->
+
+                    <!-- Revenue/Engagement Card Start -->
+<div class="card mt-24 overflow-hidden">
+    <div class="card-header pb-8">
+        <div class="flex-between">
+            <h4 class="mb-0">Student Engagement</h4>
+            <select class="form-select form-control text-13 px-8 pe-24 py-8 rounded-8 w-auto">
+                <option value="year">Yearly</option>
+                <option value="month">Monthly</option>
+                <option value="week">Weekly</option>
+                <option value="day">Today</option>
+            </select>
+        </div>
+     
+    </div>
+    <div class="card-body p-0">
+        <div id="stackedColumnChart" style="height:250px;"></div>
+    </div>
+</div>
+<!-- Revenue/Engagement Card End -->
+
+                  
+
+
+
+                </div>
+            </div>
+        </div>
+       
+
+        {% endblock contents %}
