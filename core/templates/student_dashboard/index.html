@@ -3,6 +3,477 @@
 {% load humanize %}
 {% block contents %}
 
+<style>
+/* Welcome Banner Enhancements */
+.greetings-box {
+    position: relative;
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(19, 166, 112, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.greetings-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 50px rgba(19, 166, 112, 0.3);
+}
+
+.greetings-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-20px, 20px) rotate(5deg); }
+}
+
+.greetings-box h2 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.greetings-box .text-warning {
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.greetings-box p {
+    animation: fadeInUp 0.8s ease-out;
+    opacity: 0.95;
+}
+
+.greetings-box .btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.greetings-box .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(19, 166, 112, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.greetings-box .btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.greetings-box .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.greetings-box img:last-child {
+    animation: slideInRight 0.8s ease-out;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Card Enhancements */
+.card {
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Calendar Enhancements */
+.calendar {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.calendar__week-text {
+    font-weight: 600;
+    color: #6b7280;
+    transition: color 0.3s ease;
+}
+
+.calendar__week-text:hover {
+    color: #13A670;
+}
+
+/* Donut Chart Card Enhancement */
+.flex-align.flex-column {
+    transition: all 0.3s ease;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.flex-align.flex-column:hover {
+    background: #f9fafb;
+    transform: scale(1.05);
+}
+
+.flex-align.flex-column span:first-child {
+    transition: transform 0.3s ease;
+}
+
+.flex-align.flex-column:hover span:first-child {
+    transform: scale(1.2);
+}
+
+/* Course Card Enhanced Styles */
+.course-card-enhanced {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.course-card-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #13A670, #0f8c5a);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.course-card-enhanced:hover::before {
+    transform: scaleX(1);
+}
+
+.course-card-enhanced:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(19, 166, 112, 0.15);
+    border-color: #13A670;
+}
+
+.course-image-enhanced {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.course-image-enhanced::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.course-card-enhanced:hover .course-image-enhanced::after {
+    opacity: 1;
+}
+
+.course-image-enhanced img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-card-enhanced:hover .course-image-enhanced img {
+    transform: scale(1.08);
+}
+
+.course-badge-enhanced {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.course-card-enhanced:hover .course-badge-enhanced {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.course-title-enhanced {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.course-title-enhanced a {
+    color: #1f2937;
+    text-decoration: none;
+    background: linear-gradient(to right, #13A670 0%, #13A670 100%);
+    background-size: 0 2px;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.course-title-enhanced a:hover {
+    color: #13A670;
+    background-size: 100% 2px;
+}
+
+.progress-enhanced {
+    background-color: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar-enhanced {
+    background: linear-gradient(90deg, #13A670, #0f8c5a);
+    transition: width 0.6s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar-enhanced::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.author-avatar-enhanced {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.course-card-enhanced:hover .author-avatar-enhanced {
+    border-color: #13A670;
+    transform: scale(1.15);
+}
+
+.course-btn-enhanced {
+    background: linear-gradient(135deg, #13A670 0%, #0f8c5a 100%);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.course-btn-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.course-btn-enhanced:hover::before {
+    left: 100%;
+}
+
+.course-btn-enhanced:hover {
+    background: linear-gradient(135deg, #0f8c5a 0%, #0d7549 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(19, 166, 112, 0.4);
+}
+
+/* Tab Navigation Enhancement */
+.nav-pills .nav-link {
+    transition: all 0.3s ease;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-pills .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(19, 166, 112, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.nav-pills .nav-link:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #13A670 0%, #0f8c5a 100%);
+    box-shadow: 0 4px 15px rgba(19, 166, 112, 0.3);
+}
+
+/* Empty State Enhancements */
+.empty-state-enhanced {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+    border-radius: 20px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.empty-state-enhanced::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(19, 166, 112, 0.03) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.empty-state-enhanced img {
+    max-width: 200px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+.empty-state-enhanced p {
+    font-size: 16px;
+    color: #6b7280;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Course Card Stagger Animation */
+.course-card-enhanced {
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+.course-card-enhanced:nth-child(1) { animation-delay: 0.1s; }
+.course-card-enhanced:nth-child(2) { animation-delay: 0.2s; }
+.course-card-enhanced:nth-child(3) { animation-delay: 0.3s; }
+.course-card-enhanced:nth-child(4) { animation-delay: 0.4s; }
+.course-card-enhanced:nth-child(5) { animation-delay: 0.5s; }
+.course-card-enhanced:nth-child(6) { animation-delay: 0.6s; }
+.course-card-enhanced:nth-child(7) { animation-delay: 0.7s; }
+.course-card-enhanced:nth-child(8) { animation-delay: 0.8s; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .greetings-box h2 {
+        font-size: 24px;
+    }
+    
+    .greetings-box p {
+        font-size: 14px;
+    }
+    
+    .empty-state-enhanced img {
+        max-width: 150px;
+    }
+}
+</style>
+
      
 
         
@@ -10,7 +481,7 @@
             <div class="row gy-4">
                 <div class="col-lg-9">
                     <!-- Grettings Box Start -->
-                         <div class="greetings-box position-relative rounded-16 bg-main-600 overflow-hidden gap-16 flex-wrap z-1 p-4 p-md-5">
+                         <div class="greetings-box position-relative rounded-16 bg-success overflow-hidden gap-16 flex-wrap z-1 p-4 p-md-5">
                             <img src="{% static 'dash_assets/images/bg/grettings-pattern.png' %}" alt="" 
                                 class="position-absolute inset-block-start-0 inset-inline-start-0 z-n1 w-100 h-100 opacity-6">
 
@@ -148,7 +619,7 @@
         </div>
 
 
-                            <div class="flex-between gap-8 flex-wrap mt-24">
+                            <div class="flex-between gap-3 flex-wrap mt-24">
     <div class="flex-align flex-column text-center">
         <span class="w-12 h-12 bg-white border border-3 border-main-600 rounded-circle"></span>
         <span class="text-13 my-4 text-main-600">Completed</span>
@@ -221,9 +692,9 @@
                     {% for progress in not_started_courses %}
                     {% with course=progress.course %}
                     <div class="col-xxl-3 col-lg-4 col-sm-6">
-                        <div class="card border border-gray-100">
+                        <div class="card border border-gray-100 course-card-enhanced">
                             <div class="card-body p-8">
-                                <a href="#" class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8">
+                                <a href="#" class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8 course-image-enhanced">
                                     {% if course.promotion_image %}
                                         <img src="{{ course.promotion_image.url }}" alt="{{ course.name_of_course }} Image">
                                     {% else %}
@@ -231,7 +702,7 @@
                                     {% endif %}
                                 </a>
                                 <div class="p-8">
-                                    <span class="text-13 py-2 px-10 rounded-pill
+                                    <span class="text-13 py-2 px-10 rounded-pill course-badge-enhanced
                                         {% if course.course_type == 'marketing' %}bg-success-50 text-success-600
                                         {% elif course.course_type == 'development' %}bg-warning-50 text-warning-600
                                         {% elif course.course_type == 'design' %}bg-danger-50 text-danger-600
@@ -241,28 +712,27 @@
                                         {% else %}bg-gray-50 text-gray-600{% endif %} mb-16">
                                         {{ course.get_course_type_display }}
                                     </span>
-                                    <h5 class="mb-0">
+                                    <h5 class="mb-0 course-title-enhanced">
                                         <a href="#" class="hover-text-main-600">{{ course.name_of_course }}</a>
                                     </h5>
                                     <div class="flex-align gap-8 mt-12">
                                         <span class="text-main-600 flex-shrink-0 text-13 fw-medium">0%</span>
-                                        <div class="progress w-100 bg-main-100 rounded-pill h-8" role="progressbar"
+                                        <div class="progress w-100 bg-main-100 rounded-pill h-8 progress-enhanced" role="progressbar"
                                              aria-label="Course Progress"
                                              aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                                            <div class="progress-bar bg-main-600 rounded-pill" style="width: 0%"></div>
+                                            <div class="progress-bar bg-main-600 rounded-pill progress-bar-enhanced" style="width: 0%"></div>
                                         </div>
                                     </div>
                                     <div class="flex-align gap-8 flex-wrap mt-16">
                                     
                                     {% if course.created_by.profile_pic %}
-                                        <img class="w-28 h-28 rounded-circle object-fit-cover" src="{{ course.created_by.profile_pic.url }}" alt="{{ course.created_by.get_full_name  }} Image">
+                                        <img class="w-28 h-28 rounded-circle object-fit-cover author-avatar-enhanced" src="{{ course.created_by.profile_pic.url }}" alt="{{ course.created_by.get_full_name  }} Image">
                                     {% else %}
-                                        <img class="w-28 h-28 rounded-circle object-fit-cover" src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" alt="Placeholder">
+                                        <img class="w-28 h-28 rounded-circle object-fit-cover author-avatar-enhanced" src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" alt="Placeholder">
                                     {% endif %}
                                         <div>
                                             <span class="text-gray-600 text-13">
                                                 Created by
-                                                {% comment %} {% url 'profile' course.created_by.id %} {% endcomment %}
                                                 <a href="#"
                                                    class="fw-semibold text-gray-700 hover-text-main-600 hover-text-decoration-underline">
                                                     {{ course.created_by.get_full_name|default:course.created_by.username }}
@@ -277,7 +747,7 @@
                                     </div>
                                  
                                     <a href="{% url 'live_class' course.id %}"
-                                       class="btn btn-outline-main rounded-pill py-9 w-100 mt-24">
+                                       class="course-btn-enhanced mt-24">
                                         Start Course
                                     </a>
                                 </div>
@@ -286,9 +756,11 @@
                     </div>
                     {% endwith %}
                     {% empty %}
-                    <div class="col-12 text-center py-5">
-                        <img style="width:200px;" src="{% static 'dash_assets/images/dash_images/not_courses.jpg' %}" >
-                        <p class="text-gray-600 mb-0">No courses waiting to be started.</p>
+                    <div class="col-12">
+                        <div class="empty-state-enhanced">
+                            <img src="{% static 'dash_assets/images/dash_images/not_courses.jpg' %}" alt="No Courses">
+                            <p class="text-gray-600 mb-0">No courses waiting to be started.</p>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
@@ -300,9 +772,9 @@
                     {% for progress in ongoing_courses %}
                     {% with course=progress.course %}
                     <div class="col-xxl-3 col-lg-4 col-sm-6">
-                        <div class="card border border-gray-100">
+                        <div class="card border border-gray-100 course-card-enhanced">
                             <div class="card-body p-8">
-                                <a href="#" class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8">
+                                <a href="#" class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8 course-image-enhanced">
                                     {% if course.promotion_image %}
                                         <img  src="{{ course.promotion_image.url }}" alt="{{ course.name_of_course }} Image">
                                     {% else %}
@@ -310,7 +782,7 @@
                                     {% endif %}
                                 </a>
                                 <div class="p-8">
-                                    <span class="text-13 py-2 px-10 rounded-pill
+                                    <span class="text-13 py-2 px-10 rounded-pill course-badge-enhanced
                                         {% if course.course_type == 'marketing' %}bg-success-50 text-success-600
                                         {% elif course.course_type == 'development' %}bg-warning-50 text-warning-600
                                         {% elif course.course_type == 'design' %}bg-danger-50 text-danger-600
@@ -320,29 +792,28 @@
                                         {% else %}bg-gray-50 text-gray-600{% endif %} mb-16">
                                         {{ course.get_course_type_display }}
                                     </span>
-                                    <h5 class="mb-0">
+                                    <h5 class="mb-0 course-title-enhanced">
                                         <a href="#" class="hover-text-main-600">{{ course.name_of_course }}</a>
                                     </h5>
                                     <div class="flex-align gap-8 mt-12">
                                         <span class="text-main-600 flex-shrink-0 text-13 fw-medium">{{ progress.progress_percent|floatformat:0 }}%</span>
-                                        <div class="progress w-100 bg-main-100 rounded-pill h-8" role="progressbar"
+                                        <div class="progress w-100 bg-main-100 rounded-pill h-8 progress-enhanced" role="progressbar"
                                              aria-label="Course Progress"
                                              aria-valuenow="{{ progress.progress_percent }}"
                                              aria-valuemin="0" aria-valuemax="100">
-                                            <div class="progress-bar bg-main-600 rounded-pill" style="width: {{ progress.progress_percent }}%"></div>
+                                            <div class="progress-bar bg-main-600 rounded-pill progress-bar-enhanced" style="width: {{ progress.progress_percent }}%"></div>
                                         </div>
                                     </div>
                                     <div class="flex-align gap-8 flex-wrap mt-16">
                                             
                                      {% if course.created_by.profile_pic %}
-                                        <img class="w-28 h-28 rounded-circle object-fit-cover" src="{{ course.created_by.profile_pic.url }}" alt="{{ course.created_by.get_full_name  }} Image">
+                                        <img class="w-28 h-28 rounded-circle object-fit-cover author-avatar-enhanced" src="{{ course.created_by.profile_pic.url }}" alt="{{ course.created_by.get_full_name  }} Image">
                                     {% else %}
-                                        <img class="w-28 h-28 rounded-circle object-fit-cover" style="width:50px;" src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" alt="Placeholder">
+                                        <img class="w-28 h-28 rounded-circle object-fit-cover author-avatar-enhanced" src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" alt="Placeholder">
                                     {% endif %}
                                         <div>
                                             <span class="text-gray-600 text-13">
                                                 Created by
-                                                {% comment %} {% url 'profile' course.created_by.id %} {% endcomment %}
                                                 <a href="#"
                                                    class="fw-semibold text-gray-700 hover-text-main-600 hover-text-decoration-underline">
                                                     {{ course.created_by.get_full_name|default:course.created_by.username }}
@@ -357,7 +828,7 @@
                                     </div>
                                     
                                     <a href="{% url 'live_class' course.id %}"
-                                       class="btn btn-outline-main rounded-pill py-9 w-100 mt-24">
+                                       class="course-btn-enhanced mt-24">
                                         Continue Watching
                                     </a>
                                 </div>
@@ -366,9 +837,11 @@
                     </div>
                     {% endwith %}
                     {% empty %}
-                    <div class="col-12 text-center py-5">
-                        <img style="width:200px; margin-bottom:50px;" src="{% static 'dash_assets/images/dash_images/no_ongoing.jpg' %}" >
-                        <p class="text-gray-600 mb-0">You have no ongoing courses.</p>
+                    <div class="col-12">
+                        <div class="empty-state-enhanced">
+                            <img src="{% static 'dash_assets/images/dash_images/no_ongoing.jpg' %}" alt="No Ongoing Courses">
+                            <p class="text-gray-600 mb-0">You have no ongoing courses.</p>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
@@ -380,9 +853,9 @@
                     {% for progress in completed_courses %}
                     {% with course=progress.course %}
                     <div class="col-xxl-3 col-lg-4 col-sm-6">
-                        <div class="card border border-gray-100">
+                        <div class="card border border-gray-100 course-card-enhanced">
                             <div class="card-body p-8">
-                                <a href="#" class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8">
+                                <a href="#" class="bg-main-100 rounded-8 overflow-hidden text-center mb-8 h-164 flex-center p-8 course-image-enhanced">
                                     {% if course.promotion_image %}
                                         <img  src="{{ course.promotion_image.url }}" alt="{{ course.name_of_course }} Image">
                                     {% else %}
@@ -390,7 +863,7 @@
                                     {% endif %}
                                 </a>
                                 <div class="p-8">
-                                    <span class="text-13 py-2 px-10 rounded-pill
+                                    <span class="text-13 py-2 px-10 rounded-pill course-badge-enhanced
                                         {% if course.course_type == 'marketing' %}bg-success-50 text-success-600
                                         {% elif course.course_type == 'development' %}bg-warning-50 text-warning-600
                                         {% elif course.course_type == 'design' %}bg-danger-50 text-danger-600
@@ -400,27 +873,26 @@
                                         {% else %}bg-gray-50 text-gray-600{% endif %} mb-16">
                                         {{ course.get_course_type_display }}
                                     </span>
-                                    <h5 class="mb-0">
+                                    <h5 class="mb-0 course-title-enhanced">
                                         <a href="#" class="hover-text-main-600">{{ course.name_of_course }}</a>
                                     </h5>
                                     <div class="flex-align gap-8 mt-12">
                                         <span class="text-main-600 flex-shrink-0 text-13 fw-medium">100%</span>
-                                        <div class="progress w-100 bg-main-100 rounded-pill h-8" role="progressbar"
+                                        <div class="progress w-100 bg-main-100 rounded-pill h-8 progress-enhanced" role="progressbar"
                                              aria-label="Course Progress"
                                              aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-                                            <div class="progress-bar bg-main-600 rounded-pill" style="width: 100%"></div>
+                                            <div class="progress-bar bg-main-600 rounded-pill progress-bar-enhanced" style="width: 100%"></div>
                                         </div>
                                     </div>
                                     <div class="flex-align gap-8 flex-wrap mt-16">       
                                      {% if course.created_by.profile_pic %}
-                                        <img class="w-28 h-28 rounded-circle object-fit-cover" src="{{ course.created_by.profile_pic.url }}" alt="{{ course.created_by.get_full_name  }} Image">
+                                        <img class="w-28 h-28 rounded-circle object-fit-cover author-avatar-enhanced" src="{{ course.created_by.profile_pic.url }}" alt="{{ course.created_by.get_full_name  }} Image">
                                     {% else %}
-                                        <img class="w-28 h-28 rounded-circle object-fit-cover" style="width:50px;" src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" alt="Placeholder">
+                                        <img class="w-28 h-28 rounded-circle object-fit-cover author-avatar-enhanced" src="{% static 'dash_assets/images/thumbs/course-placeholder.png' %}" alt="Placeholder">
                                     {% endif %}
                                         <div>
                                             <span class="text-gray-600 text-13">
                                                 Created by
-                                                {% comment %} {% url 'profile' course.created_by.id %} {% endcomment %}
                                                 <a href="#"
                                                    class="fw-semibold text-gray-700 hover-text-main-600 hover-text-decoration-underline">
                                                     {{ course.created_by.get_full_name|default:course.created_by.username }}
@@ -435,7 +907,7 @@
                                     </div>
                                    
                                     <a href="{% url 'live_class' course.id %}"
-                                       class="btn btn-outline-main rounded-pill py-9 w-100 mt-24">
+                                       class="course-btn-enhanced mt-24">
                                         Review Course
                                     </a>
                                 </div>
@@ -444,9 +916,11 @@
                     </div>
                     {% endwith %}
                     {% empty %}
-                    <div class="col-12 text-center py-5">
-                        <img style="width:200px; margin-bottom:20px;" src="{% static 'dash_assets/images/dash_images/no_completed.jpg' %}" >
-                        <p class="text-gray-600 mb-0">You have no completed courses yet.</p>
+                    <div class="col-12">
+                        <div class="empty-state-enhanced">
+                            <img src="{% static 'dash_assets/images/dash_images/no_completed.jpg' %}" alt="No Completed Courses">
+                            <p class="text-gray-600 mb-0">You have no completed courses yet.</p>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>

@@ -2,176 +2,10 @@
 {% load static %}
 {% load humanize %}
 
-{% block contents %}
-<div class="dashboard-body">
-
-    <!-- Breadcrumb Start -->
-    <div class="breadcrumb mb-24">
-        <ul class="flex-align gap-4">
-            <li><a href="{% url 'home' %}" class="text-gray-200 fw-normal text-15 hover-text-main-600">Home</a></li>
-            <li><span class="text-gray-500 fw-normal d-flex"><i class="ph ph-caret-right"></i></span></li>
-            <li><span class="text-main-600 fw-normal text-15">{{ course.name_of_course }}</span></li>
-        </ul>
-    </div>
-    <!-- Breadcrumb End -->
-
-    <div class="row gy-4">
-        <!-- Left Column: Course Info -->
-        <div class="col-lg-6">
-            <div class="card border-0 shadow-sm rounded-16">
-                <div class="card-body p-lg-20 p-sm-3">
-
-                    <!-- Header: Title, Author, Tags -->
-                    <div class="flex-between flex-wrap gap-16 mb-20">
-                        <div>
-                            <h3 class="mb-4 fw-bold text-dark">{{ course.name_of_course }}</h3>
-                            {% comment %} <p class="text-gray-600 text-15 mb-0">
-                                By <span class="fw-medium">{{ course.created_by.get_full_name|default:course.created_by.username }}</span>
-                            </p> {% endcomment %}
-                        </div>
-                        <span class="py-6 px-16 bg-main-50 text-main-600 rounded-pill text-15">
-                            {{ course.get_course_type_display }}
-                        </span>
-                    </div>
-
-                    <!-- Course Image -->
-                    <div class="rounded-16 overflow-hidden mb-20">
-                        {% if course.promotion_image %}
-                            <img src="{{ course.promotion_image.url }}" alt="{{ course.name_of_course }}" class="img-fluid rounded-16 w-100" style="max-height: 350px; object-fit: cover;">
-                        {% else %}
-                            <img src="{% static 'images/default_course.jpg' %}" alt="No Image" class="img-fluid rounded-16 w-100" style="max-height: 350px; object-fit: cover;">
-                        {% endif %}
-                    </div>
-
-                    <!-- Price -->
-                    <div class="mb-24">
-                        <h4 class="fw-bold text-main-600 mb-0">
-                            {% if course.price > 0 %}
-                                ₦{{ course.price|floatformat:2|intcomma }}
-                            {% else %}
-                                <span class="text-gray-400 fw-bolder fw-normal text-16">Free Course</span>
-                            {% endif %}
-                        </h4>
-                    </div>
-
-                    <!-- About Course -->
-                    <div class="mb-24 pb-24 border-bottom border-gray-100">
-                        <h5 class="mb-12 fw-bold">About this course</h5>
-                        <p class="text-gray-300 text-15">{{ course.description|default:"No description provided." }}</p>
-                    </div>
-
-                 
-
-                    <!-- Instructor -->
-                    <div>
-                        <h5 class="mb-12 fw-bold">Instructor</h5>
-                        <div class="flex-align gap-12 mb-3">
-                            <img 
-                                src="{% if instructor.profile_pic %}{{ instructor.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}" 
-                                alt="{{ instructor.get_full_name|default:instructor.username }}" 
-                                class="w-44 h-44 rounded-circle object-fit-cover flex-shrink-0 border border-gray-200"
-                            >
-                            <div>
-                                <h6 class="fw-bold mb-1">{{ instructor.get_full_name|default:instructor.username }}</h6>
-                                <span class="text-13 text-gray-400">{{ instructor.role|default:"Course Instructor" }}</span>
-                            </div>
-                        </div>
-                        {% if instructor.bio %}
-                            <p class="text-gray-400 text-14">{{ instructor.bio }}</p>
-                        {% endif %}
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- Right Column: Lessons -->
-        <div class="col-lg-6">
-            <div class="card border-0 shadow-sm rounded-16">
-                <div class="card-body p-0">
-                    <div class="course-item">
-                        <div class="border-bottom border-gray-100 p-16">
-                            <h5 class="fw-bold mb-2">{{ course.name_of_course }}</h5>
-                            <span class="text-gray-400 text-14">{{ lessons.count }} Lessons | {{ course.hours_of_lessons }} hrs</span>
-                        </div>
-
-                        <div class="course-item-dropdown active border-bottom border-gray-100">
-                            <ul class="course-list p-16 pb-0">
-                                {% for lesson in lessons %}
-                                    <li class="course-list__item flex-align gap-8 mb-16 {% if lesson.completed %}active{% endif %}">
-                                        <span class="circle flex-shrink-0 text-32 d-flex text-gray-100">
-                                            <i class="ph {% if lesson.completed %}ph-check-circle text-main-600{% else %}ph-circle{% endif %}"></i>
-                                        </span>
-                                        <div class="w-100">
-                                            <a href="#" class="text-gray-300 fw-medium d-block hover-text-main-600">
-                                                {{ forloop.counter }}. {{ lesson.title }}
-                                                <span class="text-dark fw-normal d-block text-13">{{ lesson.duration_minutes }} mins</span>
-                                            </a>
-                                        </div>
-                                    </li>
-                                {% empty %}
-                                    <li class="text-gray-400 p-3">No lessons added yet.</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Purchase Button -->
-            <div class="card mt-24 border-0 shadow-sm rounded-16">
-                <div class="card-body">
-                       <!-- Course Info -->
-                    <div class="mb-24 pb-24 border-bottom border-gray-100">
-                        <h5 class="mb-12 fw-bold">Course Details</h5>
-                        <ul class="text-gray-300 text-15 list-unstyled mb-0">
-                            <li class="mb-6"><i class="ph ph-checks text-main-600 me-2"></i> Lessons: {{ course.total_lessons }}</li>
-                            <li class="mb-6"><i class="ph ph-checks text-main-600 me-2"></i> Duration: {{ course.hours_of_lessons }} hours</li>
-                            <li><i class="ph ph-checks text-main-600 me-2"></i> Created on: {{ course.created_at|date:"M d, Y" }}</li>
-                        </ul>
-                    </div>
-
-         {% if already_purchased %}
-  <button class="btn btn-secondary rounded-pill py-11 w-100 mt-8 fw-semibold" disabled>
-      <i class="ph ph-check-circle me-2"></i> Already Enrolled
-  </button>
-{% else %}
-  <button id="payButton" 
-          class="btn btn-main rounded-pill py-11 w-100 mt-8 fw-semibold"
-          data-email="{{ request.user.email }}"
-          data-amount="{{ course.price|floatformat:2 }}"
-          data-course-id="{{ course.id }}">
-    {% if course.price > 0 %}
-      Purchase Now for ₦{{ course.price|floatformat:2|intcomma }}
-    {% else %}
-      Enroll for Free
-    {% endif %}
-  </button>
-{% endif %}
-
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Inject Paystack Public Key -->
-{{ PAYSTACK_PUBLIC_KEY|json_script:"paystack-pk" }}
-<script>
-  const PAYSTACK_PUBLIC_KEY = JSON.parse(document.getElementById('paystack-pk').textContent);
-</script>
-
-<!-- jQuery (required by Toastr) -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Paystack -->
-<script src="https://js.paystack.co/v1/inline.js"></script>
-
-<!-- Toastr -->
+{% block extra_css %}
+<!-- Toastr CSS - Load in head -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-<!-- Loader Styles -->
 <style>
 #preloader {
   display: none;
@@ -179,115 +13,538 @@
   z-index: 9999;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  background: rgba(255,255,255,0.8);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
   justify-content: center;
   align-items: center;
 }
 .loader {
-  border: 6px solid #f3f3f3;
-  border-top: 6px solid #16a34a;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #16a34a;
   border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  animation: spin 1s linear infinite;
+  width: 70px;
+  height: 70px;
+  animation: spin 0.8s linear infinite;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
 }
-@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes spin { 
+  0% { transform: rotate(0deg); } 
+  100% { transform: rotate(360deg); } 
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Custom scrollbar for lessons */
+.lessons-container::-webkit-scrollbar {
+  width: 6px;
+}
+.lessons-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+.lessons-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+.lessons-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Lesson item hover effect */
+.lesson-item {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.lesson-item:hover {
+  background: rgba(22, 163, 74, 0.08) !important;
+  transform: translateX(4px);
+}
 </style>
+{% endblock extra_css %}
 
+{% block contents %}
 <!-- Loader -->
-<div id="preloader"><div class="loader"></div></div>
+<div id="preloader">
+  <div class="loader"></div>
+</div>
 
+<div class="dashboard-body bg-white">
+
+    <!-- Breadcrumb Start -->
+    <div class="breadcrumb mb-32">
+        <ul class="flex-align gap-4">
+            <li><a href="{% url 'home' %}" class="text-gray-200 fw-normal text-15 hover-text-main-600">Home</a></li>
+            <li><span style="color: #4ec002;" class=" fw-normal d-flex"><i class="ph ph-caret-right"></i></span></li>
+            <li><span style="color: #4ec002;" class=" fw-normal text-15">{{ course.name_of_course|default:"Course" }}</span></li>
+        </ul>
+    </div>
+    <!-- Breadcrumb End -->
+
+    <div class="row gy-4">
+        <!-- Left Column: Course Info -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden;">
+                <div class="card-body p-0">
+
+                    <!-- Course Image with Overlay -->
+                    <div class="position-relative" style="height: 400px; overflow: hidden;">
+                        {% if course.promotion_image %}
+                            <img src="{{ course.promotion_image.url }}" alt="{{ course.name_of_course }}" class="w-100 h-100" style="object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'images/default_course.jpg' %}" alt="No Image" class="w-100 h-100" style="object-fit: cover;">
+                        {% endif %}
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.7));"></div>
+                        
+                        <!-- Course Badge on Image -->
+                        <div class="position-absolute top-0 end-0 m-20">
+                            <span class="badge px-16 py-8 text-15 fw-semibold shadow-lg" style="background: rgba(255, 255, 255, 0.95); color: #16a34a; backdrop-filter: blur(10px); border-radius: 50px;">
+                                {{ course.get_course_type_display|default:"Course" }}
+                            </span>
+                        </div>
+
+                        <!-- Course Title Overlay -->
+                        <div class="position-absolute bottom-0 start-0 end-0 p-24">
+                            <h2 class="text-white fw-bold mb-12" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">
+                                {{ course.name_of_course }}
+                            </h2>
+                            <div class="d-flex align-items-center gap-16 flex-wrap">
+                                <div class="d-flex align-items-center gap-8">
+                                    <i class="ph ph-play-circle text-white fs-20"></i>
+                                    <span class="text-white fw-medium">{{ lessons.count|default:0 }} Lessons</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-8">
+                                    <i class="ph ph-clock text-white fs-20"></i>
+                                    <span class="text-white fw-medium">{{ course.hours_of_lessons|default:0 }} Hours</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-8">
+                                    <i class="ph ph-calendar-blank text-white fs-20"></i>
+                                    <span class="text-white fw-medium">{{ course.created_at|date:"M Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Content -->
+                    <div class="p-24">
+                        <!-- Price Section -->
+                        <div class="mb-32 pb-24 border-bottom">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-16">
+                                <div>
+                                    <p class="text-gray-500 text-14 mb-8">Course Price</p>
+                                    <h3 class="fw-bold mb-0" style="color: #16a34a;">
+                                        {% if course.price and course.price > 0 %}
+                                            ₦{{ course.price|floatformat:2|intcomma }}
+                                        {% else %}
+                                            <span class="text-success">Free Course</span>
+                                        {% endif %}
+                                    </h3>
+                                </div>
+                                <div class="d-flex gap-12">
+                                
+                                    <button class="btn  rounded-pill px-20 py-10" style="border: 1.5px solid; background-color:#4ec002;">
+                                        <i class="ph ph-share-network me-2"></i>Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- About Course -->
+                        <div class="mb-32 pb-24 border-bottom">
+                            <h5 class="mb-16 fw-bold d-flex align-items-center gap-10">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: rgba(22, 163, 74, 0.1);">
+                                    <i class="ph ph-book-open text-main-600 fs-18"></i>
+                                </div>
+                                About This Course
+                            </h5>
+                            <p class="text-gray-700 text-15 lh-lg mb-0">
+                                {{ course.description|default:"No description provided." }}
+                            </p>
+                        </div>
+
+                        <!-- What You'll Learn -->
+                        <div class="mb-32 pb-24 border-bottom">
+                            <h5 class="mb-16 fw-bold d-flex align-items-center gap-10">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: rgba(22, 163, 74, 0.1);">
+                                    <i class="ph ph-check-square text-main-600 fs-18"></i>
+                                </div>
+                                Course Highlights
+                            </h5>
+                            <div class="row g-16">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start gap-10">
+                                        <i class="ph ph-check-circle text-success fs-20 mt-2"></i>
+                                        <span class="text-gray-700 text-15">{{ lessons.count|default:0 }} comprehensive lessons</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start gap-10">
+                                        <i class="ph ph-check-circle text-success fs-20 mt-2"></i>
+                                        <span class="text-gray-700 text-15">{{ course.hours_of_lessons|default:0 }} hours of content</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start gap-10">
+                                        <i class="ph ph-check-circle text-success fs-20 mt-2"></i>
+                                        <span class="text-gray-700 text-15">Lifetime access</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start gap-10">
+                                        <i class="ph ph-check-circle text-success fs-20 mt-2"></i>
+                                        <span class="text-gray-700 text-15">Certificate of completion</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instructor -->
+                        {% if instructor %}
+                        <div>
+                            <h5 class="mb-16 fw-bold d-flex align-items-center gap-10">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: rgba(22, 163, 74, 0.1);">
+                                    <i class="ph ph-user text-main-600 fs-18"></i>
+                                </div>
+                                Your Instructor
+                            </h5>
+                            <div class="p-20 rounded-3" style="background: linear-gradient(135deg, #d5ebd7 0%, #c5f1a7 100%); border: 1px solid #bae6fd;">
+                                <div class="d-flex align-items-center gap-16 mb-12">
+                                    <img 
+                                        src="{% if instructor.profile_pic %}{{ instructor.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}" 
+                                        alt="{{ instructor.get_full_name|default:instructor.username }}" 
+                                        class="rounded-circle border border-3 border-white shadow-sm"
+                                        style="width: 64px; height: 64px; object-fit: cover;"
+                                    >
+                                    <div>
+                                        <h6 class="fw-bold mb-4 text-gray-900">{{ instructor.get_full_name|default:instructor.username }}</h6>
+                                        <span class="text-13 text-gray-600 fw-medium">{{ instructor.role|default:"Course Instructor" }}</span>
+                                    </div>
+                                </div>
+                                {% if instructor.bio %}
+                                    <p class="text-gray-700 text-14 mb-0 lh-base">{{ instructor.bio }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+      <!-- Right Column: Lessons & Enrollment -->
+<div class="col-lg-4">
+    <!-- Enrollment Card -->
+    <div class="card border-0 shadow-lg mb-24" style="border-radius: 16px;">
+        <div class="card-body p-24">
+            <div class="text-center mb-20">
+                <div class="mb-12">
+                    <span class="text-gray-500 text-14 fw-medium">Course Price</span>
+                </div>
+                <h2 class="fw-bold mb-0" style="color: #16a34a;">
+                    {% if course.price and course.price > 0 %}
+                        ₦{{ course.price|floatformat:2|intcomma }}
+                    {% else %}
+                        FREE
+                    {% endif %}
+                </h2>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mb-20 pb-20 border-bottom">
+                <div class="d-flex align-items-center justify-content-between mb-12">
+                    <div class="d-flex align-items-center gap-8">
+                        <i class="ph ph-video text-main-600 fs-18"></i>
+                        <span class="text-gray-700 text-14">Lessons</span>
+                    </div>
+                    <span class="fw-semibold text-gray-900">{{ lessons.count|default:0 }}</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-12">
+                    <div class="d-flex align-items-center gap-8">
+                        <i class="ph ph-clock text-main-600 fs-18"></i>
+                        <span class="text-gray-700 text-14">Duration</span>
+                    </div>
+                    <span class="fw-semibold text-gray-900">{{ course.hours_of_lessons|default:0 }} hours</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-8">
+                        <i class="ph ph-certificate text-main-600 fs-18"></i>
+                        <span class="text-gray-700 text-14">Certificate</span>
+                    </div>
+                    <span class="fw-semibold text-gray-900">Yes</span>
+                </div>
+            </div>
+
+             <!-- CTA Button -->
+            {% if already_purchased %}
+                <a style="background-color:#4ec002;" href="{% url 'course_learn' course.id %}" class="btn  rounded-pill py-12 w-100 fw-semibold shadow-sm">
+                    <i class="ph ph-play me-2"></i> Continue Learning
+                </a>
+            {% else %}
+               <button
+                    type="button"
+                    id="payButton"
+                    style="background-color:#4ec002;"
+                    class="btn rounded-pill py-12 w-100 fw-semibold shadow-sm mb-12"
+                    data-email="{{ request.user.email }}"
+                    data-amount="{{ course.price|default:0 }}"
+                    data-course-id="{{ course.id }}">
+
+                    {% if course.price and course.price > 0 %}
+                        <i class="ph ph-shopping-cart me-2"></i> Purchase Now
+                    {% else %}
+                        <i class="ph ph-book-open me-2"></i> Enroll for Free
+                    {% endif %}
+                </button>
+            {% endif %}
+
+            <p class="text-center text-gray-500 text-13 mb-0 mt-12">
+                <i class="ph ph-shield-check me-1"></i> No money-refund 
+            </p>
+        </div>
+    </div>
+
+    <!-- Lessons Card -->
+    <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+        <div class="card-body p-0">
+            <div class="p-20 border-bottom" style="background: linear-gradient(135deg, #c0e6b2 0%, #f4f6f3 100%);">
+                <h5 class="fw-bold mb-8 d-flex align-items-center gap-10">
+                    <i class="ph ph-list-bullets text-main-600 fs-20"></i>
+                    Course Curriculum
+                </h5>
+                <span class="text-gray-600 text-14">{{ lessons.count|default:0 }} lessons • {{ course.hours_of_lessons|default:0 }} hrs total</span>
+            </div>
+
+            <div class="p-16 lessons-container" style="max-height: 500px; overflow-y: auto;">
+                <ul class="list-unstyled mb-0">
+                    {% for lesson in lessons %}
+                        <li class="mb-12">
+                            <div class="lesson-item d-flex align-items-start gap-12 p-12 rounded-3" 
+                                 style="background: {% if lesson.is_completed %}rgba(22, 163, 74, 0.05){% else %}#f9fafb{% endif %}; border: 1px solid {% if lesson.is_completed %}rgba(22, 163, 74, 0.2){% else %}#e5e7eb{% endif %};">
+                                <div class="flex-shrink-0 mt-2">
+                                    {% if lesson.is_completed %}
+                                        <i class="ph ph-check-circle text-success fs-24"></i>
+                                    {% else %}
+                                        <i class="ph ph-play-circle text-gray-400 fs-24"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-start justify-content-between gap-8 mb-4">
+                                        <h6 class="mb-0 text-gray-900 fw-semibold text-14">
+                                            {{ forloop.counter }}. {{ lesson.title }}
+                                        </h6>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-12">
+                                        <span class="text-gray-500 text-13">
+                                            <i class="ph ph-clock me-1"></i>{{ lesson.duration_minutes|default:0 }} mins
+                                        </span>
+                                        {% if lesson.is_completed %}
+                                            <span class="badge bg-success-subtle text-success px-8 py-4 text-11 fw-semibold">Completed</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    {% empty %}
+                        <li class="text-center py-32">
+                            <i class="ph ph-folder-notch-open text-gray-400 fs-48 mb-12 d-block"></i>
+                            <p class="text-gray-500 text-14 mb-0">No lessons added yet.</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+        
+    </div>
+</div>
+
+<!-- Inject Paystack Public Key safely -->
+{% if PAYSTACK_PUBLIC_KEY %}
+    {{ PAYSTACK_PUBLIC_KEY|json_script:"paystack-pk" }}
+{% else %}
+    <script id="paystack-pk" type="application/json">""</script>
+{% endif %}
+
+
+
+
+<!-- jQuery (if not already loaded in base) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Paystack -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<!-- Toastr -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script>
-function getCookie(name) {
-  let cookieValue = null;
-  if (document.cookie && document.cookie !== '') {
-    const cookies = document.cookie.split(';');
-    for (let cookie of cookies) {
-      cookie = cookie.trim();
-      if (cookie.startsWith(name + '=')) {
-        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-        break;
-      }
-    }
-  }
-  return cookieValue;
-}
-const csrftoken = getCookie('csrftoken');
+(function() {
+    'use strict';
+    
+    // Configure Toastr
+    toastr.options = {
+        closeButton: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        timeOut: 3000
+    };
 
-// Enroll function
-function enrollUser(courseId, reference = null) {
-  const loader = document.getElementById("preloader");
-  loader.style.display = "flex";
-
-  fetch("{% url 'enroll_course' %}", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRFToken": csrftoken,
-      "X-Requested-With": "XMLHttpRequest"
-    },
-    body: JSON.stringify({ course_id: courseId, reference: reference })
-  })
-  .then(response => response.json())
-  .then(data => {
-    loader.style.display = "none";
-    if (data.status === "success") {
-      toastr.success("Enrolled successfully!", "Success");
-      setTimeout(() => window.location.href = data.redirect_url, 1200);
-    } else {
-      toastr.error(data.message || "Enrollment failed.", "Error");
-    }
-  })
-  .catch(err => {
-    loader.style.display = "none";
-    toastr.error("Network error: " + err.message, "Error");
-  });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
- document.getElementById("payButton").addEventListener("click", function(e) {
-    e.preventDefault();
-
-    const btn = e.target;
-    const email = btn.dataset.email;
-    const amountNGN = parseFloat(btn.dataset.amount);
-    const amountKobo = amountNGN * 100;
-    const courseId = btn.dataset.courseId;
-
-    // Free course
-    if (amountKobo <= 0) {
-      enrollUser(courseId);  // loader handled inside enrollUser
-      return;
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
     }
 
-    // Minimum amount
-    if (amountKobo < 10000) {
-      toastr.error("Minimum payment is ₦100", "Invalid Amount");
-      return;
+    const csrftoken = getCookie('csrftoken');
+    const loader = document.getElementById("preloader");
+
+    function showLoader() {
+        if (loader) loader.style.display = "flex";
     }
 
-    const ref = "COURSE-" + Date.now() + "-" + courseId;
+    function hideLoader() {
+        if (loader) loader.style.display = "none";
+    }
 
-    const handler = PaystackPop.setup({
-      key: PAYSTACK_PUBLIC_KEY,
-      email: email,
-      amount: amountKobo,
-      currency: "NGN",
-      ref: ref,
-      metadata: { course_id: courseId },
-      callback: function(response) {
-        enrollUser(courseId, response.reference);  // loader is handled in enrollUser
-      },
-      onClose: function() {
-        toastr.warning("Payment cancelled.", "Cancelled");
-      }
+    // Enroll function
+    function enrollUser(courseId, reference) {
+        showLoader();
+        reference = reference || null;
+
+        fetch("{% url 'enroll_course' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrftoken,
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify({ 
+                course_id: courseId, 
+                reference: reference 
+            })
+        })
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(function(data) {
+            hideLoader();
+            if (data.status === "success") {
+                toastr.success("Enrolled successfully!", "Success");
+                setTimeout(function() {
+                    window.location.href = data.redirect_url || window.location.href;
+                }, 1200);
+            } else {
+                toastr.error(data.message || "Enrollment failed.", "Error");
+            }
+        })
+        .catch(function(err) {
+            hideLoader();
+            console.error('Enrollment error:', err);
+            toastr.error("An error occurred. Please try again.", "Error");
+        });
+    }
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get Paystack key *after* DOM is ready so the element definitely exists
+        const paystackElement = document.getElementById('paystack-pk');
+        const PAYSTACK_PUBLIC_KEY = paystackElement ? JSON.parse(paystackElement.textContent) : '';
+
+        const payButton = document.getElementById("payButton");
+        if (!payButton) return;
+
+        payButton.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const btn = e.currentTarget;
+            const email = btn.dataset.email;
+            const amountNGN = parseFloat(btn.dataset.amount) || 0;
+            const amountKobo = Math.round(amountNGN * 100);
+            const courseId = btn.dataset.courseId;
+
+            if (!courseId) {
+                toastr.error("Invalid course", "Error");
+                return;
+            }
+
+            // Free course - enroll directly
+            if (amountKobo <= 0) {
+                enrollUser(courseId, null);
+                return;
+            }
+
+            // Check Paystack key
+            if (!PAYSTACK_PUBLIC_KEY) {
+                toastr.error("Payment configuration error. Please contact support.", "Error");
+                return;
+            }
+
+            // Minimum amount check (₦100 = 10000 kobo)
+            if (amountKobo < 10000) {
+                toastr.error("Minimum payment is ₦100", "Invalid Amount");
+                return;
+            }
+
+            // Validate email
+            if (!email) {
+                toastr.error("Please log in to continue", "Error");
+                return;
+            }
+
+            const ref = "COURSE-" + Date.now() + "-" + courseId;
+
+            try {
+                const handler = PaystackPop.setup({
+                    key: PAYSTACK_PUBLIC_KEY,
+                    email: email,
+                    amount: amountKobo,
+                    currency: "NGN",
+                    ref: ref,
+                    metadata: { 
+                        course_id: courseId,
+                        custom_fields: [
+                            {
+                                display_name: "Course ID",
+                                variable_name: "course_id",
+                                value: courseId
+                            }
+                        ]
+                    },
+                    callback: function(response) {
+                        if (response.reference) {
+                            enrollUser(courseId, response.reference);
+                        }
+                    },
+                    onClose: function() {
+                        toastr.warning("Payment cancelled.", "Cancelled");
+                    }
+                });
+
+                handler.openIframe();
+            } catch (err) {
+                console.error('Paystack error:', err);
+                toastr.error("Payment system error. Please try again.", "Error");
+            }
+        });
     });
-
-    handler.openIframe();
-});
-
-});
+})();
 </script>
-
 
 {% endblock contents %}

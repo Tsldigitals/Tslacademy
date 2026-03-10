@@ -46,6 +46,8 @@ from django.core.exceptions import ValidationError
 from django.urls import reverse
 import json
 import traceback
+from django.template.loader import render_to_string
+
 
 
 logger = logging.getLogger(__name__)
@@ -61,6 +63,31 @@ def courses_view(request):
 
 def blog_view(request):
     return render(request,'home_page/blog.html')
+
+
+def course_details1(request):
+    return render(request, 'home_page/course_details/course_1.html')
+
+def course_details2(request):
+    return render(request, 'home_page/course_details/course_2.html')
+
+def course_details3(request):
+    return render(request, 'home_page/course_details/course_3.html')
+
+def course_details4(request):
+    return render(request, 'home_page/course_details/course_4.html')
+
+def course_details5(request):
+    return render(request, 'home_page/course_details/course_5.html')
+
+def course_details6(request):
+    return render(request,'home_page/course_details/course_6.html')
+
+def course_details7(request):
+    return render(request,'home_page/course_details/course_7.html')
+
+
+
 
 
 

@@ -4,193 +4,1170 @@
 {% load dict_extras %}
 {% block contents %}
 
+<style>
+/* ========== Professional Course Page Styles ========== */
 
+/* General */
+.dashboard-body {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 24px;
+}
 
+/* Breadcrumb */
+.breadcrumb-modern {
+    background: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+}
 
-        
-        <div class="dashboard-body">
+.breadcrumb-modern ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
-    <!-- Breadcrumb Start -->
-<div class="breadcrumb mb-24">
-    <ul class="flex-align gap-4">
-        <li><a href="{% url 'home' %}" class="text-gray-200 fw-normal text-15 hover-text-main-600">Home</a></li>
-        <li> <span class="text-gray-500 fw-normal d-flex"><i class="ph ph-caret-right"></i></span> </li>
-        <li><span class="text-main-600 fw-normal text-15">{{ course.name_of_course }}</span></li>
-    </ul>
-</div>
-<!-- Breadcrumb End -->
+.breadcrumb-modern a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
 
-<div class="row gy-4">
-    <div class="col-md-8">
-       <div class="rounded-16 overflow-hidden position-relative">
-        {% if next_lesson.video %}
-            <video 
-                id="lesson-video" 
-                class="player" 
-                playsinline 
-                controls 
-                controlsList="nodownload" 
-                disablePictureInPicture
-                data-lesson-id="{{ next_lesson.id }}"
-                data-poster="{% if course.promotion_image %}{{ course.promotion_image.url }}{% else %}{% static 'dash_assets/images/thumbs/live-class.png' %}{% endif %}">
-                <source src="{{ next_lesson.video.url }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        {% else %}
-            <div class="bg-gray-100 d-flex align-items-center justify-content-center rounded-16" style="height: 400px;">
-                <div class="text-center">
-                    <i class="ph ph-video-slash text-gray-400" style="font-size: 48px;"></i>
-                    <p class="text-gray-600 mt-8 mb-0">No video available for this lesson.</p>
-                </div>
+.breadcrumb-modern a:hover {
+    color: #61e546;
+}
+
+.breadcrumb-modern .current {
+    color: #61e546;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.breadcrumb-modern .separator {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+/* Video Player Container */
+.video-container {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0f172a;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+}
+
+.video-placeholder {
+    height: 450px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+}
+
+.video-placeholder-content {
+    text-align: center;
+}
+
+.video-placeholder-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.video-placeholder-icon i {
+    font-size: 32px;
+    color: #64748b;
+}
+
+.video-placeholder p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Cards */
+.card-modern {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.card-modern .card-body {
+    padding: 24px;
+}
+
+/* Now Playing Card */
+.now-playing-card {
+    background: linear-gradient(135deg, #fafafa 0%, #9edb9d 100%);
+    color: black;
+    border: none;
+    margin-top:25px;
+    margin-bottom:20px;
+}
+
+.now-playing-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+    font-weight: 600;
+}
+
+.now-playing-card .title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 8px 0 0 0;
+}
+
+.now-playing-card .duration-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* Question Section */
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 24px;
+}
+
+.question-header h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.question-count-badge {
+    background: #61e546;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    min-width: 28px;
+    text-align: center;
+}
+
+.see-all-btn {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+
+.see-all-btn:hover {
+    background: #61e546;
+    border-color: #61e546;
+    color: white;
+}
+
+/* Question List */
+.question-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.question-item {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s ease;
+}
+
+.question-item:hover {
+    border-color: #c7d2fe;
+}
+
+.question-item:last-child {
+    margin-bottom: 0;
+}
+
+.question-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.question-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.question-author {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.you-badge {
+    background: #10b981;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.question-time {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.question-text {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Reply Section */
+.reply-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+    padding-left: 20px;
+    border-left: 2px solid #e2e8f0;
+}
+
+.reply-item {
+    padding: 14px 16px;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #f1f5f9;
+}
+
+.reply-item:last-child {
+    margin-bottom: 0;
+}
+
+.reply-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Question Form */
+.question-form-container {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.question-input-wrapper {
+    position: relative;
+}
+
+.question-input {
+    width: 100%;
+    padding: 16px 60px 16px 20px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+.question-input:focus {
+    outline: none;
+    border-color: #61e546;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+}
+
+.question-input::placeholder {
+    color: #94a3b8;
+}
+
+.question-submit-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: #61e546;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.question-submit-btn:hover {
+    background: #4338ca;
+}
+
+.question-submit-btn:disabled {
+    background: #a5b4fc;
+    cursor: not-allowed;
+}
+
+.question-submit-btn i {
+    font-size: 18px;
+}
+
+/* Empty State for Questions */
+.empty-state-questions {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-state-questions i {
+    font-size: 48px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.empty-state-questions p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ========== Lesson Sidebar ========== */
+.lesson-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.lesson-header h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.lesson-count {
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-percentage {
+    font-size: 14px;
+    font-weight: 700;
+    color: #61e546;
+}
+
+.progress-label {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.progress-bar-container {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #61e546;
+    border-radius: 10px;
+}
+
+/* Lesson List */
+.lesson-list-modern {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lesson-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+.lesson-item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.lesson-item.active {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+.lesson-item.completed {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.lesson-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.lesson-item .lesson-icon {
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+.lesson-item.active .lesson-icon {
+    background: #61e546;
+    color: white;
+}
+
+.lesson-item.completed .lesson-icon {
+    background: #10b981;
+    color: white;
+}
+
+.lesson-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+}
+
+.lesson-item.active .lesson-title {
+    color: #4338ca;
+    font-weight: 600;
+}
+
+.lesson-item.completed .lesson-title {
+    color: #047857;
+}
+
+.lesson-status {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.lesson-item.active .lesson-status {
+    color: #6366f1;
+}
+
+.lesson-item.completed .lesson-status {
+    color: #10b981;
+}
+
+/* ========== No Lessons Empty State ========== */
+.no-lessons-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    text-align: center;
+}
+
+.no-lessons-image-wrapper {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 40px 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.no-lessons-image {
+    max-width: 200px;
+    height: auto;
+    opacity: 0.9;
+}
+
+.no-lessons-content {
+    padding: 32px 24px;
+}
+
+.no-lessons-icon {
+    width: 64px;
+    height: 64px;
+    background: #fef3c7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.no-lessons-icon i {
+    font-size: 28px;
+    color: #f59e0b;
+}
+
+.no-lessons-content h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+}
+
+.no-lessons-content p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 20px 0;
+    line-height: 1.6;
+}
+
+.no-lessons-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+/* Full Width No Lessons State */
+.no-lessons-full {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.no-lessons-full-inner {
+    display: flex;
+    align-items: center;
+    min-height: 500px;
+}
+
+.no-lessons-full-image {
+    flex: 1;
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    min-height: 500px;
+}
+
+.no-lessons-full-image img {
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.no-lessons-full-content {
+    flex: 1;
+    padding: 60px;
+}
+
+.no-lessons-full-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.no-lessons-full-icon i {
+    font-size: 36px;
+    color: #d97706;
+}
+
+.no-lessons-full-content h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 12px 0;
+}
+
+.no-lessons-full-content p {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0 0 28px 0;
+    line-height: 1.7;
+    max-width: 400px;
+}
+
+.no-lessons-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px 0;
+}
+
+.no-lessons-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.no-lessons-features li i {
+    width: 24px;
+    height: 24px;
+    background: #ecfdf5;
+    color: #10b981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eeeeee;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #57f542;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .no-lessons-full-inner {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .no-lessons-full-image {
+        min-height: 300px;
+        width: 100%;
+    }
+    
+    .no-lessons-full-content {
+        padding: 40px 24px;
+        text-align: center;
+    }
+    
+    .no-lessons-full-icon {
+        margin: 0 auto 28px;
+    }
+    
+    .no-lessons-full-content p {
+        max-width: 100%;
+    }
+    
+    .no-lessons-features {
+        display: inline-block;
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-body {
+        padding: 16px;
+    }
+    
+    .card-modern .card-body {
+        padding: 16px;
+    }
+    
+    .question-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .video-placeholder {
+        height: 250px;
+    }
+    
+    .no-lessons-full-content h2 {
+        font-size: 22px;
+    }
+}
+</style>
+
+<div class="dashboard-body bg-white">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-modern">
+        <ul>
+            <li><a href="{% url 'home' %}"><i class="ph ph-house-simple me-1"></i>Home</a></li>
+            <li><span class="separator"><i class="ph ph-caret-right"></i></span></li>
+            <li><span class="current">{{ course.name_of_course }}</span></li>
+        </ul>
+    </nav>
+
+    {% if lessons %}
+    <!-- ========== COURSE HAS LESSONS ========== -->
+    <div class="row gy-4">
+        <!-- Main Content Column -->
+        <div class="col-lg-8">
+            <!-- Video Player -->
+            <div class="video-container" id="player">
+                {% if next_lesson.video %}
+                    <video 
+                        id="lesson-video" 
+                        class="player" 
+                        playsinline 
+                        controls 
+                        controlsList="nodownload" 
+                        disablePictureInPicture
+                        data-lesson-id="{{ next_lesson.id }}"
+                        data-poster="{% if course.promotion_image %}{{ course.promotion_image.url }}{% else %}{% static 'dash_assets/images/thumbs/live-class.png' %}{% endif %}">
+                        <source src="{{ next_lesson.video.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% else %}
+                    <div class="video-placeholder">
+                        <div class="video-placeholder-content">
+                            <div class="video-placeholder-icon">
+                                <i class="ph ph-video-camera-slash"></i>
+                            </div>
+                            <p>No video available for this lesson</p>
+                        </div>
+                    </div>
+                {% endif %}
             </div>
-        {% endif %}
-</div>
 
-<!-- Course Card Start -->
-<div class="card mt-24" id="question-section">
-  <div class="card-body">
-    <div class="pb-24 flex-between gap-4 flex-wrap">
-      <h5 class="mb-12 fw-bold">
-        Ask a Question  (<span id="question-count">{{ course.questions.count }}</span>)
-      </h5>
-      <a href="#" id="see-all-btn" class="btn btn-outline-gray text-gray-500 text-13 py-8 px-8 rounded-4">
-        See All
-      </a>
-    </div>
-
-    <!-- ---------- Visible list (only 2 recent) ---------- -->
-    <ul class="comment-list" id="question-list"
-        data-last="{% if course.questions.exists %}{{ course.questions.last.created_at|date:'c' }}{% endif %}"
-        data-initial="{% for q in course_questions %}{{ q|serialize_question:user|safe }}{% if not forloop.last %},{% endif %}{% endfor %}">
-
-      {% for question in course_questions|slice:":2" %}
-      <li style="margin-bottom:30px;" class="question-item" data-qid="{{ question.id }}">
-        <div class="d-flex align-items-start gap-8 flex-xs-row flex-column">
-          <img src="{% if question.user.profile_pic %}{{ question.user.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}"
-               alt="Avatar"
-               class="w-30 h-30 rounded-circle object-fit-cover flex-shrink-0">
-          <div class="flex-grow-1">
-            <div class="flex-align flex-wrap gap-8">
-              <h6 class="text-15 fw-bold mb-0">{{ question.user.get_full_name|default:question.user.username }}</h6>
-              {% if question.user == request.user %}
-              <span class="py-0 px-8 bg-main-50 text-main-600 rounded-4 text-15 fw-medium">You</span>
-              {% endif %}
-              <span class="text-gray-300 text-13">{{ question.created_at|date:"g:iA, M d" }}</span>
-            </div>
-            <p class="text-12 text-gray-600 mt-8">{{ question.question_text }}</p>
-
-            <!-- ---------- Replies / Answers Section ---------- -->
-{% if question.answers.exists %}
-<ul class="reply-list mt-12 ps-4 border-start border-gray-200">
-  {% for reply in question.answers.all %}
-  <li class="mb-12">
-    <div class="d-flex align-items-start gap-6">
-      <img src="{% if reply.user.profile_pic %}{{ reply.user.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}" 
-           alt="Avatar" class="w-26 h-26 rounded-circle object-fit-cover flex-shrink-0">
-      <div class="flex-grow-1">
-        <div class="flex-align flex-wrap gap-6">
-          <h6 class="text-13 fw-bold mb-0">{{ reply.user.get_full_name|default:reply.user.username }}</h6>
-          {% if reply.user == request.user %}
-          <span class="py-0 px-6 bg-main-50 text-main-600 rounded-4 text-12 fw-medium">You</span>
-          {% endif %}
-          <span class="text-gray-300 text-12">{{ reply.created_at|date:"g:iA, M d" }}</span>
-        </div>
-        <p class="text-12 text-gray-600 mt-4">{{ reply.answer_text }}</p>
-      </div>
-    </div>
-  </li>
-  {% endfor %}
-</ul>
-{% endif %}
-<!-- ---------- End Replies / Answers ---------- -->
-
-
-          </div>
-        </div>
-      </li>
-      {% empty %}
-      <li id="no-questions" class="text-gray-500 text-13">No questions yet.</li>
-      {% endfor %}
-    </ul>
-
-    <!-- ---------- Hidden full list (shown on “See All”) ---------- -->
-    <ul class="comment-list d-none" id="full-question-list"></ul>
-
-    <!-- Question Form -->
-    <form id="question-form" class="position-relative mt-44">
-      {% csrf_token %}
-      <input type="hidden" name="course_id" value="{{ course.id }}">
-      <input type="text" name="question_text" id="question-input"
-             class="form-control bg-main-50 border-0 py-18 pe-54"
-             placeholder="Drop your questions here..." required>
-      <button type="submit"
-              class="w-40 h-40 flex-center rounded-8 bg-white text-main-600 hover-bg-main-600 hover-text-white transition-1 position-absolute inset-inline-end-0 top-50 translate-middle-y me-8">
-        <i class="ph ph-paper-plane-tilt"></i>
-      </button>
-    </form>
-  </div>
-</div>
-<!-- Course Card End -->
-
-
-    </div>
-
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-body">
-                <div class="flex-between flex-wrap mb-12">
-                    <h5 class="mb-0 fw-bold">Your Lesson</h5>
-                    <span class="text-13">
-                        {{ completed_lessons_count }}/{{ course.lessons.count }}
-                    </span>
-                </div>
-                <div class="flex-align gap-8 mb-12">
-                    <span class="text-main-600 flex-shrink-0 text-13 fw-medium">{{ course_progress.progress_percent|floatformat:0 }}%</span>
-                    <div class="progress w-100 bg-main-100 rounded-pill h-4" role="progressbar" 
-                         aria-label="Basic example" aria-valuenow="{{ course_progress.progress_percent }}" 
-                         aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-bar bg-main-600 rounded-pill" style="width: {{ course_progress.progress_percent }}%"></div>
+            <!-- Now Playing Card -->
+            {% if next_lesson %}
+            <div class="card-modern now-playing-card mt-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
+                        <div>
+                            <span class="label">Now Playing</span>
+                            <h4 class="title">{{ next_lesson.title }}</h4>
+                        </div>
+                        {% if next_lesson.duration %}
+                        <span class="duration-badge">
+                            <i class="ph ph-clock me-1"></i>{{ next_lesson.duration }}
+                        </span>
+                        {% endif %}
                     </div>
                 </div>
-                <ul class="lesson-list">
-                {% for lesson in lessons %}
-                {% with lp=lesson_progress|get_item:lesson.id %}
-                <li class="lesson-list__item d-flex align-items-start gap-16 {% if lesson == next_lesson %}active{% endif %} 
-                    {% if lp and lp.status == 'completed' %}completed{% endif %}">
-                    <span class="circle w-16 h-16 flex-center rounded-circle text-main-100 text-13 flex-shrink-0">
-                        {% if lp and lp.status == 'completed' %}
-                            <i class="ph-fill ph-check-circle"></i>
-                        {% else %}
-                            <i class="ph ph-play-circle"></i>
-                        {% endif %}
-                    </span>
-                    <div class="flex-grow-1">
-                        <a href="?lesson={{ lesson.id }}#player" 
-                        class="text-13 text-heading d-block text-gray-600 fw-medium hover-text-main-600
-                                {% if lesson != next_lesson and not lp.status == 'completed' %}text-muted{% endif %}">
-                            {{ lesson.title }}
-                            <span class="text-13 text-heading d-block text-gray-600 fw-medium">
-                                {% if lp and lp.status == 'completed' %}
-                                    Completed: {{ lp.completed_at|date:"d M y. g:iA" }}
-                                {% elif lesson == next_lesson %}
-                                    Playing now
-                                {% else %}
-                                    {% if lp %}In progress{% else %}Not started{% endif %}
-                                {% endif %}
-                            </span>
+            </div>
+            {% endif %}
+
+            <!-- Questions Section -->
+            <div class="card-modern mt-4" id="question-section">
+                <div class="card-body">
+                    <div class="question-header">
+                        <h5>
+                            <i class="ph ph-chat-circle-dots" style="color: #61e546;"></i>
+                            Discussion
+                            <span class="question-count-badge" id="question-count">{{ course.questions.count }}</span>
+                        </h5>
+                        <a href="#" id="see-all-btn" class="see-all-btn">
+                            See All <i class="ph ph-caret-right ms-1"></i>
                         </a>
                     </div>
+
+                    <!-- Question List -->
+                    <ul class="question-list" id="question-list"
+                        data-last="{% if course.questions.exists %}{{ course.questions.last.created_at|date:'c' }}{% endif %}"
+                        data-initial="{% for q in course_questions %}{{ q|serialize_question:user|safe }}{% if not forloop.last %},{% endif %}{% endfor %}">
+
+                        {% for question in course_questions|slice:":2" %}
+                        <li class="question-item" data-qid="{{ question.id }}">
+                            <div class="d-flex align-items-start gap-3">
+                                <img src="{% if question.user.profile_pic %}{{ question.user.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}"
+                                     alt="Avatar"
+                                     class="question-avatar">
+                                <div class="flex-grow-1">
+                                    <div class="question-meta">
+                                        <h6 class="question-author">{{ question.user.get_full_name|default:question.user.username }}</h6>
+                                        {% if question.user == request.user %}
+                                        <span class="you-badge">You</span>
+                                        {% endif %}
+                                        <span class="question-time">{{ question.created_at|date:"g:i A, M d" }}</span>
+                                    </div>
+                                    <p class="question-text">{{ question.question_text }}</p>
+
+                                    {% if question.answers.exists %}
+                                    <ul class="reply-list">
+                                        {% for reply in question.answers.all %}
+                                        <li class="reply-item">
+                                            <div class="d-flex align-items-start gap-2">
+                                                <img src="{% if reply.user.profile_pic %}{{ reply.user.profile_pic.url }}{% else %}{% static 'dash_assets/images/thumbs/course-placeholder.png' %}{% endif %}" 
+                                                     alt="Avatar" class="reply-avatar">
+                                                <div class="flex-grow-1">
+                                                    <div class="question-meta">
+                                                        <h6 class="question-author" style="font-size: 13px;">{{ reply.user.get_full_name|default:reply.user.username }}</h6>
+                                                        {% if reply.user == request.user %}
+                                                        <span class="you-badge">You</span>
+                                                        {% endif %}
+                                                        <span class="question-time">{{ reply.created_at|date:"g:i A, M d" }}</span>
+                                                    </div>
+                                                    <p class="question-text" style="font-size: 13px;">{{ reply.answer_text }}</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </li>
+                        {% empty %}
+                        <li id="no-questions" class="empty-state-questions">
+                            <i class="ph ph-chat-circle-dots d-block"></i>
+                            <p>No questions yet. Be the first to ask!</p>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <!-- Hidden Full List -->
+                    <ul class="question-list d-none" id="full-question-list"></ul>
+
+                    <!-- Question Form -->
+                    <div class="question-form-container">
+                        <form id="question-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="course_id" value="{{ course.id }}">
+                            <div class="question-input-wrapper">
+                                <input type="text" 
+                                       name="question_text" 
+                                       id="question-input"
+                                       class="question-input"
+                                       placeholder="Ask a question about this lesson..." 
+                                       required>
+                                <button type="submit" class="question-submit-btn">
+                                    <i class="ph ph-paper-plane-tilt"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <!-- Sidebar Column -->
+<div class="col-lg-4">
+    <!-- Course Overview Card -->
+    <div class="card-modern mb-4">
+        <div class="card-body">
+            <div class="course-overview-header">
+                <h5><i class="ph ph-info me-2" style="color: #4f46e5;"></i>About This Course</h5>
+            </div>
+           
+      
+            <!-- Course Description -->
+            <div class="course-description-wrapper">
+                <p class="course-description" id="course-description">
+                    {{ course.description|default:"No description available for this course."|truncatewords:30 }}
+                </p>
+                {% if course.course_description and course.course_description|wordcount > 30 %}
+                <button type="button" class="read-more-btn" id="read-more-btn" onclick="toggleDescription()">
+                    Read More <i class="ph ph-caret-down ms-1"></i>
+                </button>
+                <p class="course-description-full d-none" id="course-description-full">
+                    {{ course.description }}
+                </p>
+                {% endif %}
+            </div>
+            
+            <!-- Course Meta Info -->
+            <div class="course-meta-grid">
+          
+                
+
+                
+                {% if course.duration %}
+                <div class="course-meta-item">
+                    <div class="meta-icon">
+                        <i class="ph ph-clock"></i>
+                    </div>
+                    <div class="meta-content">
+                        <span class="meta-label">Duration</span>
+                        <span class="meta-value">{{ course.duration }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if course.level %}
+                <div class="course-meta-item">
+                    <div class="meta-icon">
+                        <i class="ph ph-chart-bar"></i>
+                    </div>
+                    <div class="meta-content">
+                        <span class="meta-label">Level</span>
+                        <span class="meta-value">{{ course.level }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if course.category %}
+                <div class="course-meta-item">
+                    <div class="meta-icon">
+                        <i class="ph ph-folders"></i>
+                    </div>
+                    <div class="meta-content">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">{{ course.category }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if course.language %}
+                <div class="course-meta-item">
+                    <div class="meta-icon">
+                        <i class="ph ph-globe"></i>
+                    </div>
+                    <div class="meta-content">
+                        <span class="meta-label">Language</span>
+                        <span class="meta-value">{{ course.language }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- What You'll Learn (Optional) -->
+            {% if course.learning_outcomes %}
+            <div class="what-youll-learn">
+                <h6 class="section-subtitle">
+                    <i class="ph ph-lightbulb me-2"></i>What You'll Learn
+                </h6>
+                <ul class="learning-outcomes-list">
+                    {% for outcome in course.learning_outcomes_list %}
+                    <li>
+                        <i class="ph-bold ph-check"></i>
+                        <span>{{ outcome }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Course Modules Card -->
+    <div class="card-modern">
+        <div class="card-body">
+            <div class="lesson-header">
+                <h5><i class="ph ph-list-checks me-2" style="color: #4f46e5;"></i>Course Modules</h5>
+                <span class="lesson-count">{{ completed_lessons_count }}/{{ course.lessons.count }}</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-percentage">{{ course_progress.progress_percent|floatformat:0 }}% Complete</span>
+                    <span class="progress-label">{{ completed_lessons_count }} of {{ course.lessons.count }}</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: {{ course_progress.progress_percent }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Lesson List -->
+            <ul class="lesson-list-modern">
+                {% for lesson in lessons %}
+                {% with lp=lesson_progress|get_item:lesson.id %}
+                <li>
+                    <a href="?lesson={{ lesson.id }}#player" 
+                       class="lesson-item {% if lesson == next_lesson %}active{% endif %} {% if lp and lp.status == 'completed' %}completed{% endif %}">
+                        <div class="lesson-icon">
+                            {% if lp and lp.status == 'completed' %}
+                                <i class="ph-fill ph-check"></i>
+                            {% elif lesson == next_lesson %}
+                                <i class="ph-fill ph-play"></i>
+                            {% else %}
+                                <i class="ph ph-play"></i>
+                            {% endif %}
+                        </div>
+                        <div class="lesson-info">
+                            <p class="lesson-title">{{ lesson.title }}</p>
+                            <p class="lesson-status">
+                                {% if lp and lp.status == 'completed' %}
+                                    <i class="ph ph-check-circle"></i> Completed {{ lp.completed_at|date:"M d" }}
+                                {% elif lesson == next_lesson %}
+                                    <i class="ph ph-play-circle"></i> Now Playing
+                                {% elif lp %}
+                                    <i class="ph ph-clock"></i> In Progress
+                                {% else %}
+                                    <i class="ph ph-circle"></i> Not Started
+                                {% endif %}
+                            </p>
+                        </div>
+                    </a>
                 </li>
                 {% endwith %}
                 {% endfor %}
-                </ul>
-            </div>
+            </ul>
         </div>
     </div>
 </div>
+
+    </div>
+
+    {% else %}
+    <!-- ========== NO LESSONS AVAILABLE - PROFESSIONAL EMPTY STATE ========== -->
+    <div class="no-lessons-full">
+        <div class="no-lessons-full-inner">
+            <div class="no-lessons-full-image">
+                <!-- You can replace this with your own illustration -->
+                <svg width="300" height="250" viewBox="0 0 300 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background Elements -->
+                    <circle cx="150" cy="125" r="100" fill="#E0E7FF" opacity="0.5"/>
+                    <circle cx="150" cy="125" r="70" fill="#C7D2FE" opacity="0.5"/>
+                    
+                    <!-- Folder/Document Icon -->
+                    <rect x="90" y="80" width="120" height="90" rx="8" fill="#61e546"/>
+                    <rect x="95" y="85" width="110" height="80" rx="6" fill="#6366F1"/>
+                    
+                    <!-- Folder Tab -->
+                    <path d="M90 88C90 83.5817 93.5817 80 98 80H130L140 90H202C206.418 90 210 93.5817 210 98V98H90V88Z" fill="#4338CA"/>
+                    
+                    <!-- Document Lines -->
+                    <rect x="110" y="105" width="80" height="6" rx="3" fill="white" opacity="0.3"/>
+                    <rect x="110" y="120" width="60" height="6" rx="3" fill="white" opacity="0.3"/>
+                    <rect x="110" y="135" width="70" height="6" rx="3" fill="white" opacity="0.3"/>
+                    <rect x="110" y="150" width="40" height="6" rx="3" fill="white" opacity="0.3"/>
+                    
+                    <!-- Clock/Time Icon -->
+                    <circle cx="220" cy="70" r="25" fill="#FEF3C7"/>
+                    <circle cx="220" cy="70" r="20" fill="#FDE68A"/>
+                    <circle cx="220" cy="70" r="15" fill="white"/>
+                    <path d="M220 62V70L226 76" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                    
+                    <!-- Decorative Elements -->
+                    <circle cx="80" cy="180" r="8" fill="#A5B4FC"/>
+                    <circle cx="240" cy="160" r="6" fill="#C7D2FE"/>
+                    <circle cx="60" cy="100" r="5" fill="#E0E7FF"/>
+                    
+                    <!-- Coming Soon Badge -->
+                    <rect x="100" y="190" width="100" height="30" rx="15" fill="#F59E0B"/>
+                    <text x="150" y="210" text-anchor="middle" fill="white" font-size="12" font-weight="600">COMING SOON</text>
+                </svg>
+            </div>
+            <div class="no-lessons-full-content">
+                <div class="no-lessons-full-icon">
+                    <i class="ph ph-folder-notch-open"></i>
+                </div>
+                <h2>No Lessons Available Yet</h2>
+                <p>We're working hard to create amazing content for this course. Lessons will be available soon. Check back later!</p>
+                
+                <ul class="no-lessons-features">
+                    <li>
+                        <i class="ph-bold ph-check"></i>
+                        <span>Course content is being prepared</span>
+                    </li>
+                    <li>
+                        <i class="ph-bold ph-check"></i>
+                        <span>You'll be notified when lessons are ready</span>
+                    </li>
+                    <li>
+                        <i class="ph-bold ph-check"></i>
+                        <span>Your enrollment is confirmed</span>
+                    </li>
+                </ul>
+                
+                <a href="{% url 'home' %}" class="back-btn">
+                    <i class="ph ph-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
 </div>
 
-
+{% if lessons %}
+<!-- Scripts only needed when lessons exist -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const video = document.getElementById('lesson-video');
@@ -223,21 +1200,15 @@ document.addEventListener('DOMContentLoaded', function () {
             if (data.success && action === 'ended') {
                 const nextId = data.next_lesson_id;
                 if (nextId) {
-                    setTimeout(() => {
-                        window.location.href = `?lesson=${nextId}#player`;
-                    }, 1000);
-                } else {
-                    console.log('🎉 Course fully completed!');
+                    window.location.href = `?lesson=${nextId}#player`;
                 }
             }
         })
         .catch(err => console.error('Progress update failed:', err));
     }
 
-    // === EVENT HANDLERS ===
     video.addEventListener('play', () => {
         sendProgress('play', video.currentTime, true);
-        // heartbeat update every 15s while playing
         if (!progressInterval) {
             progressInterval = setInterval(() => {
                 if (!video.paused && !video.ended) {
@@ -265,192 +1236,178 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-
 <script>
 (function () {
-  const pollInterval = 5000;
-  const list           = document.getElementById("question-list");          
-  const fullList       = document.getElementById("full-question-list");   
-  const countSpan      = document.getElementById("question-count");
-  const seeAllBtn      = document.getElementById("see-all-btn");
-  const form           = document.getElementById("question-form");
-  const input          = document.getElementById("question-input");
-  const noQuestionsLi  = document.getElementById("no-questions");
+    const pollInterval = 5000;
+    const list = document.getElementById("question-list");          
+    const fullList = document.getElementById("full-question-list");   
+    const countSpan = document.getElementById("question-count");
+    const seeAllBtn = document.getElementById("see-all-btn");
+    const form = document.getElementById("question-form");
+    const input = document.getElementById("question-input");
+    const noQuestionsLi = document.getElementById("no-questions");
 
-  let allQuestions = [];          // full array (newest first)
-  let displayedCount = {{ course.questions.count }};
-  let isExpanded = false;
+    let allQuestions = [];
+    let displayedCount = {{ course.questions.count }};
+    let isExpanded = false;
 
-  /* --------------------------------------------------------------- */
-  /* 1. CSRF + URLs */
-  /* --------------------------------------------------------------- */
-  function getCookie(name) {
-    const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
-    return v ? v.pop() : '';
-  }
-  const csrftoken = getCookie('csrftoken');
-  const courseQuestionsUrl = "{% url 'course_questions' course.id %}";
-  const addQuestionUrl     = "{% url 'add_question' course.id %}";
-
-  /* --------------------------------------------------------------- */
-  /* 2. Render a single question (keeps your exact HTML) */
-  /* --------------------------------------------------------------- */
-  function renderQuestion(q, target) {
-    if (document.querySelector(`[data-qid="${q.id}"]`)) return;
-
-    const li = document.createElement("li");
-    li.style.marginBottom = "30px";
-    li.className = "question-item";
-    li.dataset.qid = q.id;
-    li.innerHTML = `
-      <div class="d-flex align-items-start gap-8 flex-xs-row flex-column">
-        <img src="${q.user_avatar}" alt="Avatar"
-             class="w-30 h-30 rounded-circle object-fit-cover flex-shrink-0">
-        <div>
-          <div class="flex-align flex-wrap gap-8">
-            <h6 class="text-15 fw-bold mb-0">${q.user_full_name}</h6>
-            ${q.is_me ? '<span class="py-0 px-8 bg-main-50 text-main-600 rounded-4 text-15 fw-medium">You</span>' : ''}
-            <span class="text-gray-300 text-13">${q.created_at_time}</span>
-          </div>
-          <p class="text-12 text-gray-600 mt-8">${q.question_text}</p>
-        </div>
-      </div>`;
-    target.prepend(li);
-  }
-
-  /* --------------------------------------------------------------- */
-  /* 3. Remove “No questions yet.” */
-  /* --------------------------------------------------------------- */
-  function removeEmptyState() {
-    if (noQuestionsLi && list.children.length > 0) {
-      noQuestionsLi.remove();
+    function getCookie(name) {
+        const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+        return v ? v.pop() : '';
     }
-  }
+    const csrftoken = getCookie('csrftoken');
+    const courseQuestionsUrl = "{% url 'course_questions' course.id %}";
+    const addQuestionUrl = "{% url 'add_question' course.id %}";
 
-  /* --------------------------------------------------------------- */
-  /* 4. Show only 2 recent */
-  /* --------------------------------------------------------------- */
-  function showRecent() {
-    list.innerHTML = "";
-    const recent = allQuestions.slice(0, 2);
-    recent.forEach(q => renderQuestion(q, list));
-    if (allQuestions.length === 0) {
-      list.innerHTML = '<li id="no-questions" class="text-gray-500 text-13">No questions yet.</li>';
+    function renderQuestion(q, target) {
+        if (document.querySelector(`[data-qid="${q.id}"]`)) return;
+
+        const li = document.createElement("li");
+        li.className = "question-item";
+        li.dataset.qid = q.id;
+        li.innerHTML = `
+            <div class="d-flex align-items-start gap-3">
+                <img src="${q.user_avatar}" alt="Avatar" class="question-avatar">
+                <div class="flex-grow-1">
+                    <div class="question-meta">
+                        <h6 class="question-author">${q.user_full_name}</h6>
+                        ${q.is_me ? '<span class="you-badge">You</span>' : ''}
+                        <span class="question-time">${q.created_at_time}</span>
+                    </div>
+                    <p class="question-text">${q.question_text}</p>
+                </div>
+            </div>`;
+        target.prepend(li);
     }
-    removeEmptyState();
-  }
 
-  /* --------------------------------------------------------------- */
-  /* 5. Show ALL */
-  /* --------------------------------------------------------------- */
-  function showAll() {
-    fullList.innerHTML = "";
-    allQuestions.forEach(q => renderQuestion(q, fullList));
-    list.classList.add("d-none");
-    fullList.classList.remove("d-none");
-    seeAllBtn.textContent = "Show Less";
-    isExpanded = true;
-  }
-
-  /* --------------------------------------------------------------- */
-  /* 6. Collapse back */
-  /* --------------------------------------------------------------- */
-  function showLess() {
-    fullList.classList.add("d-none");
-    list.classList.remove("d-none");
-    seeAllBtn.textContent = "See All";
-    isExpanded = false;
-  }
-
-  /* --------------------------------------------------------------- */
-  /* 7. Toggle button */
-  /* --------------------------------------------------------------- */
-  seeAllBtn.addEventListener("click", e => {
-    e.preventDefault();
-    if (isExpanded) {
-      showLess();
-    } else if (allQuestions.length > 2) {
-      showAll();
+    function removeEmptyState() {
+        const empty = document.getElementById("no-questions");
+        if (empty && list.querySelectorAll('.question-item').length > 0) {
+            empty.remove();
+        }
     }
-  });
 
-  /* --------------------------------------------------------------- */
-  /* 8. Load initial data (all questions) */
-  /* --------------------------------------------------------------- */
-  const initialJSON = list.dataset.initial ? JSON.parse('[' + list.dataset.initial + ']') : [];
-  allQuestions = initialJSON.sort((a, b) => new Date(b.created_at_iso) - new Date(a.created_at_iso));
-  displayedCount = allQuestions.length;
-  countSpan.textContent = displayedCount;
+    function showRecent() {
+        list.innerHTML = "";
+        const recent = allQuestions.slice(0, 2);
+        recent.forEach(q => renderQuestion(q, list));
+        if (allQuestions.length === 0) {
+            list.innerHTML = `
+                <li id="no-questions" class="empty-state-questions">
+                    <i class="ph ph-chat-circle-dots d-block"></i>
+                    <p>No questions yet. Be the first to ask!</p>
+                </li>`;
+        }
+    }
 
-  // Render only the 2 newest
-  showRecent();
+    function showAll() {
+        fullList.innerHTML = "";
+        allQuestions.forEach(q => renderQuestion(q, fullList));
+        list.classList.add("d-none");
+        fullList.classList.remove("d-none");
+        seeAllBtn.innerHTML = 'Show Less <i class="ph ph-caret-up ms-1"></i>';
+        isExpanded = true;
+    }
 
-  /* --------------------------------------------------------------- */
-  /* 9. Add a new question (live) */
-  /* --------------------------------------------------------------- */
-  function addQuestion(q) {
-    if (allQuestions.some(x => x.id === q.id)) return;
-    allQuestions.unshift(q);               // newest first
-    displayedCount++;
+    function showLess() {
+        fullList.classList.add("d-none");
+        list.classList.remove("d-none");
+        seeAllBtn.innerHTML = 'See All <i class="ph ph-caret-right ms-1"></i>';
+        isExpanded = false;
+    }
+
+    seeAllBtn.addEventListener("click", e => {
+        e.preventDefault();
+        if (isExpanded) {
+            showLess();
+        } else if (allQuestions.length > 2) {
+            showAll();
+        }
+    });
+
+    const initialJSON = list.dataset.initial ? JSON.parse('[' + list.dataset.initial + ']') : [];
+    allQuestions = initialJSON.sort((a, b) => new Date(b.created_at_iso) - new Date(a.created_at_iso));
+    displayedCount = allQuestions.length;
     countSpan.textContent = displayedCount;
 
-    if (!isExpanded) {
-      showRecent();                        // keep 2-recent view
-    } else {
-      renderQuestion(q, fullList);
+    showRecent();
+
+    function addQuestion(q) {
+        if (allQuestions.some(x => x.id === q.id)) return;
+        allQuestions.unshift(q);
+        displayedCount++;
+        countSpan.textContent = displayedCount;
+
+        if (!isExpanded) {
+            showRecent();
+        } else {
+            renderQuestion(q, fullList);
+        }
+        removeEmptyState();
     }
-    removeEmptyState();
-  }
 
-  /* --------------------------------------------------------------- */
-  /* 10. Poll for new questions */
-  /* --------------------------------------------------------------- */
-  let last = list.dataset.last || "";
-  async function poll() {
-    if (!last) return;
-    try {
-      const res = await fetch(`${courseQuestionsUrl}?since=${encodeURIComponent(last)}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      data.questions?.forEach(q => {
-        addQuestion(q);
-        last = q.created_at_iso;
-      });
-    } catch (e) { console.error(e); }
-  }
-  setTimeout(() => setInterval(poll, pollInterval), pollInterval);
+    let last = list.dataset.last || "";
+    async function poll() {
+        if (!last) return;
+        try {
+            const res = await fetch(`${courseQuestionsUrl}?since=${encodeURIComponent(last)}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            data.questions?.forEach(q => {
+                addQuestion(q);
+                last = q.created_at_iso;
+            });
+        } catch (e) { console.error(e); }
+    }
+    setTimeout(() => setInterval(poll, pollInterval), pollInterval);
 
-  /* --------------------------------------------------------------- */
-  /* 11. Submit new question */
-  /* --------------------------------------------------------------- */
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
 
-    const body = new URLSearchParams();
-    body.append("question_text", text);
+        const submitBtn = form.querySelector('.question-submit-btn');
+        const originalIcon = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="ph ph-circle-notch" style="animation: spin 1s linear infinite;"></i>';
 
-    try {
-      const res = await fetch(addQuestionUrl, {
-        method: "POST",
-        headers: {
-          "X-CSRFToken": csrftoken,
-          "Content-Type": "application/x-www-form-urlencoded"
-        },
-        body
-      });
-      const data = await res.json();
-      if (!res.ok) { alert(data.error || "Error"); return; }
+        const body = new URLSearchParams();
+        body.append("question_text", text);
 
-      addQuestion(data.question);
-      last = data.question.created_at_iso;
-      input.value = "";
-    } catch (err) { console.error(err); }
-  });
+        try {
+            const res = await fetch(addQuestionUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": csrftoken,
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body
+            });
+            const data = await res.json();
+            if (!res.ok) { 
+                alert(data.error || "Error"); 
+                return; 
+            }
 
+            addQuestion(data.question);
+            last = data.question.created_at_iso;
+            input.value = "";
+        } catch (err) { 
+            console.error(err); 
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalIcon;
+        }
+    });
 })();
 </script>
 
+<style>
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endif %}
 
-        {% endblock contents %}
+{% endblock contents %}

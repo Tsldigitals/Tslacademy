@@ -15,6 +15,13 @@ urlpatterns = [
     path('about_us/', views.about_view, name="about_us"),
     path('courses/', views.courses_view, name='courses'),
     path('blog/', views.blog_view, name='blog'), 
+    path('Course/UI/UXDesign/',views.course_details1,name='Course/UI/UXDesign'),
+    path('Course/Graphics/Design/',views.course_details2,name='Course/Graphics/Design'),
+    path('Course/Photography/',views.course_details3,name='Course/Photography'),
+    path('Course/Front_End/Development/',views.course_details4,name='Course/Front_End/Development'),
+    path('Course/Back_End/Development/',views.course_details5,name='Course/Back_End/Development'),
+    path('Course/App/Development/',views.course_details6,name='Course/App/Development'),
+    path('Course/Social_media/content_creation/',views.course_details7,name='Course/Social_media/content_creation'),
 
     # Authentication pages
     path('register/', views.register_view, name='register'),

@@ -38,9 +38,9 @@ SECRET_KEY = 'django-insecure-c#41!q(ky9)x3g)reru0k)z7j&d)wkl741vv64d!6bmd=*ozc!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-# ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = ["https://tslacademy-production.up.railway.app"]
-ALLOWED_HOSTS = ["tslacademy-production.up.railway.app"]
+ALLOWED_HOSTS = ["*"]
+# CSRF_TRUSTED_ORIGINS = ["https://tsldigitalacademy.com","https://www.tsldigitalacademy.com"]
+# ALLOWED_HOSTS = ["tsldigitalacademy.com","www.tsldigitalacademy.com"]
 
 LOGIN_URL = 'login'
 
@@ -104,12 +104,26 @@ WSGI_APPLICATION = 'tsl_academy.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
+
+import dj_database_url
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": dj_database_url.config(
+        default=os.getenv("DATABASE_URL"),
+        conn_max_age=600,
+        ssl_require=True,
+    )
 }
+
+
 
 
 # Password validation
@@ -146,16 +160,47 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
+# =========================
+# STATIC & MEDIA (COMMON)
+# =========================
+
+# STATIC_ROOT = BASE_DIR / "staticfiles"
+# MEDIA_ROOT = BASE_DIR / "media"
+
+# STATIC_URL = "https://assets.tsldigitalacademy.com/static/"
+# MEDIA_URL = "https://assets.tsldigitalacademy.com/media/"
+
+
+# STATICFILES_DIRS = [
+#     BASE_DIR / "core/static",
+# ]
+
+
+# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# # if DEBUG:
+# STATICFILES_DIRS = [os.path.join(BASE_DIR,'core/static')]
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
+# # else:
+# STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
 STATIC_URL = '/static/'
 MEDIA_URL = '/media/'
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-# if DEBUG:
-STATICFILES_DIRS = [os.path.join(BASE_DIR,'core/static')]
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-# else:
-STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+if DEBUG:
+    STATICFILES_DIRS = [
+        os.path.join(BASE_DIR, 'core/static'),
+    ]
+else:
+    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -11,10 +11,10 @@
   <title>TSL Academy | Digital Skills Training in Branding, Storytelling, and Marketing</title>
 
   <!-- SEO Description -->
-  <meta name="description" content="TSL Academy empowers individuals with practical digital skills in storytelling, branding, content strategy, content marketing, web development, and digital marketing fundamentals.">
+  <meta name="description" content="TSL Academy empowers individuals with practical digital skills in storytelling, branding, content strategy, content marketing, Fullstack Web Development, and digital marketing fundamentals.">
 
   <!-- Keywords -->
-  <meta name="keywords" content="TSL Academy, digital marketing training, branding courses, storytelling, content strategy, web development, content marketing, UI/UX design, learn digital skills, marketing academy">
+  <meta name="keywords" content="TSL Academy, digital marketing training, branding courses, storytelling, content strategy, Fullstack Web Development, content marketing, UI/UX design, learn digital skills, marketing academy">
 
   <!-- Author -->
   <meta name="author" content="TSL Academy">
@@ -22,22 +22,22 @@
   <!-- Open Graph for Social Sharing -->
   <meta property="og:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
   <meta property="og:description" content="Master storytelling, branding, and digital marketing at TSL Academy. Join our hands-on training to build your creative and professional skills.">
-  <meta property="og:image" content="https://yourdomain.com/assets/images/tsl-preview.jpg' %}">
-  <meta property="og:url" content="https://yourdomain.com">
+  <meta property="og:image" content="https://tsldigitalacademy.com/assets/images/tsl-preview.jpg' %}">
+  <meta property="og:url" content="https://tsldigitalacademy.com">
   <meta property="og:type" content="website">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
   <meta name="twitter:description" content="Join TSL Academy for expert-led courses in storytelling, branding, content strategy, and marketing.">
-  <meta name="twitter:image" content="https://yourdomain.com/assets/images/tsl-preview.jpg' %}">
+  <meta name="twitter:image" content="https://tsldigitalacademy.com/assets/images/tsl-preview.jpg' %}">
 
    <!-- Favicon -->
   <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
 
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://yourdomain.com/">
+  <link rel="canonical" href="https://tsldigitalacademy.com/">
 
   <!-- CSS Files -->
   <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
@@ -57,8 +57,8 @@
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "name": "TSL Academy",
-    "url": "https://yourdomain.com",
-    "logo": "https://yourdomain.com/assets/images/favicon.png' %}",
+    "url": "https://tsldigitalacademy.com",
+    "logo": "https://tsldigitalacademy.com/assets/images/favicon.png' %}",
     "description": "TSL Academy provides expert-led digital training in storytelling, branding, content marketing, and digital marketing fundamentals.",
     "sameAs": [
       "https://facebook.com/tslacademy",
@@ -348,7 +348,7 @@
             <div class="bd-header-inner">
                 <div class="bd-header-left">
                     <div class="bd-header-logo">
-                        <a href="index.html"><img src="{% static 'assets/images/Tsl_academic_logo_black.png' %}" id="site-logo" alt="logo"></a>
+                        <a href="{% url 'home' %}"><img src="{% static 'assets/images/tsl_academy_white_logo.png' %}" id="site-logo" alt="logo"></a>
                     </div>
                 </div>
 
@@ -358,15 +358,15 @@
                     <div class="bd-header-menu">
                     <nav class="main-menu bd-mobile-menu-active d-none d-xl-block">
                         <ul>
-                            <li><a href="{% url 'home' %}">Home</a>
-                            <li><a href="{% url 'about_us' %}">About Us</a></li>
-                            <li><a class="{% if request.resolver_match.url_name == 'courses' %}active{% endif %}" href="{% url 'courses' %}">Courses</a></li>
-                            <li><a href="{% url 'blog' %}">Blog</a></li>
+                            <li><a class="text-dark" href="{% url 'home' %}">Home</a>
+                            <li><a class="text-dark" href="{% url 'about_us' %}">About Us</a></li>
+                            <li><a class="text-dark {% if request.resolver_match.url_name == 'courses' %}active{% endif %}" href="{% url 'courses' %}">Courses</a></li>
+                            <li><a class="text-dark" class="{% if request.resolver_match.url_name == 'blog' %}active{% endif %}"  href="{% url 'blog' %}">Blog</a></li>
                         </ul>
                     </nav>
                 </div>
                     <div class="bd-header-sign-btn">
-                  {% if request.user.is_authenticated %}
+                   {% if request.user.is_authenticated %}
                           <!-- Show only dashboard button if logged in -->
                           <a style="border-radius: 20px;" class="bd-btn btn-outline-primary h-40px" href="{% url 'dashboard' %}">
                               Go to Dashboard
@@ -394,6 +394,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </header>
 <!-- Header area end -->
@@ -406,7 +407,7 @@
                 <div class="bd-offcanvas-content">
                     <div class="bd-offcanvas-top d-flex justify-content-between align-items-center mb-30">
                         <div class="bd-offcanvas-logo">
-                            <a href="index.html">
+                            <a href="{% url 'home' %}">
                                 <img src="{% static 'assets/images/tsl_academy_white_logo.png' %}" alt="logo not found">
                             </a>
                         </div>
@@ -426,40 +427,44 @@
                             <nav></nav>
                         </div>
                     </div>
-                    <div class="bd-offcanvas-about d-none d-lg-block mb-30">
-                        <h4 class="bd-offcanvas-title-meta">About iStudy</h4>
-                        <p>Empowering learners and educators with a comprehensive platform that bridges the gap between traditional and modern education. iStudy inspires excellence in education and fosters growth for a brighter future.</p>
-                    </div>
-                    <div class="bd-offcanvas-contact mb-30">
-                        <h4 class="bd-offcanvas-title-meta">Contact Info</h4>
-                        <ul>
-                            <li class="d-flex align-items-center gap-10">
-                                <div class="bd-offcanvas-contact-icon">
-                                    <a target="_blank" href="#">
-                                        <i class="fal fa-map-marker-alt"></i></a>
-                                </div>
-                                <div class="bd-offcanvas-contact-text">
-                                    <a target="_blank" href="#">123 Knowledge Lane, Learnville, 54321, USA</a>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center gap-10">
-                                <div class="bd-offcanvas-contact-icon">
-                                    <a href="tel:+1234567890"><i class="far fa-phone"></i></a>
-                                </div>
-                                <div class="bd-offcanvas-contact-text">
-                                    <a href="tel:+1234567890">+1-234-567-890</a>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center gap-10">
-                                <div class="bd-offcanvas-contact-icon">
-                                    <a href="/cdn-cgi/l/email-protection#0e676068614e677d7a7b6a77206d6163"><i class="fal fa-envelope"></i></a>
-                                </div>
-                                <div class="bd-offcanvas-contact-text">
-                                    <a href="/cdn-cgi/l/email-protection#0f666169604f667c7b7a6b76216c6062"><span class="__cf_email__" data-cfemail="670e090108270e141312031e4904080a">[email&#160;protected]</span></a>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                    <!-- Updated About Section -->
+          <div class="bd-offcanvas-about d-none d-lg-block mb-30">
+            <h4 class="bd-offcanvas-title-meta">About TSL Academy</h4>
+            <p>
+              TSL Academy is dedicated to equipping learners with digital skills in storytelling, branding, design, and marketing. 
+              We provide practical, hands-on training that helps individuals and businesses build strong brands and impactful online presence.
+            </p>
+          </div>
+
+          <!-- Updated Contact Section -->
+          <div class="bd-offcanvas-contact mb-30">
+            <h4 class="bd-offcanvas-title-meta">Contact Info</h4>
+            <ul>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a target="_blank" href="#"><i class="fal fa-map-marker-alt"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a target="_blank" href="#">Comfort Plaza 1, Etete Road, GRA,Benin City, Edo State, Nigeria</a>
+                </div>
+              </li>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a href="tel:+2348100000000"><i class="far fa-phone"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a href="tel:+2348100000000">+234 809 099 9090</a>
+                </div>
+              </li>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a href="mailto:info@tsldigitalacademy.com"><i class="fal fa-envelope"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a href="mailto:info@tsldigitalacademy.com">info@tslacademy.com</a>
+                </div>
+              </li>
+            </ul>
 
                     <div class="bd-offcanvas-btn-wrap mb-30">
                         <h4 class="bd-offcanvas-title-meta">Account</h4>
@@ -521,106 +526,1251 @@
     <!-- Body main wrapper start -->
     <main>
 
-      <section class="bd-banner-area bd-banner-one p-relative fix image-bg" 
-    data-background="{% static 'assets/images/tsl_academic_pics/courses_page.jpg' %}"
-    style="position: relative; background-size: cover; background-position: center;">
-    
-    <div class="overlay" 
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                 background-color: rgba(0, 0, 0, 0.7); /* Adjust 0.5 for more or less darkness */
-                 z-index: 1;">
+
+
+
+    <style>
+.course-hero {
+  min-height: 85vh;
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: radial-gradient(
+    circle at top,
+    #ecfdf5 0%,
+    #f0f9ff 45%,
+    #ffffff 100%
+  );
+}
+
+/* Badge */
+.course-badge {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: #d1fae5;
+  color: #047857;
+}
+
+/* Title */
+.course-card-title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  color: #020617;
+  line-height: 1.1;
+}
+
+/* Subtitle */
+.course-subtitle {
+  max-width: 720px;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Search */
+.course-search {
+  height: 70px;
+  border-radius: 999px;
+  padding: 0 1.8rem;
+  font-size: 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
+}
+
+.course-search::placeholder {
+  color: #94a3b8;
+}
+
+/* Stats */
+.stats-row {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.stat-number {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 700;
+  color: #020617;
+}
+
+.stat-label {
+  margin-top: 4px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #000000;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .stats-row .col-4 {
+    border: none !important;
+    margin-bottom: 1rem;
+  }
+}
+
+    </style>    
+
+
+    <!-- Courses Hero Section -->
+<section class="course-hero d-flex align-items-center text-center
+               wow animate__animated animate__fadeIn"
+         data-wow-duration="1.2s">
+
+  <div class="container">
+
+    <!-- Badge -->
+    <div class="mb-3
+                wow animate__animated animate__fadeInDown"
+         data-wow-delay="0.2s">
+      <span class="course-badge">
+        ✦ Professional Training Programs
+      </span>
     </div>
 
-    <div class="container" style="position: relative; z-index: 2;">
-        <div class="bd-banner-one-row-wrap">
-            <div class="row gy-30 align-items-center justify-content-end">
-                
-                <section class="course-section py-5">
-                  <div class="container-fluid">
-                    <div class="row align-items-center">
-                      
-                      <div class="col-lg-4 mb-4 mb-lg-0 ps-lg-5">
-                        <h2 style="font-size: 40px;" class="text-white mb-3 fw-semibold">
-                       Photography
-                        </h2>
-                        <p style="font-size: 16px;" class="text-white ">
-                          2 Months | Art | November 2025 Session | <button class="btn btn-success">APPLY</button>
-                        </p>
-                      </div>
+    <!-- Title -->
+    <h1 class="course-title mb-3
+               wow animate__animated animate__fadeInUp"
+        data-wow-delay="0.4s">
+      Explore Our Courses
+    </h1>
 
-                      <div class="col-lg-8">
-                        <div class="position-relative">
+    <!-- Subtitle -->
+    <p class="course-subtitle mx-auto mb-5
+              wow animate__animated animate__fadeInUp"
+       data-wow-delay="0.6s">
+      Master in-demand skills with our comprehensive courses designed by industry experts.
+      Start your journey to professional excellence today.
+    </p>
 
-                          <div class="owl-carousel course-carousel">
-
-                            <div class="card border-0 overflow-hidden">
-                              <img src="{% static 'assets/images/tsl_academic_pics/photo_grap.png' %}"  class="card-img" alt="Photography">
-                              <div class="card-img-overlay d-flex flex-column justify-content-end p-3"
-                                  style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                                <h5 class="text-white fw-semibold mb-1">Photography</h5>
-                                <p class="text-light small mb-0">2 Months</p>
-                              </div>
-                            </div>
-                              
-                            <div class="card border-0 overflow-hidden">
-                              <img src="{% static 'assets/images/tsl_academic_pics/image-12.png' %}" class="card-img" alt="UI/UX Design">
-                              <div class="card-img-overlay d-flex flex-column justify-content-end p-3"
-                                  style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                                <h5 class="text-white fw-semibold mb-1">UI/UX Design</h5>
-                                <p class="text-light small mb-0">2 Months</p>
-                              </div>
-                            </div>
-                            
-                            <div class="card border-0 overflow-hidden">
-                              <img src="{% static 'assets/images/tsl_academic_pics/image-8.png' %}" class="card-img" alt="Graphics Design">
-                              <div class="card-img-overlay d-flex flex-column justify-content-end p-3"
-                                  style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                                <h5 class="text-white fw-semibold mb-1">Graphics Design</h5>
-                                <p class="text-light small mb-0">3 Months</p>
-                              </div>
-                            </div>
-
-
-                            <div class="card border-0 overflow-hidden">
-                              <img src="{% static 'assets/images/tsl_academic_pics/website_developer.png' %}" class="card-img" alt="Web Development">
-                              <div class="card-img-overlay d-flex flex-column justify-content-end p-3"
-                                  style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                                <h5 class="text-white fw-semibold mb-1">Web Development</h5>
-                                <p class="text-light small mb-0">4 Months</p>
-                              </div>
-                            </div>
-
-                            <div class="card border-0 overflow-hidden">
-                              <img src="{% static 'assets/images/tsl_academic_pics/Digital_marketing.png' %}" class="card-img" alt="Digital Marketing">
-                              <div class="card-img-overlay d-flex flex-column justify-content-end p-3"
-                                  style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                                <h5 class="text-white fw-semibold mb-1">Digital Marketing</h5>
-                                <p class="text-light small mb-0">3 Months</p>
-                              </div>
-                            </div>
-
-                          </div>
-
-                          <div class="slider-nav-absolute">
-                            <button class="prev"><i class="bi bi-chevron-left"></i></button>
-                            <button class="next"><i class="bi bi-chevron-right"></i></button>
-                          </div>
-
-                        </div>
-                      </div>
-
-                    </div>
-                  </div>
-                </section>
-                </div>
-        </div>
+    <!-- Search -->
+    <div class="row justify-content-center mb-5
+                wow animate__animated animate__zoomIn"
+         data-wow-delay="0.8s">
+      <div class="col-12 col-md-10 col-lg-8">
+        <input
+          type="text"
+          class="form-control course-search"
+          placeholder="Search for courses..."
+        >
+      </div>
     </div>
+
+    <!-- Stats -->
+    <div class="row justify-content-center stats-row pt-4">
+
+      <div class="col-4 col-md-3
+                  wow animate__animated animate__fadeInUp"
+           data-wow-delay="1s">
+        <div class="stat-number">6+</div>
+        <div class="stat-label">Courses</div>
+      </div>
+
+      <div class="col-4 col-md-3 border-start border-end
+                  wow animate__animated animate__fadeInUp"
+           data-wow-delay="1.2s">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Students</div>
+      </div>
+
+      <div class="col-4 col-md-3
+                  wow animate__animated animate__fadeInUp"
+           data-wow-delay="1.4s">
+        <div class="stat-number">4.9/5</div>
+        <div class="stat-label">Rating</div>
+      </div>
+
+    </div>
+
+  </div>
 </section>
-   
 
-    </main>
-    <!-- Body main wrapper end -->
 
+
+
+<style>
+
+    :root {
+  --green-main: #16c47f;
+  --green-soft: #e3f8f1;
+  --gray-bg: #f5f7fb;
+  --gray-border: #e2e6f0;
+  --text-main: #15192c;
+  --text-muted: #7580a0;
+  --yellow: #ffcd3c;
+}
+
+/* PAGE WRAPPER */
+.page-wrapper {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* FILTER HEADER */
+.filter-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 30, 70, 0.08);
+  padding: 18px 24px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.filter-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--green-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-main);
+  font-size: 18px;
+}
+
+.filter-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.filter-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.course-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  flex: 1;
+}
+
+.course-tab {
+  border-radius: 999px;
+  border: 1px solid var(--gray-border);
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #fff;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  white-space: nowrap;
+}
+
+.course-tab span.badge-count {
+  background: #f2f4fb;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.course-tab.active {
+  background: var(--green-main);
+  border-color: var(--green-main);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(22, 196, 127, 0.45);
+}
+
+.course-tab.active span.badge-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* SECTION HEADER */
+.section-header {
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.section-header small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sort-select {
+  max-width: 180px;
+  font-size: 13px;
+  border-radius: 999px;
+  padding-right: 34px;
+  background-position: right 12px center;
+}
+
+/* COURSE CARDS */
+.course-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 35px rgba(15, 30, 70, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* IMAGE */
+.course-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.course-image-wrapper img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+/* BADGES */
+.badge-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.badge-rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  color: #111;
+  box-shadow: 0 6px 14px rgba(15, 30, 70, 0.2);
+}
+
+.badge-rating i {
+  color: var(--yellow);
+}
+
+/* IMAGE BUTTON */
+.btn-image-arrow {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--green-main);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(22, 196, 127, 0.7);
+  cursor: pointer;
+}
+
+/* BODY */
+.course-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TEXT */
+.course-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.course-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  min-height: 48px;
+}
+
+/* META */
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  row-gap: 8px;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.meta-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* FOOTER – FIXED */
+.course-footer {
+  margin-top: auto; /* 🔑 FIX */
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.price-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.price-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-learn {
+  border-radius: 999px;
+  border-color: var(--gray-border);
+  font-size: 13px;
+  padding: 6px 18px;
+  font-weight: 500;
+  background: #fff;
+  color: var(--text-main);
+}
+
+.btn-learn:hover {
+  border-color: var(--green-main);
+  color: var(--green-main);
+  background: #f6fffb;
+}
+
+/* MOBILE */
+@media (max-width: 575.98px) {
+  .filter-card {
+    padding: 16px 14px;
+  }
+
+  .course-image-wrapper img {
+    height: 200px;
+  }
+}
+
+
+  </style>
+
+
+
+
+
+<div class="page-wrapper">
+
+  <!-- FILTER BAR -->
+  <div class="filter-card">
+    <div class="filter-left">
+      <div class="filter-icon">
+        <i class="bi bi-funnel-fill"></i>
+      </div>
+      <div>
+        <div class="filter-title text-dark">Filter Courses</div>
+        <div class="filter-subtitle text-dark">Find the perfect course for you</div>
+      </div>
+    </div>
+
+    <div class="course-tabs">
+      <button class="course-tab active" data-filter="all">
+        All Courses <span class="badge-count">7</span>
+      </button>
+      <button class="course-tab" data-filter="design">
+        Design <span class="badge-count">3</span>
+      </button>
+      <button class="course-tab" data-filter="development">
+        Development <span class="badge-count">3</span>
+      </button>
+      <button class="course-tab" data-filter="marketing">
+        Marketing <span class="badge-count">1</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SECTION HEADER -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center section-header">
+    <div>
+      <h2>All Courses</h2>
+      <small>7 courses found</small>
+    </div>
+    <div class="mt-2 mt-md-0">
+      <select class="form-select sort-select">
+        <option selected>Most Popular</option>
+        <option>Newest</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+    <!-- UI/UX Design -->
+    <div class="col" data-category="design">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="UI UX Design">
+          <span class="badge-category">Design</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.8</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">UI/UX Design</h5>
+          <p class="course-text">
+            Learn user research, wireframing, prototyping, and usability testing
+            to design intuitive digital products.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦250,000</div>
+            </div>
+            <a href="{% url 'Course/UI/UXDesign' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graphics Design -->
+    <div class="col" data-category="design">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Graphics Design">
+          <span class="badge-category">Design</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.9</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">Graphics Design</h5>
+          <p class="course-text">
+            Learn logo design, branding, flyers, and social media graphics using
+            professional design tools.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦200,000</div>
+            </div>
+            <a href="{% url 'Course/Graphics/Design' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photography -->
+    <div class="col" data-category="design">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/1252983/pexels-photo-1252983.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Photography">
+          <span class="badge-category">Design</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.8</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">Photography</h5>
+          <p class="course-text">
+            Master camera handling, lighting, composition, and professional
+            photo editing techniques.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦180,000</div>
+            </div>
+            <a href="{% url 'Course/Photography' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Front-End Development -->
+    <div class="col" data-category="development">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Front End Development">
+          <span class="badge-category">Development</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.9</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">Front-End Development</h5>
+          <p class="course-text">
+            Build responsive websites using HTML, CSS, JavaScript, and modern
+            front-end frameworks.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦390,000</div>
+            </div>
+            <a href="{% url 'Course/Front_End/Development' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back-End Development -->
+    <div class="col" data-category="development">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Back End Development">
+          <span class="badge-category">Development</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.9</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">Back-End Development</h5>
+          <p class="course-text">
+            Learn server-side programming, databases, APIs, authentication, and
+            deployment techniques.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦420,000</div>
+            </div>
+            <a href="{% url 'Course/Back_End/Development' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Development -->
+    <div class="col" data-category="development">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="App Development">
+          <span class="badge-category">Development</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.9</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">App Development</h5>
+          <p class="course-text">
+            Build Android and iOS applications using modern frameworks and
+            real-world mobile development practices.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦500,000</div>
+            </div>
+            <a href="{% url 'Course/App/Development' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Media Management -->
+    <div class="col" data-category="marketing">
+      <div class="card course-card h-100">
+        <div class="course-image-wrapper">
+          <img src="https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Social Media Management">
+          <span class="badge-category">Marketing</span>
+          <span class="badge-rating"><i class="bi bi-star-fill"></i> 4.7</span>
+          <button class="btn-image-arrow"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="course-card-body">
+          <h5 class="course-card-title">Social Media Management & Content Creation</h5>
+          <p class="course-text">
+            Learn content planning, analytics, brand growth strategies, and
+            social media monetization.
+          </p>
+          <div class="course-footer">
+            <div>
+              <div class="price-label">Starting at</div>
+              <div class="price-value">₦240,000</div>
+            </div>
+            <a href="{% url 'Course/Social_media/content_creation' %}" class="btn btn-outline-secondary btn-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.course-tab');
+  const courses = document.querySelectorAll('.col[data-category]');
+  const sectionTitle = document.querySelector('.section-header h2');
+  const courseCount = document.querySelector('.section-header small');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.dataset.filter;
+      let visible = 0;
+
+      courses.forEach(course => {
+        const category = course.dataset.category;
+        if (filter === 'all' || category === filter) {
+          course.style.display = '';
+          visible++;
+        } else {
+          course.style.display = 'none';
+        }
+      });
+
+      sectionTitle.textContent =
+        filter === 'all'
+          ? 'All Courses'
+          : filter.charAt(0).toUpperCase() + filter.slice(1);
+
+      courseCount.textContent = `${visible} courses found`;
+    });
+  });
+</script>
+
+
+
+
+    </div>
+  </div>
+
+
+
+
+<style>
+
+  
+    /* Why Choose Us Section */
+    .why-choose-section {
+      padding: 4rem 0;
+      background: #f8fafc;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #059669;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-description {
+      font-size: 1.3rem;
+      color: #000000;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      height: 100%;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.625rem;
+    }
+
+    /* Icon Colors */
+    .icon-teal {
+      background: #ccfbf1;
+      color: #0d9488;
+    }
+
+    .icon-blue {
+      background: #dbeafe;
+      color: #3b82f6;
+    }
+
+    .icon-purple {
+      background: #e9d5ff;
+      color: #a855f7;
+    }
+
+    .icon-pink {
+      background: #fce7f3;
+      color: #ec4899;
+    }
+
+    .icon-orange {
+      background: #fed7aa;
+      color: #f97316;
+    }
+
+    .icon-cyan {
+      background: #cffafe;
+      color: #06b6d4;
+    }
+
+    .feature-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.625rem;
+    }
+
+    .feature-description {
+      font-size: 1.5rem;
+      color: #64748b;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+
+  
+  <!-- Why Choose Us Section -->
+<section class="why-choose-section">
+  <div class="container">
+
+    <!-- Section Header -->
+    <div class="text-center wow animate__animated animate__fadeInDown" data-wow-duration="1s">
+      <span class="section-badge">Why TSL Academy</span>
+      <h2 class="section-title">Why Choose Us</h2>
+      <p class="section-description">
+        We're committed to providing the best learning experience with industry-leading resources and support
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div style="margin-top:20px;" class="row g-4">
+
+      <!-- Feature 1 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.1s">
+        <div class="feature-card">
+          <div class="feature-icon icon-teal">
+            <i class="bi bi-award"></i>
+          </div>
+          <h5 class="feature-title">Industry Certification</h5>
+          <p class="feature-description">
+            Earn recognized certificates upon completion to boost your career prospects
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">
+            <i class="bi bi-people"></i>
+          </div>
+          <h5 class="feature-title">Expert Instructors</h5>
+          <p class="feature-description">
+            Learn from industry professionals with years of real-world experience
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+        <div class="feature-card">
+          <div class="feature-icon icon-purple">
+            <i class="bi bi-book"></i>
+          </div>
+          <h5 class="feature-title">Practical Projects</h5>
+          <p class="feature-description">
+            Build real-world projects to add to your portfolio and showcase skills
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+        <div class="feature-card">
+          <div class="feature-icon icon-pink">
+            <i class="bi bi-headset"></i>
+          </div>
+          <h5 class="feature-title">24/7 Support</h5>
+          <p class="feature-description">
+            Get help whenever you need it with our dedicated support team
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.5s">
+        <div class="feature-card">
+          <div class="feature-icon icon-orange">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <h5 class="feature-title">Career Growth</h5>
+          <p class="feature-description">
+            Access career services, job placement assistance, and networking opportunities
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+        <div class="feature-card">
+          <div class="feature-icon icon-cyan">
+            <i class="bi bi-globe"></i>
+          </div>
+          <h5 class="feature-title">Global Community</h5>
+          <p class="feature-description">
+            Join a worldwide network of learners and professionals
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+ <style>
+
+    /* Testimonials Section */
+    .testimonials-section {
+      padding: 4rem 0;
+      background: #f8fafc;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #059669;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-description {
+      font-size: 1.4rem;
+      color: #000000;
+      max-width: 650px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+
+    /* Testimonial Card */
+    .testimonial-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem;
+      height: 100%;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    /* Star Rating */
+    .star-rating {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 1.25rem;
+    }
+
+    .star-rating i {
+      color: #fbbf24;
+      font-size: 1.125rem;
+    }
+
+    /* Quote Icon */
+    .quote-icon {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 3rem;
+      color: #f1f5f9;
+      font-weight: 700;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-content {
+      position: relative;
+      flex: 1;
+    }
+
+    .testimonial-text {
+      font-size: 1.4rem;
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* Author Info */
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .author-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+    }
+
+    .author-details {
+      flex: 1;
+    }
+
+    .author-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .author-position {
+      font-size:1.2rem;
+      color: #64748b;
+      margin-bottom: 0.125rem;
+    }
+
+    .author-category {
+      font-size: 1.2rem;
+      color: #10b981;
+      font-weight: 500;
+    }
+
+    /* Call to Action */
+    .cta-section {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .cta-text {
+      font-size: 1.2rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-start-journey {
+      background: #10b981;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      padding: 0.875rem 2.5rem;
+      border-radius: 8px;
+      border: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-start-journey:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    }
+  </style>
+
+
+  <!-- Testimonials Section -->
+<section class="testimonials-section">
+  <div class="container">
+
+    <!-- Section Header -->
+    <div class="text-center wow animate__animated animate__fadeInDown" data-wow-duration="1s">
+      <span class="section-badge">Success Stories</span>
+      <h2 class="section-title">What Our Students Say</h2>
+      <p class="section-description">
+        Hear from students who transformed their careers with TSL Academy
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div style="margin-top:20px;" class="row g-4">
+
+      <!-- Testimonial 1 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.1s">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <span class="quote-icon">"</span>
+
+            <div class="star-rating">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+
+            <p class="testimonial-text">
+              "This course completely transformed my career. The instructors are knowledgeable, and the projects are incredibly practical. I landed my dream job within 3 months of completing the course!"
+            </p>
+          </div>
+
+          <div class="author-info">
+            <img src="https://i.pravatar.cc/150?img=5" alt="Sarah Johnson" class="author-avatar">
+            <div class="author-details">
+              <div class="author-name">Sarah Johnson</div>
+              <div class="author-position">UI/UX Designer at Google</div>
+              <div class="author-category">UI/UX Design</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <span class="quote-icon">"</span>
+
+            <div class="star-rating">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+
+            <p class="testimonial-text">
+              "The comprehensive curriculum and hands-on approach helped me transition from marketing to tech. The support from instructors and the community was outstanding throughout my journey."
+            </p>
+          </div>
+
+          <div class="author-info">
+            <img src="https://i.pravatar.cc/150?img=33" alt="Michael Chen" class="author-avatar">
+            <div class="author-details">
+              <div class="author-name">Michael Chen</div>
+              <div class="author-position">Full Stack Developer at Meta</div>
+              <div class="author-category">Full Stack Development</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <span class="quote-icon">"</span>
+
+            <div class="star-rating">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+
+            <p class="testimonial-text">
+              "As someone with no prior photography experience, I was amazed at how quickly I progressed. The course structure is perfect for beginners, and now I run my own successful photography business."
+            </p>
+          </div>
+
+          <div class="author-info">
+            <img src="https://i.pravatar.cc/150?img=9" alt="Emily Rodriguez" class="author-avatar">
+            <div class="author-details">
+              <div class="author-name">Emily Rodriguez</div>
+              <div class="author-position">Freelance Photographer</div>
+              <div class="author-category">Photography</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-section wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+      <p class="cta-text">Join 500+ successful students who transformed their careers</p>
+      <button class="btn btn-start-journey">Start Your Journey</button>
+    </div>
+
+  </div>
+</section>
+
+
+  
     
 <!-- Newsletter Section -->
 <div style="margin-bottom: 20px;" class="bd-newsletter-area section-space py-5 bg-light">
@@ -646,6 +1796,7 @@
     </div>
   </div>
 </div>
+
 
 <!-- Footer Section -->
 <footer class="bd-footer-area bg-white text-dark pt-5 pb-3">
@@ -726,6 +1877,8 @@
         </svg>
     </div>
     <!-- Backtotop end -->
+    </main>
+    <!-- Body main wrapper end -->
 
     <!-- JS here -->
    <script src="{% static 'assets/js/vendor/jquery-3.7.1.min.js' %}"></script>
@@ -758,152 +1911,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
 
-<script>
-$(document).ready(function(){
-  var owl = $(".course-carousel");
-  owl.owlCarousel({
-    loop:false, // Start at the beginning
-    margin:20,
-    dots:false, 
-    nav:false, 
-    smartSpeed:700,
-    stagePadding: 50, // To show a bit of the next card
-    responsive:{
-      0:{ items:1, stagePadding: 30 }, 
-      768:{ items:2, stagePadding: 40 }, 
-      1200:{ items:3 } 
-    }
-  });
 
-  // Custom navigation trigger
-  $(".next").click(function(){
-    owl.trigger('next.owl.carousel');
-  });
-  $(".prev").click(function(){
-    owl.trigger('prev.owl.carousel');
-  });
-});
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script>
+  new WOW({
+    boxClass: 'wow',
+    animateClass: 'animate__animated',
+    offset: 0,
+    mobile: false,   // 👈 IMPORTANT
+    live: false
+  }).init();
 </script>
 
 
-
-<style>
-/* --- BASE STYLES --- */
-.course-section {
-  color: #fff;
-  overflow: hidden;
-  /* Setting a base color if the background image isn't loading */
-
-}
-
-/* Make cards and images larger */
-.course-carousel .card {
-  border-radius: 18px;
-  overflow: hidden;
-  min-height: 350px; /* Increased height for better visibility */
-  margin: 10px 0; 
-  border: none !important; 
-  box-shadow: none !important;
-  /* Ensure the card is a clickable area */
-  cursor: pointer; 
-}
-
-.course-carousel .card img {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-/* Hover effect on all cards */
-.course-carousel .card:hover img {
-  transform: scale(1.06);
-}
-
-/* --- HIGHLIGHT EFFECT (Green Border on First Visible Item) --- */
-/* Target the very first item to match the image's fixed highlighted look */
-.course-carousel .owl-item:first-child .card {
-    /* Green border effect */
-    border: 4px solid #28a745 !important; 
-    /* Shadow for depth */
-    box-shadow: 0 0 15px rgba(40, 167, 69, 0.6) !important;
-}
-
-/* --- NAVIGATION STYLES --- */
-/* The parent wrapper needs extra padding for the absolute buttons */
-.col-lg-8 > .position-relative {
-    padding-bottom: 70px; 
-}
-
-.slider-nav-absolute {
-    position: absolute;
-    bottom: -5px; /* Adjust vertical position */
-    left: 20px;
-    z-index: 10;
-    display: flex;
-}
-
-.slider-nav-absolute button {
-  width: 50px;
-  height: 50px;
-  /* Dark transparent background */
-  background-color: rgba(0, 0, 0, 0.4); 
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  margin-right: 15px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.slider-nav-absolute button:hover {
-  background-color: #28a745; /* Green hover */
-  border-color: #28a745;
-}
-
-/* Responsive adjustments for navigation */
-@media (max-width: 992px) {
-    /* On smaller screens, navigation is centered and static */
-    .slider-nav-absolute {
-        position: static;
-        justify-content: center;
-        margin-top: 20px;
-        padding-bottom: 0;
-    }
-    .col-lg-8 > .position-relative {
-        padding-bottom: 0;
-    }
-}
-</style>
-
-
-    <!-- Replace the JavaScript with this -->
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const header = document.getElementById('header-sticky');
-        const logo = document.getElementById('site-logo');
-
-        if (!header || !logo) {
-            console.error('Header or logo element not found!');
-            return;
-        }
-
-        window.addEventListener('scroll', function () {
-            console.log('Header classes:', header.className);
-            if (header.classList.contains('bd-sticky')) {
-                logo.src = '{% static 'assets/images/tsl_academy_white_logo.png' %}'; // Fixed path
-                console.log('Switched to alternate logo');
-            } else {
-                logo.src = '{% static 'assets/images/Tsl_academic_logo_black.png' %}'; // Original logo
-                console.log('Switched to original logo');
-            }
-        });
-    });
-</script>
 
 
 </body>

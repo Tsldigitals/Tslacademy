@@ -1,0 +1,1112 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Essential Meta Tags -->
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO Title -->
+  <title>TSL Academy | Digital Skills Training in Branding, Storytelling, and Marketing</title>
+
+  <!-- SEO Description -->
+  <meta name="description" content="TSL Academy empowers individuals with practical digital skills in storytelling, branding, content strategy, content marketing, Fullstack Web Development, and digital marketing fundamentals.">
+
+  <!-- Keywords -->
+  <meta name="keywords" content="TSL Academy, digital marketing training, branding courses, storytelling, content strategy, Fullstack Web Development, content marketing, UI/UX design, learn digital skills, marketing academy">
+
+  <!-- Author -->
+  <meta name="author" content="TSL Academy">
+
+  <!-- Open Graph for Social Sharing -->
+  <meta property="og:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
+  <meta property="og:description" content="Master storytelling, branding, and digital marketing at TSL Academy. Join our hands-on training to build your creative and professional skills.">
+  <meta property="og:image" content="https://tsldigitalacademy.com/assets/images/tsl-preview.jpg' %}">
+  <meta property="og:url" content="https://tsldigitalacademy.com">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TSL Academy | Learn Storytelling, Branding & Digital Marketing">
+  <meta name="twitter:description" content="Join TSL Academy for expert-led courses in storytelling, branding, content strategy, and marketing.">
+  <meta name="twitter:image" content="https://tsldigitalacademy.com/assets/images/tsl-preview.jpg' %}">
+
+   <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
+
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://tsldigitalacademy.com/">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/animate.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/swiper.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/fontawesome-pro.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/nouislider.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/icomoon.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/spacing.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/apexcharts.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+
+  <!-- Structured Data (Schema Markup) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "TSL Academy",
+    "url": "https://tsldigitalacademy.com",
+    "logo": "https://tsldigitalacademy.com/assets/images/favicon.png' %}",
+    "description": "TSL Academy provides expert-led digital training in storytelling, branding, content marketing, and digital marketing fundamentals.",
+    "sameAs": [
+      "https://facebook.com/tslacademy",
+      "https://instagram.com/tslacademy",
+      "https://twitter.com/tslacademy"
+    ]
+  }
+  </script>
+<style>
+    /* Base styles for all screen sizes */
+.themes-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(assets/images/tsl_academic_pics/about_us.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 450px;
+    width: 100%; /* Changed from 900px to be responsive */
+    max-width: 900px; /* Maintains max width for larger screens */
+    margin: 0 auto; /* Centers the element */
+    padding: 20px;
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.bd-about-wrapper.style-one {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.check_list .row ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #000;
+}
+
+.check_list .row ul li {
+    list-style: none;
+    font-size: medium;
+    color: black;
+}
+
+.check_list .check-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.list-unstyled li {
+    margin-top: 15px;
+}
+
+.get-started-btn,
+.explore-btn {
+    background-color: #13A670;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 30px;
+    font-size: 19px;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+    width: 17%;
+    margin-top: 30px;
+}
+
+.explore-btn {
+    padding: 20px 40px;
+}
+
+.explore-btn:hover {
+    background-color: #0f8c5a;
+    transform: translateY(-2px);
+}
+
+.explore-btn img,
+.get-started-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Course Detail Section Styles */
+.course-detail-section {
+    padding: 80px 0;
+    margin-top:50px;
+
+}
+
+.course-breadcrumb {
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.course-breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.course-breadcrumb a:hover {
+    color: #13A670;
+}
+
+.course-category-badge {
+    display: inline-block;
+    background-color: #d1f4e6;
+    color: #13A670;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.course-title {
+    font-size: 7rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.course-description {
+    font-size: 2rem;
+    color: #000000;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.course-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 20px;
+}
+
+.rating-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.rating-count {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.course-meta {
+    display: flex;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meta-icon {
+    width: 45px;
+    height: 45px;
+    background-color: #d1f4e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #13A670;
+    font-size: 20px;
+}
+
+.meta-content h6 {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+
+.meta-content p {
+    font-size: 17px;
+    color: #1f2937;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Course Card Styles */
+.course-enrollment-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: sticky;
+    top: 100px;
+    max-width: 450px;
+}
+
+.course-video-preview {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.course-video-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.play-button {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+}
+
+.play-button i {
+    color: #13A670;
+    font-size: 20px;
+    margin-left: 3px;
+}
+
+.course-card-content {
+    padding: 25px;
+}
+
+.course-price {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.current-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.original-price {
+    font-size: 1.25rem;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    background-color: #d1f4e6;
+    color: #13A670;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.enroll-btn {
+    width: 100%;
+    background-color: #13A670;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.enroll-btn:hover {
+    background-color: #0f8c5a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(19, 166, 112, 0.3);
+}
+
+.wishlist-btn {
+    width: 100%;
+    background-color: transparent;
+    color: #1f2937;
+    padding: 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.wishlist-btn:hover {
+    border-color: #13A670;
+    color: #13A670;
+}
+
+.course-includes {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #f3f4f6;
+}
+
+.course-includes h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 15px;
+}
+
+.includes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.includes-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.includes-list li i {
+    color: #13A670;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* Media Queries */
+
+/* Large screens (min-width: 768px) */
+@media (min-width: 768px) {
+    .main-menu ul li a {
+        color: rgb(255, 255, 255);
+    }
+
+  
+    .text_bggg {
+        font-size: 10rem; /* Reduced from 19rem for better responsiveness */
+    }
+}
+
+/* Medium screens (tablets, max-width: 992px) */
+@media (max-width: 992px) {
+    .get-started-btn,
+    .explore-btn {
+        width: 35%;
+        font-size: 18px;
+        padding: 15px 25px;
+    }
+    .explore-btn img,
+    .get-started-btn img {
+        width: 18px;
+        height: 18px;
+    }
+    .check_list ul {
+        font-size: 16px;
+        gap: 12px;
+    }
+    .check_list .check-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .course-title {
+        font-size: 2.5rem;
+    }
+    
+    .course-meta {
+        gap: 30px;
+    }
+}
+
+/* Small screens (phones, max-width: 768px) */
+@media (max-width: 768px) {
+    .excellence {
+        font-size: 60px;
+        margin-top: 0;
+    }
+    .category_text {
+        font-size: 10px;
+    }
+    .text_bggg {
+        font-size: 5rem; /* Reduced from 7rem for smaller screens */
+    }
+    .check_list .row ul {
+        display: block;
+        margin-top: 10px;
+    }
+    .check_list ul {
+        font-size: 15px;
+        gap: 8px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .check_list li {
+        justify-content: center;
+    }
+    .check_list .check-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .course-detail-section {
+        padding: 50px 0;
+    }
+    
+    .course-title {
+        font-size: 2rem;
+    }
+    
+    .course-meta {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .course-enrollment-card {
+        position: relative;
+        top: 0;
+        margin-top: 40px;
+    }
+}
+
+/* Extra small screens (tiny phones, max-width: 576px) */
+@media (max-width: 576px) {
+    .get-started-btn,
+    .explore-btn {
+        width: 60%;
+        font-size: 16px;
+        padding: 12px 25px;
+        border-radius: 25px;
+    }
+    .explore-btn img,
+    .get-started-btn img {
+        width: 16px;
+        height: 16px;
+    }
+    .check_list ul {
+        font-size: 15px;
+        gap: 8px;
+    }
+    .check_list .check-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .current-price {
+        font-size: 2.5rem;
+    }
+}
+
+/* Tiny screens (max-width: 400px) */
+@media (max-width: 400px) {
+    .get-started-btn,
+    .explore-btn {
+        width: 75%;
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+    .explore-btn img,
+    .get-started-btn img {
+        width: 14px;
+        height: 14px;
+    }
+    .check_list ul {
+        font-size: 14px;
+        gap: 5px;
+    }
+    .check_list .check-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.bd-instructor-wrapper.style-two .bd-instructor-thumb-wrap {
+  margin-bottom: 15px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.Theme-bg {
+  background-image: linear-gradient(to left, rgba(0, 0, 0, 0), rgba(0, 0, 0, 3)), url(assets/images/tsl_academic_pics/image-14.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;}
+
+
+/* Custom CSS for the unique look */
+
+/* 1. Style for the main card (the black box) */
+.custom-card-style {
+  background-color: #000000; /* Black background */
+  /* Replicating the shadow from the original image (Bootstrap's shadow-lg is good, but this is darker) */
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.7) !important; 
+  max-width: 800px; /* Control the maximum width of the card */
+  width: 100%;
+  color: white; /* Ensure responsiveness */
+}
+
+/* 2. Style for the green button */
+.custom-btn-green {
+  background-color: #28a745; /* Specific green color */
+  border-color: #28a745; 
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 8px; /* Slightly more rounded button than default btn */
+  font-weight: bold;
+}
+
+.custom-btn-green:hover {
+  background-color: #218838; /* Slightly darker green on hover */
+  border-color: #218838;
+}
+
+/* Optional: If you want a specific background for the entire section (like the white border) */
+.custom-section-bg {
+    /* If you want the container around the black box to be white */
+    background-color: #ffffff !important; 
+}
+</style>
+</head>
+
+<body>
+
+    <!-- preloader start -->
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <div class="bd-preloader-content">
+                    <div class="bd-preloader-logo">
+                        <div class="bd-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="{% static 'assets/images/logo/preloader-icon.png' %}" alt="">
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- preloader end -->
+
+    <!-- Header area start -->
+<header>
+    <div class="bd-header-transparent-two">
+        
+
+        <div class="bd-header-area " id="header-sticky">
+            <div class="bd-header-inner">
+                <div class="bd-header-left">
+                    <div class="bd-header-logo">
+                        <a href="index.html"><img src="{% static 'assets/images/tsl_academy_white_logo.png' %}" id="site-logo" alt="logo"></a>
+                    </div>
+                </div>
+
+                
+
+                <div class="bd-header-right">
+                    <div class="bd-header-menu">
+                    <nav class="main-menu bd-mobile-menu-active d-none d-xl-block">
+                        <ul>
+                            <li><a class="text-dark" href="{% url 'home' %}">Home</a>
+                            <li><a class="text-dark" href="{% url 'about_us' %}">About Us</a></li>
+                            <li><a class="text-dark {% if request.resolver_match.url_name == 'courses' %}active{% endif %}" href="{% url 'courses' %}">Courses</a></li>
+                            <li><a class="text-dark" class="{% if request.resolver_match.url_name == 'blog' %}active{% endif %}"  href="{% url 'blog' %}">Blog</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                    <div class="bd-header-sign-btn">
+                   {% if request.user.is_authenticated %}
+                          <!-- Show only dashboard button if logged in -->
+                          <a style="border-radius: 20px;" class="bd-btn btn-outline-primary h-40px" href="{% url 'dashboard' %}">
+                              Go to Dashboard
+                          </a>
+                      {% else %}
+                          <!-- Show login & register buttons if not logged in -->
+                          <a style="border-radius: 20px;" class="bd-btn btn-outline-primary h-40px" href="{% url 'login' %}">
+                              Login
+                          </a>
+                          <a style="border-radius: 20px;" class="bd-btn btn-outline-border-primary h-40px" href="{% url 'register' %}">
+                              Register
+                          </a>
+                      {% endif %}
+                    </div>
+
+                    <div class="bd-header-hamburger">
+                        <div class="sidebar-toggle">
+                            <a class="bar-icon" href="javascript:void(0)">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</header>
+<!-- Header area end -->
+
+
+    <!-- Offcanvas area start -->
+    <div class="fix">
+        <div class="bd-offcanvas-area">
+            <div class="bd-offcanvas-wrapper">
+                <div class="bd-offcanvas-content">
+                    <div class="bd-offcanvas-top d-flex justify-content-between align-items-center mb-30">
+                        <div class="bd-offcanvas-logo">
+                            <a href="index.html">
+                                <img src="{% static 'assets/images/tsl_academy_white_logo.png' %}" alt="logo not found">
+                            </a>
+                        </div>
+                        <div class="bd-offcanvas-close">
+                            <button class="bd-offcanvas-close-icon animation--flip">
+                                <span class="bd-offcanvas-m-lines">
+                                <span class="bd-offcanvas-m-line line--1"></span><span
+                                    class="bd-offcanvas-m-line line--2"></span><span
+                                    class="bd-offcanvas-m-line line--3"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bd-mobile-menu-smaller">
+                        <div class="bd-offcanvas-menu mb-30">
+                            <nav></nav>
+                        </div>
+                    </div>
+                     <!-- Updated About Section -->
+          <div class="bd-offcanvas-about d-none d-lg-block mb-30">
+            <h4 class="bd-offcanvas-title-meta">About TSL Academy</h4>
+            <p>
+              TSL Academy is dedicated to equipping learners with digital skills in storytelling, branding, design, and marketing. 
+              We provide practical, hands-on training that helps individuals and businesses build strong brands and impactful online presence.
+            </p>
+          </div>
+
+          <!-- Updated Contact Section -->
+          <div class="bd-offcanvas-contact mb-30">
+            <h4 class="bd-offcanvas-title-meta">Contact Info</h4>
+            <ul>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a target="_blank" href="#"><i class="fal fa-map-marker-alt"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a target="_blank" href="#">Comfort Plaza 1, Etete Road, GRA,Benin City, Edo State, Nigeria</a>
+                </div>
+              </li>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a href="tel:+2348100000000"><i class="far fa-phone"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a href="tel:+2348100000000">+234 809 099 9090</a>
+                </div>
+              </li>
+              <li class="d-flex align-items-center gap-10">
+                <div class="bd-offcanvas-contact-icon">
+                  <a href="mailto:info@tsldigitalacademy.com"><i class="fal fa-envelope"></i></a>
+                </div>
+                <div class="bd-offcanvas-contact-text">
+                  <a href="mailto:info@tsldigitalacademy.com">info@tslacademy.com</a>
+                </div>
+              </li>
+            </ul>
+                    <div class="bd-offcanvas-btn-wrap mb-30">
+                        <h4 class="bd-offcanvas-title-meta">Account</h4>
+                        <div class="bd-offcanvas-btn d-flex align-items-center gap-30">
+                       {% if request.user.is_authenticated %}
+                  <!-- Show only dashboard button if logged in -->
+                  <a class="bd-btn btn-outline-success" style="border-radius: 20px;" href="{% url 'dashboard' %}">
+                      Go to Dashboard
+                  </a>
+              {% else %}
+                  <!-- Show login & register buttons if not logged in -->
+                  <a class="bd-btn btn-outline-success" style="border-radius: 20px;" href="{% url 'login' %}">
+                      Log In
+                  </a>
+                  <a class="bd-btn btn-success" style="border-radius: 20px;" href="{% url 'register' %}">
+                      Register
+                  </a>
+              {% endif %}
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bd-offcanvas-overlay"></div>
+    <div class="bd-offcanvas-overlay-white"></div>
+    <!-- Offcanvas area start -->
+
+    <!-- search popup area start here  -->
+    <div class="bd-search-popup-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="bd-search-popup">
+                        <div class="bd-search-form">
+                            <form action="#">
+                                <div class="bd-search-input">
+                                    <input type="search" name="search" placeholder="Type here to search ...">
+                                    <div class="bd-search-submit">
+                                        <button type="submit"><i class="fa-regular fa-magnifying-glass"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="bd-search-close">
+                                <div class="bd-search-close-btn">
+                                    <button><i class="fa-thin fa-close"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Body main wrapper start -->
+    <main>
+
+      
+      
+         <!-- Course Detail Section Start -->
+        <section class="course-detail-section">
+            <div class="container">
+                <!-- Breadcrumb -->
+                <div class="course-breadcrumb">
+                    <a href="{% url 'home' %}">Home</a> / 
+                    <a href="{% url 'courses' %}">Courses</a> / 
+                    <span>App Development Masterclass</span>
+                </div>
+
+                <div class="row">
+                    <!-- Left Column - Course Information -->
+                    <div class="col-lg-7">
+                        <div class="course-category-badge">Mobile Development</div>
+                        
+                        <h1 class="course-title">App Development Masterclass</h1>
+                        
+                        <p class="course-description">
+                            Build Android and iOS applications using modern frameworks and real-world mobile development practices. Learn to create native and cross-platform apps with React Native, Flutter, and Swift.
+                        </p>
+
+                        <div class="course-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">4.6</span>
+                            <span class="rating-count">(2,189 reviews)</span>
+                        </div>
+
+                        <div class="course-meta">
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="far fa-clock"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h6>Duration</h6>
+                                    <p>20 weeks</p>
+                                </div>
+                            </div>
+
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="far fa-users"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h6>Students</h6>
+                                    <p>3.4k</p>
+                                </div>
+                            </div>
+
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="far fa-signal"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h6>Level</h6>
+                                    <p>Intermediate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Enrollment Card -->
+                    <div class="col-lg-5">
+                        <div class="course-enrollment-card">
+                            <div class="course-video-preview">
+                                <!-- Replace with actual course image -->
+                                <img src="https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Course Preview">
+                                <div class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+
+                            <div class="course-card-content">
+                                <div class="course-price">
+                                    <span class="current-price">₦500,000</span>
+                                    <span class="original-price">₦1,000,000</span>
+                                    <span class="discount-badge">Save 50%</span>
+                                </div>
+
+                                <button class="enroll-btn">Enroll Now</button>
+                                <button class="wishlist-btn">Add to Wishlist</button>
+
+                                <div class="course-includes">
+                                    <h5>This course includes:</h5>
+                                    <ul class="includes-list">
+                                        <li>
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Certificate of completion</span>
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>80+ hours of mobile dev training</span>
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>React Native & Flutter mastery</span>
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>iOS & Android native development</span>
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>App Store & Play Store deployment</span>
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>5+ production-ready app projects</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Course Detail Section End -->
+
+
+
+
+        
+    
+<!-- Newsletter Section -->
+<div style="margin-bottom: 20px;" class="bd-newsletter-area section-space py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6 text-center text-lg-start">
+        <h4 class="fw-bold mb-2">Stay connected</h4>
+        <p class="text-muted mb-0">Get the latest updates on courses and opportunities.</p>
+      </div>
+
+      <div class="col-lg-6">
+        <form class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-lg-end gap-2">
+          <input type="email" class="form-control" placeholder="Enter your email" required
+            style="height: 50px; min-width: 250px; border: 1px solid #ccc;">
+          <button type="submit" class="btn btn-outline-dark" style="height: 50px; padding: 0 20px; border: 1px solid #ccc;">
+            Subscribe
+          </button>
+        </form>
+        <p class="text-center text-lg-end mt-2 text-muted" style="font-size: 0.8rem;">
+          By subscribing, you agree to our privacy policy.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Footer Section -->
+<footer class="bd-footer-area bg-white text-dark pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4 text-center text-md-start">
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Courses</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'courses' %}">UI/UX</a></li>
+          <li><a href="{% url 'courses' %}">Programming</a></li>
+          <li><a href="{% url 'courses' %}">Design</a></li>
+          <li><a href="{% url 'courses' %}">Marketing</a></li>
+          <li><a href="{% url 'courses' %}">Photography</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">About</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'about_us' %}">Our story</a></li>
+          <li><a href="{% url 'about_us' %}">Team</a></li>
+          <li><a href="{% url 'about_us' %}">Careers</a></li>
+          <li><a href="{% url 'about_us' %}">Mission</a></li>
+          <li><a href="{% url 'about_us' %}">Vision</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Support</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'home' %}#contact">Contact Us</a></li>
+          <li><a href="{% url 'home' %}#faq">FAQ</a></li>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Legal</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Terms</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="fw-bold mb-3">Follow Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div style="margin-top: 30px;" class="row align-items-center text-center text-md-start">
+      <div class="col-md-6 mb-3 mb-md-0">
+        <img width="150px" src="{% static 'assets/images/tsl_academy_white_logo.png' %}" alt="TSL Academy Logo">
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="m-0 text-muted">© 2025 TslAcademy Nigeria. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+       
+
+    <!-- back to top -->
+    <div class="backtotop-wrap cursor-pointer">
+        <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Backtotop end -->
+    </main>
+    <!-- Body main wrapper end -->
+
+    <!-- JS here -->
+   <script src="{% static 'assets/js/vendor/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/swiper.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/wow.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nice-select.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/ajax-form.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/easypie.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/purecounter.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/nouislider.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/apexcharts.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/typed.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+    <!-- ====== SCRIPTS ====== -->
+<!-- jQuery (required for Owl Carousel) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+ 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script>
+  new WOW({
+    boxClass: 'wow',
+    animateClass: 'animate__animated',
+    offset: 0,
+    mobile: true,
+    live: false
+  }).init();
+</script>
+
+
+
+
+</body>
+
+</html>
